@@ -43,6 +43,17 @@ const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ ac
       exportedAt: Date @dateformat
     }
 
+    type CampaignPart implements Node @dontInfer {
+      name: String!
+      slug: String!
+      order: Int!
+      summary: String
+      status: String
+      levelRange: String
+      firstSession: Int
+      lastSession: Int
+    }
+
     type Fact {
       text: String!
       sessionNumber: Int
@@ -67,6 +78,8 @@ const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ ac
     type Session implements Node @dontInfer {
       number: Int!
       slug: String!
+      campaignSlug: String
+      campaignPart: CampaignPart
       name: String!
       date: Date @dateformat
       fcDate: String

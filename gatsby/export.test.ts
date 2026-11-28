@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { entityNodeData, routeMap, sessionNodeData, type ExportEntity, type ExportSession } from "./export";
+import { campaignPartNodeData, entityNodeData, routeMap, sessionNodeData, type ExportEntity, type ExportSession } from "./export";
+import { sessionRange } from "../src/lib/sessions";
 import { paragraphs, parseLinkedText, rewriteEntityLinks, stripLinks } from "../src/lib/entity-text";
 import { entityPath, inboundRelationshipLabel, relationshipLabel } from "../src/lib/entity-types";
 
@@ -131,6 +132,7 @@ describe("sessionNodeData", () => {
     expect(sessionNodeData(s, routeMap([urwin]))).toEqual({
       number: 49,
       slug: "s49-willed-into-being",
+      campaignSlug: null,
       name: "Willed Into Being",
       date: "2026-11-14",
       fcDate: "973-2-31",
@@ -139,5 +141,28 @@ describe("sessionNodeData", () => {
       publicBody: null,
       entityRefs: [{ role: "met", target: "urwin-martikov" }],
     });
+  });
+
+  it("carries the session's campaign when the export has one", () => {
+    const s = { number: 12, slug: "s12-sanctuary", campaign: "curse-of-strahd", title: "Sanctuary", date: "", fcDate: "", fcEnd: "", summary: "", publicBody: "", entities: [] };
+    expect(sessionNodeData(s, routeMap([])).campaignSlug).toBe("curse-of-strahd");
+  });
+});
+
+describe("campaignPartNodeData", () => {
+  it("maps a campaign and keeps its order", () => {
+    const c = { name: "Curse of Strahd", slug: "curse-of-strahd", summary: "Mists.", status: "finished", levelRange: "1–10", firstSession: 0, lastSession: 34 };
+    expect(campaignPartNodeData(c, 0)).toEqual({
+      name: "Curse of Strahd", slug: "curse-of-strahd", order: 0, summary: "Mists.", status: "finished", levelRange: "1–10", firstSession: 0, lastSession: 34,
+    });
+    expect(campaignPartNodeData({ ...c, summary: "", status: "", firstSession: null, lastSession: null }, 1)).toMatchObject({ summary: null, status: null, firstSession: null });
+  });
+});
+
+describe("sessionRange", () => {
+  it("labels a range, a single session, or nothing", () => {
+    expect(sessionRange(0, 34)).toBe("Sessions 0–34");
+    expect(sessionRange(35, 35)).toBe("Session 35");
+    expect(sessionRange(null, null)).toBeNull();
   });
 });
