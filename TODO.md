@@ -6,14 +6,14 @@ Tracks the work needed to make this site build against the current 5e-vault and 
 
 | Decision | Choice |
 |---|---|
-| NPC visibility | Only NPCs the party has met — include an NPC only if frontmatter `partyRelationships` is a non-empty map. Never hardcode the party name. |
+| NPC visibility | *(Changed by the DM 2026-11-28.)* The vault's `revealed` flag, as applied by the vault exporter, decides it: the site shows exactly the entities and sessions the export contains and applies no visibility rule of its own. Retires the earlier "`partyRelationships` non-empty" rule. |
 | Player pages | None in v1 — no Player entity, no `/party` page. Remove the hardcoded "Active Players: 5" hero stat. |
 | Campaign bible body | Never rendered — structured frontmatter/relations only. The body is spoiler-saturated. |
 | Session recaps | Publish session `summary` frontmatter verbatim — recaps narrate events players lived through. |
 | URL structure | Root-level routes (`/npcs/{slug}`, `/locations/{slug}`, `/sessions/{slug}`, `/quests/{slug}`); single campaign makes campaign-scoped prefixes pure friction. |
 | Nav entries | Cut **Items** (no data exists); rename **Lore → Quests**. |
 | Hosting | GitHub Pages project page with `pathPrefix: "/5e-vault-site"`. |
-| Deploy sync | CI checks out the vault submodule at `origin/main` tip on every build (push + weekly schedule + manual). Local pin is for dev only. |
+| Deploy sync | *(Changed by the DM 2026-11-28.)* The `vault/` submodule is retired. The site reads only the vault exporter's JSON, committed under `data/`; the DM refreshes it by running the exporter and committing. Builds never check out the vault. |
 | Placeholder images | Treat `z_Assets/PlaceholderImage.png` as "no image" — render a CSS fallback card instead. |
 | MDX bodies | Never render note bodies as MDX — they're Obsidian scaffolding (Meta Bind/Dataview/Datacore/leaflet). Player-safe prose is extracted into plain node fields at build time (allowlist, not blocklist). |
 
