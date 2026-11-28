@@ -3,6 +3,7 @@ import path from "path";
 import type { GatsbyNode, Node } from "gatsby";
 import {
   campaignNodeData,
+  campaignPartNodeData,
   entityNodeData,
   routeMap,
   sessionNodeData,
@@ -61,7 +62,9 @@ const onCreateNode: GatsbyNode["onCreateNode"] = async ({
       emit(`session/${s.slug}`, "Session", sessionNodeData(s, pathForSlug, warnUnresolved));
     }
   } else {
-    emit("campaign", "Campaign", campaignNodeData(content as ExportMeta));
+    const meta = content as ExportMeta;
+    emit("campaign", "Campaign", campaignNodeData(meta));
+    (meta.campaigns ?? []).forEach((c, i) => emit(`campaign-part/${c.slug}`, "CampaignPart", campaignPartNodeData(c, i)));
   }
 };
 

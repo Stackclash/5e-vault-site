@@ -40,6 +40,28 @@ describe("vault export in data/", () => {
         expect(meta.campaign).toBeTruthy();
       });
 
+      // Exports since the vault's campaign split (2026-11-28) list the party's campaigns; older ones do not.
+      if (meta.campaigns) {
+        const campaigns = meta.campaigns;
+        it("every session belongs to a listed campaign", () => {
+          const known = new Set(campaigns.map((c) => c.slug));
+          expect(campaigns.length).toBe(known.size);
+          expect(sessions.filter((s) => !s.campaign || !known.has(s.campaign)).map((s) => `S${s.number}: ${s.campaign}`)).toEqual([]);
+        });
+
+        it("each campaign's session range matches its sessions and ranges do not overlap", () => {
+          const bad: string[] = [];
+          for (const c of campaigns) {
+            const nums = sessions.filter((s) => s.campaign === c.slug).map((s) => s.number);
+            const first = nums.length ? Math.min(...nums) : null, last = nums.length ? Math.max(...nums) : null;
+            if (first !== c.firstSession || last !== c.lastSession) bad.push(`${c.slug}: says ${c.firstSession}–${c.lastSession}, has ${first}–${last}`);
+          }
+          const ranged = campaigns.filter((c) => c.firstSession != null).sort((a, b) => a.firstSession! - b.firstSession!);
+          for (let i = 1; i < ranged.length; i++) if (ranged[i].firstSession! <= ranged[i - 1].lastSession!) bad.push(`${ranged[i - 1].slug} overlaps ${ranged[i].slug}`);
+          expect(bad).toEqual([]);
+        });
+      }
+
       it("every entity has a known type and a unique slug", () => {
         expect(entities.filter((e) => !ENTITY_KINDS[e.type]).map((e) => `${e.slug}: ${e.type}`)).toEqual([]);
         expect(slugs.size).toBe(entities.length);

@@ -20,6 +20,8 @@ export interface ExportEntity {
 export interface ExportSession {
   number: number;
   slug: string;
+  /** site_slug of the session's campaign; absent in exports before the campaign split. */
+  campaign?: string;
   title: string;
   date: string;
   fcDate: string;
@@ -29,6 +31,16 @@ export interface ExportSession {
   entities: { role: string; target: string }[];
 }
 
+export interface ExportCampaign {
+  name: string;
+  slug: string;
+  summary: string;
+  status: string;
+  levelRange: string;
+  firstSession: number | null;
+  lastSession: number | null;
+}
+
 export interface ExportMeta {
   campaign: string;
   slug: string;
@@ -36,6 +48,8 @@ export interface ExportMeta {
   summary: string;
   latestSession: number;
   exportedAt: string;
+  /** The party's campaigns, in order of first session; absent in exports before the campaign split. */
+  campaigns?: ExportCampaign[];
 }
 
 export type PathForSlug = (slug: string) => string | null;
@@ -94,6 +108,7 @@ export function sessionNodeData(s: ExportSession, pathForSlug: PathForSlug, onUn
   return {
     number: s.number,
     slug: s.slug,
+    campaignSlug: orNull(s.campaign),
     name: s.title,
     date: orNull(s.date),
     fcDate: orNull(s.fcDate),
@@ -112,5 +127,19 @@ export function campaignNodeData(m: ExportMeta) {
     summary: orNull(m.summary),
     latestSession: m.latestSession ?? null,
     exportedAt: m.exportedAt ?? null,
+  };
+}
+
+/** One CampaignPart node per meta.campaigns entry; `order` keeps the export's first-session order. */
+export function campaignPartNodeData(c: ExportCampaign, order: number) {
+  return {
+    name: c.name,
+    slug: c.slug,
+    order,
+    summary: orNull(c.summary),
+    status: orNull(c.status),
+    levelRange: orNull(c.levelRange),
+    firstSession: c.firstSession ?? null,
+    lastSession: c.lastSession ?? null,
   };
 }

@@ -90,6 +90,12 @@ const createResolvers: GatsbyNode["createResolvers"] = ({ createResolvers }) => 
       },
     },
     Session: {
+      campaignPart: {
+        resolve: async (source: { campaignSlug: string | null }, _args: unknown, context: any) =>
+          source.campaignSlug == null
+            ? null
+            : (await all<any>(context, "CampaignPart")).find((c) => c.slug === source.campaignSlug) ?? null,
+      },
       entities: {
         resolve: async (source: { entityRefs: { role: string; target: string }[] }, _args: unknown, context: any) => {
           const bySlug = await entitiesBySlug(context);

@@ -26,7 +26,7 @@ Tests: `gatsby/export.test.ts` (mapping and link helpers) and `gatsby/data-contr
 
 ### Data contract (`data/hunt-for-vecna/`)
 
-`entities.json` (slug, name, type, pronounced, summary, publicBody, facts[{text, session}], relationships[{type, target}], sessions[], images[], fields{}), `sessions.json` (number, slug, title, date, fcDate, fcEnd, summary, publicBody, entities[{role, target}]), `meta.json`, `images/`. Slugs are globally unique. Text links are `[text](entity:<slug>)`. Never hand-edit `data/`; it is replaced wholesale by each export.
+`entities.json` (slug, name, type, pronounced, summary, publicBody, facts[{text, session}], relationships[{type, target}], sessions[], images[], fields{}), `sessions.json` (number, slug, campaign, title, date, fcDate, fcEnd, summary, publicBody, entities[{role, target}]), `meta.json` (home campaign name, slug, party, summary, latestSession, exportedAt, and `campaigns[{name, slug, summary, status, levelRange, firstSession, lastSession}]`: the party's campaigns in play order), `images/`. Sessions group under `CampaignPart` nodes by `campaign`; both fields are optional, so an older export still builds. Slugs are globally unique. Text links are `[text](entity:<slug>)`. Never hand-edit `data/`; it is replaced wholesale by each export.
 
 ### Pipeline
 

@@ -4,6 +4,7 @@ import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 import { HeroSection } from "../components/hero-section";
 import { CampaignOverview } from "../components/campaign-overview";
+import { CampaignParts } from "../components/campaign-parts";
 import { HomePreviewSections } from "../components/home-preview-sections";
 import { stripLinks } from "../lib/entity-text";
 import { byLatestSession } from "../lib/sessions";
@@ -28,6 +29,7 @@ export default function IndexPage({ data }: PageProps<Queries.HomePageQuery>) {
         }}
       />
       <CampaignOverview latestSession={sessions[0] ?? null} quests={recentQuests} />
+      <CampaignParts campaigns={data.campaigns.nodes} />
       <div className="mx-auto max-w-7xl px-6">
         <div className="h-px bg-border/30" />
       </div>
@@ -50,6 +52,16 @@ export const query = graphql`
     campaign {
       name
       summary
+    }
+    campaigns: allCampaignPart(sort: { order: ASC }) {
+      nodes {
+        name
+        slug
+        status
+        summary
+        firstSession
+        lastSession
+      }
     }
     locations: allLocation {
       nodes {
