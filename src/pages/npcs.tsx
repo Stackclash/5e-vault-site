@@ -1,10 +1,11 @@
 import React from "react";
-import { graphql, Link, PageProps } from "gatsby";
+import { graphql, PageProps } from "gatsby";
 import { Users, User } from "lucide-react";
 import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
-import { EntityImage } from "../components/entity-image";
+import { EntityCard } from "../components/entity-card";
+import { stripLinks } from "../lib/entity-text";
 
 export default function NpcsPage({ data }: PageProps<Queries.NpcsListQuery>) {
   const npcs = data.npcs.nodes;
@@ -24,27 +25,15 @@ export default function NpcsPage({ data }: PageProps<Queries.NpcsListQuery>) {
           <p className="text-muted-foreground">No NPCs recorded yet.</p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {npcs.map((npc) => {
-              const occupation = (npc.occupation ?? []).filter(Boolean).join(", ");
-              const meta = [npc.race, occupation].filter(Boolean).join(" · ");
-              return (
-                <Link
-                  key={npc.slug}
-                  to={`/npcs/${npc.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-border/50 bg-card transition-colors hover:border-primary/30"
-                >
-                  <div className="aspect-[3/4] overflow-hidden">
-                    <EntityImage image={npc.image} alt={npc.name} icon={User} />
-                  </div>
-                  <div className="p-5">
-                    {meta && (
-                      <p className="mb-1 text-xs tracking-wider uppercase text-muted-foreground">{meta}</p>
-                    )}
-                    <h3 className="font-serif text-lg font-bold tracking-wide text-foreground">{npc.name}</h3>
-                  </div>
-                </Link>
-              );
-            })}
+            {npcs.map((npc) => (
+              <EntityCard
+                key={npc.slug}
+                entity={npc}
+                icon={User}
+                imageAspect="aspect-[3/4]"
+                eyebrow={npc.details.find((d) => d.label === "Occupation")?.values.map(stripLinks).join(", ")}
+              />
+            ))}
           </div>
         )}
       </section>
@@ -60,10 +49,12 @@ export const query = graphql`
   query NpcsList {
     npcs: allNpc(sort: { name: ASC }) {
       nodes {
-        name
-        slug
-        race
-        occupation
+        ...EntityRefFields
+        summary
+        details {
+          label
+          values
+        }
         image {
           childImageSharp {
             gatsbyImageData(width: 400, aspectRatio: 0.75, placeholder: BLURRED, transformOptions: { cropFocus: NORTH })

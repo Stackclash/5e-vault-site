@@ -52,18 +52,23 @@ type BooleanQueryOperatorInput = {
 
 type Campaign = Node & {
   readonly children: ReadonlyArray<Node>;
+  readonly exportedAt: Maybe<Scalars['Date']>;
   readonly id: Scalars['ID'];
   readonly internal: Internal;
-  readonly locations: Maybe<ReadonlyArray<Maybe<Location>>>;
+  readonly latestSession: Maybe<Scalars['Int']>;
   readonly name: Scalars['String'];
-  readonly npcs: Maybe<ReadonlyArray<Maybe<Npc>>>;
   readonly parent: Maybe<Node>;
-  readonly party: Maybe<Party>;
-  readonly publicPremise: Maybe<Scalars['String']>;
-  readonly quests: Maybe<ReadonlyArray<Maybe<Quest>>>;
-  readonly sessions: Maybe<ReadonlyArray<Maybe<Session>>>;
+  readonly party: Maybe<Scalars['String']>;
   readonly slug: Scalars['String'];
-  readonly world: Maybe<World>;
+  readonly summary: Maybe<Scalars['String']>;
+};
+
+
+type Campaign_exportedAtArgs = {
+  difference: InputMaybe<Scalars['String']>;
+  formatString: InputMaybe<Scalars['String']>;
+  fromNow: InputMaybe<Scalars['Boolean']>;
+  locale: InputMaybe<Scalars['String']>;
 };
 
 type CampaignConnection = {
@@ -113,30 +118,28 @@ type CampaignEdge = {
 
 type CampaignFieldSelector = {
   readonly children: InputMaybe<NodeFieldSelector>;
+  readonly exportedAt: InputMaybe<FieldSelectorEnum>;
   readonly id: InputMaybe<FieldSelectorEnum>;
   readonly internal: InputMaybe<InternalFieldSelector>;
-  readonly locations: InputMaybe<LocationFieldSelector>;
+  readonly latestSession: InputMaybe<FieldSelectorEnum>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
-  readonly party: InputMaybe<PartyFieldSelector>;
-  readonly publicPremise: InputMaybe<FieldSelectorEnum>;
-  readonly sessions: InputMaybe<SessionFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
-  readonly world: InputMaybe<WorldFieldSelector>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
 type CampaignFilterInput = {
   readonly children: InputMaybe<NodeFilterListInput>;
+  readonly exportedAt: InputMaybe<DateQueryOperatorInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
-  readonly locations: InputMaybe<LocationFilterListInput>;
+  readonly latestSession: InputMaybe<IntQueryOperatorInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
-  readonly party: InputMaybe<PartyFilterInput>;
-  readonly publicPremise: InputMaybe<StringQueryOperatorInput>;
-  readonly sessions: InputMaybe<SessionFilterListInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
-  readonly world: InputMaybe<WorldFilterInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 type CampaignFilterListInput = {
@@ -186,16 +189,15 @@ type CampaignGroupConnection_sumArgs = {
 
 type CampaignSortInput = {
   readonly children: InputMaybe<NodeSortInput>;
+  readonly exportedAt: InputMaybe<SortOrderEnum>;
   readonly id: InputMaybe<SortOrderEnum>;
   readonly internal: InputMaybe<InternalSortInput>;
-  readonly locations: InputMaybe<LocationSortInput>;
+  readonly latestSession: InputMaybe<SortOrderEnum>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
-  readonly party: InputMaybe<PartySortInput>;
-  readonly publicPremise: InputMaybe<SortOrderEnum>;
-  readonly sessions: InputMaybe<SessionSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
-  readonly world: InputMaybe<WorldSortInput>;
+  readonly summary: InputMaybe<SortOrderEnum>;
 };
 
 type DateQueryOperatorInput = {
@@ -207,6 +209,204 @@ type DateQueryOperatorInput = {
   readonly lte: InputMaybe<Scalars['Date']>;
   readonly ne: InputMaybe<Scalars['Date']>;
   readonly nin: InputMaybe<ReadonlyArray<InputMaybe<Scalars['Date']>>>;
+};
+
+type Deity = Entity & Node & {
+  readonly appearances: ReadonlyArray<Session>;
+  readonly children: ReadonlyArray<Node>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
+  readonly id: Scalars['ID'];
+  readonly image: Maybe<File>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
+  readonly internal: Internal;
+  readonly name: Scalars['String'];
+  readonly parent: Maybe<Node>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
+  readonly slug: Scalars['String'];
+  readonly summary: Maybe<Scalars['String']>;
+};
+
+type DeityConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<DeityEdge>;
+  readonly group: ReadonlyArray<DeityGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Deity>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type DeityConnection_distinctArgs = {
+  field: DeityFieldSelector;
+};
+
+
+type DeityConnection_groupArgs = {
+  field: DeityFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type DeityConnection_maxArgs = {
+  field: DeityFieldSelector;
+};
+
+
+type DeityConnection_minArgs = {
+  field: DeityFieldSelector;
+};
+
+
+type DeityConnection_sumArgs = {
+  field: DeityFieldSelector;
+};
+
+type DeityEdge = {
+  readonly next: Maybe<Deity>;
+  readonly node: Deity;
+  readonly previous: Maybe<Deity>;
+};
+
+type DeityFieldSelector = {
+  readonly appearances: InputMaybe<SessionFieldSelector>;
+  readonly children: InputMaybe<NodeFieldSelector>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
+  readonly id: InputMaybe<FieldSelectorEnum>;
+  readonly image: InputMaybe<FileFieldSelector>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
+  readonly internal: InputMaybe<InternalFieldSelector>;
+  readonly name: InputMaybe<FieldSelectorEnum>;
+  readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
+  readonly slug: InputMaybe<FieldSelectorEnum>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
+};
+
+type DeityFilterInput = {
+  readonly appearances: InputMaybe<SessionFilterListInput>;
+  readonly children: InputMaybe<NodeFilterListInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
+  readonly id: InputMaybe<StringQueryOperatorInput>;
+  readonly image: InputMaybe<FileFilterInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
+  readonly internal: InputMaybe<InternalFilterInput>;
+  readonly name: InputMaybe<StringQueryOperatorInput>;
+  readonly parent: InputMaybe<NodeFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
+  readonly slug: InputMaybe<StringQueryOperatorInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
+};
+
+type DeityFilterListInput = {
+  readonly elemMatch: InputMaybe<DeityFilterInput>;
+};
+
+type DeityGroupConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<DeityEdge>;
+  readonly field: Scalars['String'];
+  readonly fieldValue: Maybe<Scalars['String']>;
+  readonly group: ReadonlyArray<DeityGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Deity>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type DeityGroupConnection_distinctArgs = {
+  field: DeityFieldSelector;
+};
+
+
+type DeityGroupConnection_groupArgs = {
+  field: DeityFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type DeityGroupConnection_maxArgs = {
+  field: DeityFieldSelector;
+};
+
+
+type DeityGroupConnection_minArgs = {
+  field: DeityFieldSelector;
+};
+
+
+type DeityGroupConnection_sumArgs = {
+  field: DeityFieldSelector;
+};
+
+type DeitySortInput = {
+  readonly appearances: InputMaybe<SessionSortInput>;
+  readonly children: InputMaybe<NodeSortInput>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
+  readonly id: InputMaybe<SortOrderEnum>;
+  readonly image: InputMaybe<FileSortInput>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
+  readonly internal: InputMaybe<InternalSortInput>;
+  readonly name: InputMaybe<SortOrderEnum>;
+  readonly parent: InputMaybe<NodeSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
+  readonly slug: InputMaybe<SortOrderEnum>;
+  readonly summary: InputMaybe<SortOrderEnum>;
+};
+
+type Detail = {
+  readonly label: Scalars['String'];
+  readonly values: ReadonlyArray<Scalars['String']>;
+};
+
+type DetailFieldSelector = {
+  readonly label: InputMaybe<FieldSelectorEnum>;
+  readonly values: InputMaybe<FieldSelectorEnum>;
+};
+
+type DetailFilterInput = {
+  readonly label: InputMaybe<StringQueryOperatorInput>;
+  readonly values: InputMaybe<StringQueryOperatorInput>;
+};
+
+type DetailFilterListInput = {
+  readonly elemMatch: InputMaybe<DetailFilterInput>;
+};
+
+type DetailSortInput = {
+  readonly label: InputMaybe<SortOrderEnum>;
+  readonly values: InputMaybe<SortOrderEnum>;
 };
 
 type Directory = Node & {
@@ -511,6 +711,378 @@ type DuotoneGradient = {
   readonly shadow: Scalars['String'];
 };
 
+type Entity = {
+  readonly appearances: ReadonlyArray<Session>;
+  readonly children: ReadonlyArray<Node>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
+  readonly id: Scalars['ID'];
+  readonly image: Maybe<File>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
+  readonly internal: Internal;
+  readonly name: Scalars['String'];
+  readonly parent: Maybe<Node>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
+  readonly slug: Scalars['String'];
+  readonly summary: Maybe<Scalars['String']>;
+};
+
+type EntityConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<EntityEdge>;
+  readonly group: ReadonlyArray<EntityGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Entity>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type EntityConnection_distinctArgs = {
+  field: EntityFieldSelector;
+};
+
+
+type EntityConnection_groupArgs = {
+  field: EntityFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type EntityConnection_maxArgs = {
+  field: EntityFieldSelector;
+};
+
+
+type EntityConnection_minArgs = {
+  field: EntityFieldSelector;
+};
+
+
+type EntityConnection_sumArgs = {
+  field: EntityFieldSelector;
+};
+
+type EntityEdge = {
+  readonly next: Maybe<Entity>;
+  readonly node: Entity;
+  readonly previous: Maybe<Entity>;
+};
+
+type EntityFieldSelector = {
+  readonly appearances: InputMaybe<SessionFieldSelector>;
+  readonly children: InputMaybe<NodeFieldSelector>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
+  readonly id: InputMaybe<FieldSelectorEnum>;
+  readonly image: InputMaybe<FileFieldSelector>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
+  readonly internal: InputMaybe<InternalFieldSelector>;
+  readonly name: InputMaybe<FieldSelectorEnum>;
+  readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
+  readonly slug: InputMaybe<FieldSelectorEnum>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
+};
+
+type EntityFilterInput = {
+  readonly appearances: InputMaybe<SessionFilterListInput>;
+  readonly children: InputMaybe<NodeFilterListInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
+  readonly id: InputMaybe<StringQueryOperatorInput>;
+  readonly image: InputMaybe<FileFilterInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
+  readonly internal: InputMaybe<InternalFilterInput>;
+  readonly name: InputMaybe<StringQueryOperatorInput>;
+  readonly parent: InputMaybe<NodeFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
+  readonly slug: InputMaybe<StringQueryOperatorInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
+};
+
+type EntityGroupConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<EntityEdge>;
+  readonly field: Scalars['String'];
+  readonly fieldValue: Maybe<Scalars['String']>;
+  readonly group: ReadonlyArray<EntityGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Entity>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type EntityGroupConnection_distinctArgs = {
+  field: EntityFieldSelector;
+};
+
+
+type EntityGroupConnection_groupArgs = {
+  field: EntityFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type EntityGroupConnection_maxArgs = {
+  field: EntityFieldSelector;
+};
+
+
+type EntityGroupConnection_minArgs = {
+  field: EntityFieldSelector;
+};
+
+
+type EntityGroupConnection_sumArgs = {
+  field: EntityFieldSelector;
+};
+
+type EntitySortInput = {
+  readonly appearances: InputMaybe<SessionSortInput>;
+  readonly children: InputMaybe<NodeSortInput>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
+  readonly id: InputMaybe<SortOrderEnum>;
+  readonly image: InputMaybe<FileSortInput>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
+  readonly internal: InputMaybe<InternalSortInput>;
+  readonly name: InputMaybe<SortOrderEnum>;
+  readonly parent: InputMaybe<NodeSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
+  readonly slug: InputMaybe<SortOrderEnum>;
+  readonly summary: InputMaybe<SortOrderEnum>;
+};
+
+type Fact = {
+  readonly session: Maybe<Session>;
+  readonly sessionNumber: Maybe<Scalars['Int']>;
+  readonly text: Scalars['String'];
+};
+
+type FactFieldSelector = {
+  readonly session: InputMaybe<SessionFieldSelector>;
+  readonly sessionNumber: InputMaybe<FieldSelectorEnum>;
+  readonly text: InputMaybe<FieldSelectorEnum>;
+};
+
+type FactFilterInput = {
+  readonly session: InputMaybe<SessionFilterInput>;
+  readonly sessionNumber: InputMaybe<IntQueryOperatorInput>;
+  readonly text: InputMaybe<StringQueryOperatorInput>;
+};
+
+type FactFilterListInput = {
+  readonly elemMatch: InputMaybe<FactFilterInput>;
+};
+
+type FactSortInput = {
+  readonly session: InputMaybe<SessionSortInput>;
+  readonly sessionNumber: InputMaybe<SortOrderEnum>;
+  readonly text: InputMaybe<SortOrderEnum>;
+};
+
+type Faction = Entity & Node & {
+  readonly appearances: ReadonlyArray<Session>;
+  readonly children: ReadonlyArray<Node>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
+  readonly id: Scalars['ID'];
+  readonly image: Maybe<File>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
+  readonly internal: Internal;
+  readonly name: Scalars['String'];
+  readonly parent: Maybe<Node>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
+  readonly slug: Scalars['String'];
+  readonly summary: Maybe<Scalars['String']>;
+};
+
+type FactionConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<FactionEdge>;
+  readonly group: ReadonlyArray<FactionGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Faction>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type FactionConnection_distinctArgs = {
+  field: FactionFieldSelector;
+};
+
+
+type FactionConnection_groupArgs = {
+  field: FactionFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type FactionConnection_maxArgs = {
+  field: FactionFieldSelector;
+};
+
+
+type FactionConnection_minArgs = {
+  field: FactionFieldSelector;
+};
+
+
+type FactionConnection_sumArgs = {
+  field: FactionFieldSelector;
+};
+
+type FactionEdge = {
+  readonly next: Maybe<Faction>;
+  readonly node: Faction;
+  readonly previous: Maybe<Faction>;
+};
+
+type FactionFieldSelector = {
+  readonly appearances: InputMaybe<SessionFieldSelector>;
+  readonly children: InputMaybe<NodeFieldSelector>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
+  readonly id: InputMaybe<FieldSelectorEnum>;
+  readonly image: InputMaybe<FileFieldSelector>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
+  readonly internal: InputMaybe<InternalFieldSelector>;
+  readonly name: InputMaybe<FieldSelectorEnum>;
+  readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
+  readonly slug: InputMaybe<FieldSelectorEnum>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
+};
+
+type FactionFilterInput = {
+  readonly appearances: InputMaybe<SessionFilterListInput>;
+  readonly children: InputMaybe<NodeFilterListInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
+  readonly id: InputMaybe<StringQueryOperatorInput>;
+  readonly image: InputMaybe<FileFilterInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
+  readonly internal: InputMaybe<InternalFilterInput>;
+  readonly name: InputMaybe<StringQueryOperatorInput>;
+  readonly parent: InputMaybe<NodeFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
+  readonly slug: InputMaybe<StringQueryOperatorInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
+};
+
+type FactionFilterListInput = {
+  readonly elemMatch: InputMaybe<FactionFilterInput>;
+};
+
+type FactionGroupConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<FactionEdge>;
+  readonly field: Scalars['String'];
+  readonly fieldValue: Maybe<Scalars['String']>;
+  readonly group: ReadonlyArray<FactionGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Faction>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type FactionGroupConnection_distinctArgs = {
+  field: FactionFieldSelector;
+};
+
+
+type FactionGroupConnection_groupArgs = {
+  field: FactionFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type FactionGroupConnection_maxArgs = {
+  field: FactionFieldSelector;
+};
+
+
+type FactionGroupConnection_minArgs = {
+  field: FactionFieldSelector;
+};
+
+
+type FactionGroupConnection_sumArgs = {
+  field: FactionFieldSelector;
+};
+
+type FactionSortInput = {
+  readonly appearances: InputMaybe<SessionSortInput>;
+  readonly children: InputMaybe<NodeSortInput>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
+  readonly id: InputMaybe<SortOrderEnum>;
+  readonly image: InputMaybe<FileSortInput>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
+  readonly internal: InputMaybe<InternalSortInput>;
+  readonly name: InputMaybe<SortOrderEnum>;
+  readonly parent: InputMaybe<NodeSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
+  readonly slug: InputMaybe<SortOrderEnum>;
+  readonly summary: InputMaybe<SortOrderEnum>;
+};
+
 type FieldSelectorEnum =
   | 'SELECT';
 
@@ -528,15 +1100,59 @@ type File = Node & {
   readonly blksize: Maybe<Scalars['Int']>;
   readonly blocks: Maybe<Scalars['Int']>;
   readonly changeTime: Scalars['Date'];
+  /** Returns the first child node of type Campaign or null if there are no children of given type on this node */
+  readonly childCampaign: Maybe<Campaign>;
+  /** Returns the first child node of type Deity or null if there are no children of given type on this node */
+  readonly childDeity: Maybe<Deity>;
+  /** Returns the first child node of type Faction or null if there are no children of given type on this node */
+  readonly childFaction: Maybe<Faction>;
   /** Returns the first child node of type ImageSharp or null if there are no children of given type on this node */
   readonly childImageSharp: Maybe<ImageSharp>;
-  /** Returns the first child node of type Mdx or null if there are no children of given type on this node */
-  readonly childMdx: Maybe<Mdx>;
+  /** Returns the first child node of type Item or null if there are no children of given type on this node */
+  readonly childItem: Maybe<Item>;
+  /** Returns the first child node of type Npc or null if there are no children of given type on this node */
+  readonly childNpc: Maybe<Npc>;
+  /** Returns the first child node of type Plane or null if there are no children of given type on this node */
+  readonly childPlane: Maybe<Plane>;
+  /** Returns the first child node of type PointOfInterest or null if there are no children of given type on this node */
+  readonly childPointOfInterest: Maybe<PointOfInterest>;
+  /** Returns the first child node of type Quest or null if there are no children of given type on this node */
+  readonly childQuest: Maybe<Quest>;
+  /** Returns the first child node of type Region or null if there are no children of given type on this node */
+  readonly childRegion: Maybe<Region>;
+  /** Returns the first child node of type Session or null if there are no children of given type on this node */
+  readonly childSession: Maybe<Session>;
+  /** Returns the first child node of type Settlement or null if there are no children of given type on this node */
+  readonly childSettlement: Maybe<Settlement>;
+  /** Returns the first child node of type Shop or null if there are no children of given type on this node */
+  readonly childShop: Maybe<Shop>;
   readonly children: ReadonlyArray<Node>;
+  /** Returns all children nodes filtered by type Campaign */
+  readonly childrenCampaign: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+  /** Returns all children nodes filtered by type Deity */
+  readonly childrenDeity: Maybe<ReadonlyArray<Maybe<Deity>>>;
+  /** Returns all children nodes filtered by type Faction */
+  readonly childrenFaction: Maybe<ReadonlyArray<Maybe<Faction>>>;
   /** Returns all children nodes filtered by type ImageSharp */
   readonly childrenImageSharp: Maybe<ReadonlyArray<Maybe<ImageSharp>>>;
-  /** Returns all children nodes filtered by type Mdx */
-  readonly childrenMdx: Maybe<ReadonlyArray<Maybe<Mdx>>>;
+  /** Returns all children nodes filtered by type Item */
+  readonly childrenItem: Maybe<ReadonlyArray<Maybe<Item>>>;
+  /** Returns all children nodes filtered by type Npc */
+  readonly childrenNpc: Maybe<ReadonlyArray<Maybe<Npc>>>;
+  /** Returns all children nodes filtered by type Plane */
+  readonly childrenPlane: Maybe<ReadonlyArray<Maybe<Plane>>>;
+  /** Returns all children nodes filtered by type PointOfInterest */
+  readonly childrenPointOfInterest: Maybe<ReadonlyArray<Maybe<PointOfInterest>>>;
+  /** Returns all children nodes filtered by type Quest */
+  readonly childrenQuest: Maybe<ReadonlyArray<Maybe<Quest>>>;
+  /** Returns all children nodes filtered by type Region */
+  readonly childrenRegion: Maybe<ReadonlyArray<Maybe<Region>>>;
+  /** Returns all children nodes filtered by type Session */
+  readonly childrenSession: Maybe<ReadonlyArray<Maybe<Session>>>;
+  /** Returns all children nodes filtered by type Settlement */
+  readonly childrenSettlement: Maybe<ReadonlyArray<Maybe<Settlement>>>;
+  /** Returns all children nodes filtered by type Shop */
+  readonly childrenShop: Maybe<ReadonlyArray<Maybe<Shop>>>;
   readonly ctime: Scalars['Date'];
   readonly ctimeMs: Scalars['Float'];
   readonly dev: Scalars['Int'];
@@ -679,11 +1295,33 @@ type FileFieldSelector = {
   readonly blksize: InputMaybe<FieldSelectorEnum>;
   readonly blocks: InputMaybe<FieldSelectorEnum>;
   readonly changeTime: InputMaybe<FieldSelectorEnum>;
+  readonly childCampaign: InputMaybe<CampaignFieldSelector>;
+  readonly childDeity: InputMaybe<DeityFieldSelector>;
+  readonly childFaction: InputMaybe<FactionFieldSelector>;
   readonly childImageSharp: InputMaybe<ImageSharpFieldSelector>;
-  readonly childMdx: InputMaybe<MdxFieldSelector>;
+  readonly childItem: InputMaybe<ItemFieldSelector>;
+  readonly childNpc: InputMaybe<NpcFieldSelector>;
+  readonly childPlane: InputMaybe<PlaneFieldSelector>;
+  readonly childPointOfInterest: InputMaybe<PointOfInterestFieldSelector>;
+  readonly childQuest: InputMaybe<QuestFieldSelector>;
+  readonly childRegion: InputMaybe<RegionFieldSelector>;
+  readonly childSession: InputMaybe<SessionFieldSelector>;
+  readonly childSettlement: InputMaybe<SettlementFieldSelector>;
+  readonly childShop: InputMaybe<ShopFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
+  readonly childrenCampaign: InputMaybe<CampaignFieldSelector>;
+  readonly childrenDeity: InputMaybe<DeityFieldSelector>;
+  readonly childrenFaction: InputMaybe<FactionFieldSelector>;
   readonly childrenImageSharp: InputMaybe<ImageSharpFieldSelector>;
-  readonly childrenMdx: InputMaybe<MdxFieldSelector>;
+  readonly childrenItem: InputMaybe<ItemFieldSelector>;
+  readonly childrenNpc: InputMaybe<NpcFieldSelector>;
+  readonly childrenPlane: InputMaybe<PlaneFieldSelector>;
+  readonly childrenPointOfInterest: InputMaybe<PointOfInterestFieldSelector>;
+  readonly childrenQuest: InputMaybe<QuestFieldSelector>;
+  readonly childrenRegion: InputMaybe<RegionFieldSelector>;
+  readonly childrenSession: InputMaybe<SessionFieldSelector>;
+  readonly childrenSettlement: InputMaybe<SettlementFieldSelector>;
+  readonly childrenShop: InputMaybe<ShopFieldSelector>;
   readonly ctime: InputMaybe<FieldSelectorEnum>;
   readonly ctimeMs: InputMaybe<FieldSelectorEnum>;
   readonly dev: InputMaybe<FieldSelectorEnum>;
@@ -724,11 +1362,33 @@ type FileFilterInput = {
   readonly blksize: InputMaybe<IntQueryOperatorInput>;
   readonly blocks: InputMaybe<IntQueryOperatorInput>;
   readonly changeTime: InputMaybe<DateQueryOperatorInput>;
+  readonly childCampaign: InputMaybe<CampaignFilterInput>;
+  readonly childDeity: InputMaybe<DeityFilterInput>;
+  readonly childFaction: InputMaybe<FactionFilterInput>;
   readonly childImageSharp: InputMaybe<ImageSharpFilterInput>;
-  readonly childMdx: InputMaybe<MdxFilterInput>;
+  readonly childItem: InputMaybe<ItemFilterInput>;
+  readonly childNpc: InputMaybe<NpcFilterInput>;
+  readonly childPlane: InputMaybe<PlaneFilterInput>;
+  readonly childPointOfInterest: InputMaybe<PointOfInterestFilterInput>;
+  readonly childQuest: InputMaybe<QuestFilterInput>;
+  readonly childRegion: InputMaybe<RegionFilterInput>;
+  readonly childSession: InputMaybe<SessionFilterInput>;
+  readonly childSettlement: InputMaybe<SettlementFilterInput>;
+  readonly childShop: InputMaybe<ShopFilterInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
+  readonly childrenCampaign: InputMaybe<CampaignFilterListInput>;
+  readonly childrenDeity: InputMaybe<DeityFilterListInput>;
+  readonly childrenFaction: InputMaybe<FactionFilterListInput>;
   readonly childrenImageSharp: InputMaybe<ImageSharpFilterListInput>;
-  readonly childrenMdx: InputMaybe<MdxFilterListInput>;
+  readonly childrenItem: InputMaybe<ItemFilterListInput>;
+  readonly childrenNpc: InputMaybe<NpcFilterListInput>;
+  readonly childrenPlane: InputMaybe<PlaneFilterListInput>;
+  readonly childrenPointOfInterest: InputMaybe<PointOfInterestFilterListInput>;
+  readonly childrenQuest: InputMaybe<QuestFilterListInput>;
+  readonly childrenRegion: InputMaybe<RegionFilterListInput>;
+  readonly childrenSession: InputMaybe<SessionFilterListInput>;
+  readonly childrenSettlement: InputMaybe<SettlementFilterListInput>;
+  readonly childrenShop: InputMaybe<ShopFilterListInput>;
   readonly ctime: InputMaybe<DateQueryOperatorInput>;
   readonly ctimeMs: InputMaybe<FloatQueryOperatorInput>;
   readonly dev: InputMaybe<IntQueryOperatorInput>;
@@ -810,11 +1470,33 @@ type FileSortInput = {
   readonly blksize: InputMaybe<SortOrderEnum>;
   readonly blocks: InputMaybe<SortOrderEnum>;
   readonly changeTime: InputMaybe<SortOrderEnum>;
+  readonly childCampaign: InputMaybe<CampaignSortInput>;
+  readonly childDeity: InputMaybe<DeitySortInput>;
+  readonly childFaction: InputMaybe<FactionSortInput>;
   readonly childImageSharp: InputMaybe<ImageSharpSortInput>;
-  readonly childMdx: InputMaybe<MdxSortInput>;
+  readonly childItem: InputMaybe<ItemSortInput>;
+  readonly childNpc: InputMaybe<NpcSortInput>;
+  readonly childPlane: InputMaybe<PlaneSortInput>;
+  readonly childPointOfInterest: InputMaybe<PointOfInterestSortInput>;
+  readonly childQuest: InputMaybe<QuestSortInput>;
+  readonly childRegion: InputMaybe<RegionSortInput>;
+  readonly childSession: InputMaybe<SessionSortInput>;
+  readonly childSettlement: InputMaybe<SettlementSortInput>;
+  readonly childShop: InputMaybe<ShopSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
+  readonly childrenCampaign: InputMaybe<CampaignSortInput>;
+  readonly childrenDeity: InputMaybe<DeitySortInput>;
+  readonly childrenFaction: InputMaybe<FactionSortInput>;
   readonly childrenImageSharp: InputMaybe<ImageSharpSortInput>;
-  readonly childrenMdx: InputMaybe<MdxSortInput>;
+  readonly childrenItem: InputMaybe<ItemSortInput>;
+  readonly childrenNpc: InputMaybe<NpcSortInput>;
+  readonly childrenPlane: InputMaybe<PlaneSortInput>;
+  readonly childrenPointOfInterest: InputMaybe<PointOfInterestSortInput>;
+  readonly childrenQuest: InputMaybe<QuestSortInput>;
+  readonly childrenRegion: InputMaybe<RegionSortInput>;
+  readonly childrenSession: InputMaybe<SessionSortInput>;
+  readonly childrenSettlement: InputMaybe<SettlementSortInput>;
+  readonly childrenShop: InputMaybe<ShopSortInput>;
   readonly ctime: InputMaybe<SortOrderEnum>;
   readonly ctimeMs: InputMaybe<SortOrderEnum>;
   readonly dev: InputMaybe<SortOrderEnum>;
@@ -1381,6 +2063,180 @@ type InternalSortInput = {
   readonly type: InputMaybe<SortOrderEnum>;
 };
 
+type Item = Entity & Node & {
+  readonly appearances: ReadonlyArray<Session>;
+  readonly children: ReadonlyArray<Node>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
+  readonly id: Scalars['ID'];
+  readonly image: Maybe<File>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
+  readonly internal: Internal;
+  readonly name: Scalars['String'];
+  readonly parent: Maybe<Node>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
+  readonly slug: Scalars['String'];
+  readonly summary: Maybe<Scalars['String']>;
+};
+
+type ItemConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<ItemEdge>;
+  readonly group: ReadonlyArray<ItemGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Item>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type ItemConnection_distinctArgs = {
+  field: ItemFieldSelector;
+};
+
+
+type ItemConnection_groupArgs = {
+  field: ItemFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type ItemConnection_maxArgs = {
+  field: ItemFieldSelector;
+};
+
+
+type ItemConnection_minArgs = {
+  field: ItemFieldSelector;
+};
+
+
+type ItemConnection_sumArgs = {
+  field: ItemFieldSelector;
+};
+
+type ItemEdge = {
+  readonly next: Maybe<Item>;
+  readonly node: Item;
+  readonly previous: Maybe<Item>;
+};
+
+type ItemFieldSelector = {
+  readonly appearances: InputMaybe<SessionFieldSelector>;
+  readonly children: InputMaybe<NodeFieldSelector>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
+  readonly id: InputMaybe<FieldSelectorEnum>;
+  readonly image: InputMaybe<FileFieldSelector>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
+  readonly internal: InputMaybe<InternalFieldSelector>;
+  readonly name: InputMaybe<FieldSelectorEnum>;
+  readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
+  readonly slug: InputMaybe<FieldSelectorEnum>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
+};
+
+type ItemFilterInput = {
+  readonly appearances: InputMaybe<SessionFilterListInput>;
+  readonly children: InputMaybe<NodeFilterListInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
+  readonly id: InputMaybe<StringQueryOperatorInput>;
+  readonly image: InputMaybe<FileFilterInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
+  readonly internal: InputMaybe<InternalFilterInput>;
+  readonly name: InputMaybe<StringQueryOperatorInput>;
+  readonly parent: InputMaybe<NodeFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
+  readonly slug: InputMaybe<StringQueryOperatorInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
+};
+
+type ItemFilterListInput = {
+  readonly elemMatch: InputMaybe<ItemFilterInput>;
+};
+
+type ItemGroupConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<ItemEdge>;
+  readonly field: Scalars['String'];
+  readonly fieldValue: Maybe<Scalars['String']>;
+  readonly group: ReadonlyArray<ItemGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Item>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type ItemGroupConnection_distinctArgs = {
+  field: ItemFieldSelector;
+};
+
+
+type ItemGroupConnection_groupArgs = {
+  field: ItemFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type ItemGroupConnection_maxArgs = {
+  field: ItemFieldSelector;
+};
+
+
+type ItemGroupConnection_minArgs = {
+  field: ItemFieldSelector;
+};
+
+
+type ItemGroupConnection_sumArgs = {
+  field: ItemFieldSelector;
+};
+
+type ItemSortInput = {
+  readonly appearances: InputMaybe<SessionSortInput>;
+  readonly children: InputMaybe<NodeSortInput>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
+  readonly id: InputMaybe<SortOrderEnum>;
+  readonly image: InputMaybe<FileSortInput>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
+  readonly internal: InputMaybe<InternalSortInput>;
+  readonly name: InputMaybe<SortOrderEnum>;
+  readonly parent: InputMaybe<NodeSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
+  readonly slug: InputMaybe<SortOrderEnum>;
+  readonly summary: InputMaybe<SortOrderEnum>;
+};
+
 type JPGOptions = {
   readonly progressive: InputMaybe<Scalars['Boolean']>;
   readonly quality: InputMaybe<Scalars['Int']>;
@@ -1396,18 +2252,24 @@ type JSONQueryOperatorInput = {
 };
 
 type Location = {
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+  readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
-  readonly childrenLocations: Maybe<ReadonlyArray<Maybe<Location>>>;
-  readonly history: Maybe<Scalars['String']>;
+  readonly childrenLocations: ReadonlyArray<Location>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
   readonly id: Scalars['ID'];
   readonly image: Maybe<File>;
-  readonly images: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
   readonly internal: Internal;
   readonly name: Scalars['String'];
-  readonly overview: Maybe<Scalars['String']>;
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
   readonly slug: Scalars['String'];
   readonly summary: Maybe<Scalars['String']>;
 };
@@ -1458,35 +2320,47 @@ type LocationEdge = {
 };
 
 type LocationFieldSelector = {
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
+  readonly appearances: InputMaybe<SessionFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
   readonly childrenLocations: InputMaybe<LocationFieldSelector>;
-  readonly history: InputMaybe<FieldSelectorEnum>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
   readonly id: InputMaybe<FieldSelectorEnum>;
   readonly image: InputMaybe<FileFieldSelector>;
-  readonly images: InputMaybe<FieldSelectorEnum>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly overview: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
   readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
 type LocationFilterInput = {
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
+  readonly appearances: InputMaybe<SessionFilterListInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
   readonly childrenLocations: InputMaybe<LocationFilterListInput>;
-  readonly history: InputMaybe<StringQueryOperatorInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
   readonly image: InputMaybe<FileFilterInput>;
-  readonly images: InputMaybe<StringQueryOperatorInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly overview: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
   readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
@@ -1537,668 +2411,26 @@ type LocationGroupConnection_sumArgs = {
 };
 
 type LocationSortInput = {
-  readonly campaigns: InputMaybe<CampaignSortInput>;
+  readonly appearances: InputMaybe<SessionSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
   readonly childrenLocations: InputMaybe<LocationSortInput>;
-  readonly history: InputMaybe<SortOrderEnum>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
   readonly id: InputMaybe<SortOrderEnum>;
   readonly image: InputMaybe<FileSortInput>;
-  readonly images: InputMaybe<SortOrderEnum>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
-  readonly overview: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
   readonly summary: InputMaybe<SortOrderEnum>;
-};
-
-type Mdx = Node & {
-  readonly body: Maybe<Scalars['String']>;
-  /** Returns the first child node of type Campaign or null if there are no children of given type on this node */
-  readonly childCampaign: Maybe<Campaign>;
-  /** Returns the first child node of type Npc or null if there are no children of given type on this node */
-  readonly childNpc: Maybe<Npc>;
-  /** Returns the first child node of type Party or null if there are no children of given type on this node */
-  readonly childParty: Maybe<Party>;
-  /** Returns the first child node of type PointOfInterest or null if there are no children of given type on this node */
-  readonly childPointOfInterest: Maybe<PointOfInterest>;
-  /** Returns the first child node of type Quest or null if there are no children of given type on this node */
-  readonly childQuest: Maybe<Quest>;
-  /** Returns the first child node of type Region or null if there are no children of given type on this node */
-  readonly childRegion: Maybe<Region>;
-  /** Returns the first child node of type Session or null if there are no children of given type on this node */
-  readonly childSession: Maybe<Session>;
-  /** Returns the first child node of type Settlement or null if there are no children of given type on this node */
-  readonly childSettlement: Maybe<Settlement>;
-  /** Returns the first child node of type Shop or null if there are no children of given type on this node */
-  readonly childShop: Maybe<Shop>;
-  /** Returns the first child node of type World or null if there are no children of given type on this node */
-  readonly childWorld: Maybe<World>;
-  readonly children: ReadonlyArray<Node>;
-  /** Returns all children nodes filtered by type Campaign */
-  readonly childrenCampaign: Maybe<ReadonlyArray<Maybe<Campaign>>>;
-  /** Returns all children nodes filtered by type Npc */
-  readonly childrenNpc: Maybe<ReadonlyArray<Maybe<Npc>>>;
-  /** Returns all children nodes filtered by type Party */
-  readonly childrenParty: Maybe<ReadonlyArray<Maybe<Party>>>;
-  /** Returns all children nodes filtered by type PointOfInterest */
-  readonly childrenPointOfInterest: Maybe<ReadonlyArray<Maybe<PointOfInterest>>>;
-  /** Returns all children nodes filtered by type Quest */
-  readonly childrenQuest: Maybe<ReadonlyArray<Maybe<Quest>>>;
-  /** Returns all children nodes filtered by type Region */
-  readonly childrenRegion: Maybe<ReadonlyArray<Maybe<Region>>>;
-  /** Returns all children nodes filtered by type Session */
-  readonly childrenSession: Maybe<ReadonlyArray<Maybe<Session>>>;
-  /** Returns all children nodes filtered by type Settlement */
-  readonly childrenSettlement: Maybe<ReadonlyArray<Maybe<Settlement>>>;
-  /** Returns all children nodes filtered by type Shop */
-  readonly childrenShop: Maybe<ReadonlyArray<Maybe<Shop>>>;
-  /** Returns all children nodes filtered by type World */
-  readonly childrenWorld: Maybe<ReadonlyArray<Maybe<World>>>;
-  readonly excerpt: Maybe<Scalars['String']>;
-  readonly frontmatter: Maybe<MdxFrontmatter>;
-  readonly id: Scalars['ID'];
-  readonly internal: Internal;
-  readonly parent: Maybe<Node>;
-  readonly tableOfContents: Maybe<Scalars['JSON']>;
-};
-
-
-type Mdx_excerptArgs = {
-  pruneLength?: InputMaybe<Scalars['Int']>;
-};
-
-
-type Mdx_tableOfContentsArgs = {
-  maxDepth: InputMaybe<Scalars['Int']>;
-};
-
-type MdxConnection = {
-  readonly distinct: ReadonlyArray<Scalars['String']>;
-  readonly edges: ReadonlyArray<MdxEdge>;
-  readonly group: ReadonlyArray<MdxGroupConnection>;
-  readonly max: Maybe<Scalars['Float']>;
-  readonly min: Maybe<Scalars['Float']>;
-  readonly nodes: ReadonlyArray<Mdx>;
-  readonly pageInfo: PageInfo;
-  readonly sum: Maybe<Scalars['Float']>;
-  readonly totalCount: Scalars['Int'];
-};
-
-
-type MdxConnection_distinctArgs = {
-  field: MdxFieldSelector;
-};
-
-
-type MdxConnection_groupArgs = {
-  field: MdxFieldSelector;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-};
-
-
-type MdxConnection_maxArgs = {
-  field: MdxFieldSelector;
-};
-
-
-type MdxConnection_minArgs = {
-  field: MdxFieldSelector;
-};
-
-
-type MdxConnection_sumArgs = {
-  field: MdxFieldSelector;
-};
-
-type MdxEdge = {
-  readonly next: Maybe<Mdx>;
-  readonly node: Mdx;
-  readonly previous: Maybe<Mdx>;
-};
-
-type MdxFieldSelector = {
-  readonly body: InputMaybe<FieldSelectorEnum>;
-  readonly childCampaign: InputMaybe<CampaignFieldSelector>;
-  readonly childNpc: InputMaybe<NpcFieldSelector>;
-  readonly childParty: InputMaybe<PartyFieldSelector>;
-  readonly childPointOfInterest: InputMaybe<PointOfInterestFieldSelector>;
-  readonly childQuest: InputMaybe<QuestFieldSelector>;
-  readonly childRegion: InputMaybe<RegionFieldSelector>;
-  readonly childSession: InputMaybe<SessionFieldSelector>;
-  readonly childSettlement: InputMaybe<SettlementFieldSelector>;
-  readonly childShop: InputMaybe<ShopFieldSelector>;
-  readonly childWorld: InputMaybe<WorldFieldSelector>;
-  readonly children: InputMaybe<NodeFieldSelector>;
-  readonly childrenCampaign: InputMaybe<CampaignFieldSelector>;
-  readonly childrenNpc: InputMaybe<NpcFieldSelector>;
-  readonly childrenParty: InputMaybe<PartyFieldSelector>;
-  readonly childrenPointOfInterest: InputMaybe<PointOfInterestFieldSelector>;
-  readonly childrenQuest: InputMaybe<QuestFieldSelector>;
-  readonly childrenRegion: InputMaybe<RegionFieldSelector>;
-  readonly childrenSession: InputMaybe<SessionFieldSelector>;
-  readonly childrenSettlement: InputMaybe<SettlementFieldSelector>;
-  readonly childrenShop: InputMaybe<ShopFieldSelector>;
-  readonly childrenWorld: InputMaybe<WorldFieldSelector>;
-  readonly excerpt: InputMaybe<FieldSelectorEnum>;
-  readonly frontmatter: InputMaybe<MdxFrontmatterFieldSelector>;
-  readonly id: InputMaybe<FieldSelectorEnum>;
-  readonly internal: InputMaybe<InternalFieldSelector>;
-  readonly parent: InputMaybe<NodeFieldSelector>;
-  readonly tableOfContents: InputMaybe<FieldSelectorEnum>;
-};
-
-type MdxFilterInput = {
-  readonly body: InputMaybe<StringQueryOperatorInput>;
-  readonly childCampaign: InputMaybe<CampaignFilterInput>;
-  readonly childNpc: InputMaybe<NpcFilterInput>;
-  readonly childParty: InputMaybe<PartyFilterInput>;
-  readonly childPointOfInterest: InputMaybe<PointOfInterestFilterInput>;
-  readonly childQuest: InputMaybe<QuestFilterInput>;
-  readonly childRegion: InputMaybe<RegionFilterInput>;
-  readonly childSession: InputMaybe<SessionFilterInput>;
-  readonly childSettlement: InputMaybe<SettlementFilterInput>;
-  readonly childShop: InputMaybe<ShopFilterInput>;
-  readonly childWorld: InputMaybe<WorldFilterInput>;
-  readonly children: InputMaybe<NodeFilterListInput>;
-  readonly childrenCampaign: InputMaybe<CampaignFilterListInput>;
-  readonly childrenNpc: InputMaybe<NpcFilterListInput>;
-  readonly childrenParty: InputMaybe<PartyFilterListInput>;
-  readonly childrenPointOfInterest: InputMaybe<PointOfInterestFilterListInput>;
-  readonly childrenQuest: InputMaybe<QuestFilterListInput>;
-  readonly childrenRegion: InputMaybe<RegionFilterListInput>;
-  readonly childrenSession: InputMaybe<SessionFilterListInput>;
-  readonly childrenSettlement: InputMaybe<SettlementFilterListInput>;
-  readonly childrenShop: InputMaybe<ShopFilterListInput>;
-  readonly childrenWorld: InputMaybe<WorldFilterListInput>;
-  readonly excerpt: InputMaybe<StringQueryOperatorInput>;
-  readonly frontmatter: InputMaybe<MdxFrontmatterFilterInput>;
-  readonly id: InputMaybe<StringQueryOperatorInput>;
-  readonly internal: InputMaybe<InternalFilterInput>;
-  readonly parent: InputMaybe<NodeFilterInput>;
-  readonly tableOfContents: InputMaybe<JSONQueryOperatorInput>;
-};
-
-type MdxFilterListInput = {
-  readonly elemMatch: InputMaybe<MdxFilterInput>;
-};
-
-type MdxFrontmatter = {
-  readonly aat_render_enabled: Maybe<Scalars['Boolean']>;
-  readonly active: Maybe<MdxFrontmatterActive>;
-  readonly age: Maybe<Scalars['Int']>;
-  readonly aliases: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly alignment: Maybe<Scalars['String']>;
-  readonly banner_y: Maybe<Scalars['Int']>;
-  readonly bond: Maybe<Scalars['String']>;
-  readonly calendar: Maybe<Scalars['String']>;
-  readonly campaign: Maybe<Scalars['String']>;
-  readonly completed: Maybe<MdxFrontmatterCompleted>;
-  readonly condition: Maybe<Scalars['String']>;
-  readonly cost_modifier: Maybe<Scalars['Int']>;
-  readonly cssclasses: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly date: Maybe<Scalars['Date']>;
-  readonly description: Maybe<Scalars['String']>;
-  readonly dislikes: Maybe<Scalars['String']>;
-  readonly economic_scale: Maybe<Scalars['Float']>;
-  readonly encumbered: Maybe<Scalars['Boolean']>;
-  readonly exhaustion_level: Maybe<Scalars['Int']>;
-  readonly exports: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly fc_category: Maybe<Scalars['String']>;
-  readonly fc_date: Maybe<Scalars['String']>;
-  readonly fc_end: Maybe<Scalars['String']>;
-  readonly flaw: Maybe<Scalars['String']>;
-  readonly gender: Maybe<Scalars['String']>;
-  readonly government: Maybe<Scalars['String']>;
-  readonly groups: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly history: Maybe<Scalars['String']>;
-  readonly hours_per_day: Maybe<Scalars['Int']>;
-  readonly ideal: Maybe<Scalars['String']>;
-  readonly images: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly items: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly likes: Maybe<Scalars['String']>;
-  readonly location: Maybe<Scalars['String']>;
-  readonly locations: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly movement: Maybe<Scalars['String']>;
-  readonly npcs: Maybe<ReadonlyArray<Maybe<MdxFrontmatterNpcs>>>;
-  readonly obsidianUIMode: Maybe<Scalars['String']>;
-  readonly occupation: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly owners: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly party: Maybe<Scalars['String']>;
-  readonly partyRelationships: Maybe<MdxFrontmatterPartyRelationships>;
-  readonly personality: Maybe<Scalars['String']>;
-  readonly population: Maybe<Scalars['Int']>;
-  readonly prep_notes: Maybe<Scalars['String']>;
-  readonly pronounced: Maybe<Scalars['String']>;
-  readonly race: Maybe<Scalars['String']>;
-  readonly relationships: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly resources: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly rulers: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly secrets: Maybe<Scalars['String']>;
-  readonly size: Maybe<Scalars['String']>;
-  readonly speed: Maybe<Scalars['String']>;
-  readonly staff: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly statblock: Maybe<Scalars['String']>;
-  readonly steps: Maybe<ReadonlyArray<Maybe<MdxFrontmatterSteps>>>;
-  readonly summary: Maybe<Scalars['String']>;
-  readonly tags: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly terrain: Maybe<Scalars['String']>;
-  readonly timelines: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly travel_bonus: Maybe<Scalars['Int']>;
-  readonly travel_calc: Maybe<Scalars['Float']>;
-  readonly travel_hours_per_day: Maybe<Scalars['Int']>;
-  readonly travel_multiplier: Maybe<Scalars['Int']>;
-  readonly travel_speed: Maybe<Scalars['Float']>;
-  readonly type: Maybe<Scalars['String']>;
-  readonly var_mins: Maybe<Scalars['Int']>;
-  readonly world: Maybe<Scalars['String']>;
-};
-
-
-type MdxFrontmatter_dateArgs = {
-  difference: InputMaybe<Scalars['String']>;
-  formatString: InputMaybe<Scalars['String']>;
-  fromNow: InputMaybe<Scalars['Boolean']>;
-  locale: InputMaybe<Scalars['String']>;
-};
-
-type MdxFrontmatterActive = {
-  readonly Midnight_Covenant: Maybe<Scalars['Boolean']>;
-};
-
-type MdxFrontmatterActiveFieldSelector = {
-  readonly Midnight_Covenant: InputMaybe<FieldSelectorEnum>;
-};
-
-type MdxFrontmatterActiveFilterInput = {
-  readonly Midnight_Covenant: InputMaybe<BooleanQueryOperatorInput>;
-};
-
-type MdxFrontmatterActiveSortInput = {
-  readonly Midnight_Covenant: InputMaybe<SortOrderEnum>;
-};
-
-type MdxFrontmatterCompleted = {
-  readonly Midnight_Covenant: Maybe<Scalars['Boolean']>;
-};
-
-type MdxFrontmatterCompletedFieldSelector = {
-  readonly Midnight_Covenant: InputMaybe<FieldSelectorEnum>;
-};
-
-type MdxFrontmatterCompletedFilterInput = {
-  readonly Midnight_Covenant: InputMaybe<BooleanQueryOperatorInput>;
-};
-
-type MdxFrontmatterCompletedSortInput = {
-  readonly Midnight_Covenant: InputMaybe<SortOrderEnum>;
-};
-
-type MdxFrontmatterFieldSelector = {
-  readonly aat_render_enabled: InputMaybe<FieldSelectorEnum>;
-  readonly active: InputMaybe<MdxFrontmatterActiveFieldSelector>;
-  readonly age: InputMaybe<FieldSelectorEnum>;
-  readonly aliases: InputMaybe<FieldSelectorEnum>;
-  readonly alignment: InputMaybe<FieldSelectorEnum>;
-  readonly banner_y: InputMaybe<FieldSelectorEnum>;
-  readonly bond: InputMaybe<FieldSelectorEnum>;
-  readonly calendar: InputMaybe<FieldSelectorEnum>;
-  readonly campaign: InputMaybe<FieldSelectorEnum>;
-  readonly completed: InputMaybe<MdxFrontmatterCompletedFieldSelector>;
-  readonly condition: InputMaybe<FieldSelectorEnum>;
-  readonly cost_modifier: InputMaybe<FieldSelectorEnum>;
-  readonly cssclasses: InputMaybe<FieldSelectorEnum>;
-  readonly date: InputMaybe<FieldSelectorEnum>;
-  readonly description: InputMaybe<FieldSelectorEnum>;
-  readonly dislikes: InputMaybe<FieldSelectorEnum>;
-  readonly economic_scale: InputMaybe<FieldSelectorEnum>;
-  readonly encumbered: InputMaybe<FieldSelectorEnum>;
-  readonly exhaustion_level: InputMaybe<FieldSelectorEnum>;
-  readonly exports: InputMaybe<FieldSelectorEnum>;
-  readonly fc_category: InputMaybe<FieldSelectorEnum>;
-  readonly fc_date: InputMaybe<FieldSelectorEnum>;
-  readonly fc_end: InputMaybe<FieldSelectorEnum>;
-  readonly flaw: InputMaybe<FieldSelectorEnum>;
-  readonly gender: InputMaybe<FieldSelectorEnum>;
-  readonly government: InputMaybe<FieldSelectorEnum>;
-  readonly groups: InputMaybe<FieldSelectorEnum>;
-  readonly history: InputMaybe<FieldSelectorEnum>;
-  readonly hours_per_day: InputMaybe<FieldSelectorEnum>;
-  readonly ideal: InputMaybe<FieldSelectorEnum>;
-  readonly images: InputMaybe<FieldSelectorEnum>;
-  readonly items: InputMaybe<FieldSelectorEnum>;
-  readonly likes: InputMaybe<FieldSelectorEnum>;
-  readonly location: InputMaybe<FieldSelectorEnum>;
-  readonly locations: InputMaybe<FieldSelectorEnum>;
-  readonly movement: InputMaybe<FieldSelectorEnum>;
-  readonly npcs: InputMaybe<MdxFrontmatterNpcsFieldSelector>;
-  readonly obsidianUIMode: InputMaybe<FieldSelectorEnum>;
-  readonly occupation: InputMaybe<FieldSelectorEnum>;
-  readonly owners: InputMaybe<FieldSelectorEnum>;
-  readonly party: InputMaybe<FieldSelectorEnum>;
-  readonly partyRelationships: InputMaybe<MdxFrontmatterPartyRelationshipsFieldSelector>;
-  readonly personality: InputMaybe<FieldSelectorEnum>;
-  readonly population: InputMaybe<FieldSelectorEnum>;
-  readonly prep_notes: InputMaybe<FieldSelectorEnum>;
-  readonly pronounced: InputMaybe<FieldSelectorEnum>;
-  readonly race: InputMaybe<FieldSelectorEnum>;
-  readonly relationships: InputMaybe<FieldSelectorEnum>;
-  readonly resources: InputMaybe<FieldSelectorEnum>;
-  readonly rulers: InputMaybe<FieldSelectorEnum>;
-  readonly secrets: InputMaybe<FieldSelectorEnum>;
-  readonly size: InputMaybe<FieldSelectorEnum>;
-  readonly speed: InputMaybe<FieldSelectorEnum>;
-  readonly staff: InputMaybe<FieldSelectorEnum>;
-  readonly statblock: InputMaybe<FieldSelectorEnum>;
-  readonly steps: InputMaybe<MdxFrontmatterStepsFieldSelector>;
-  readonly summary: InputMaybe<FieldSelectorEnum>;
-  readonly tags: InputMaybe<FieldSelectorEnum>;
-  readonly terrain: InputMaybe<FieldSelectorEnum>;
-  readonly timelines: InputMaybe<FieldSelectorEnum>;
-  readonly travel_bonus: InputMaybe<FieldSelectorEnum>;
-  readonly travel_calc: InputMaybe<FieldSelectorEnum>;
-  readonly travel_hours_per_day: InputMaybe<FieldSelectorEnum>;
-  readonly travel_multiplier: InputMaybe<FieldSelectorEnum>;
-  readonly travel_speed: InputMaybe<FieldSelectorEnum>;
-  readonly type: InputMaybe<FieldSelectorEnum>;
-  readonly var_mins: InputMaybe<FieldSelectorEnum>;
-  readonly world: InputMaybe<FieldSelectorEnum>;
-};
-
-type MdxFrontmatterFilterInput = {
-  readonly aat_render_enabled: InputMaybe<BooleanQueryOperatorInput>;
-  readonly active: InputMaybe<MdxFrontmatterActiveFilterInput>;
-  readonly age: InputMaybe<IntQueryOperatorInput>;
-  readonly aliases: InputMaybe<StringQueryOperatorInput>;
-  readonly alignment: InputMaybe<StringQueryOperatorInput>;
-  readonly banner_y: InputMaybe<IntQueryOperatorInput>;
-  readonly bond: InputMaybe<StringQueryOperatorInput>;
-  readonly calendar: InputMaybe<StringQueryOperatorInput>;
-  readonly campaign: InputMaybe<StringQueryOperatorInput>;
-  readonly completed: InputMaybe<MdxFrontmatterCompletedFilterInput>;
-  readonly condition: InputMaybe<StringQueryOperatorInput>;
-  readonly cost_modifier: InputMaybe<IntQueryOperatorInput>;
-  readonly cssclasses: InputMaybe<StringQueryOperatorInput>;
-  readonly date: InputMaybe<DateQueryOperatorInput>;
-  readonly description: InputMaybe<StringQueryOperatorInput>;
-  readonly dislikes: InputMaybe<StringQueryOperatorInput>;
-  readonly economic_scale: InputMaybe<FloatQueryOperatorInput>;
-  readonly encumbered: InputMaybe<BooleanQueryOperatorInput>;
-  readonly exhaustion_level: InputMaybe<IntQueryOperatorInput>;
-  readonly exports: InputMaybe<StringQueryOperatorInput>;
-  readonly fc_category: InputMaybe<StringQueryOperatorInput>;
-  readonly fc_date: InputMaybe<StringQueryOperatorInput>;
-  readonly fc_end: InputMaybe<StringQueryOperatorInput>;
-  readonly flaw: InputMaybe<StringQueryOperatorInput>;
-  readonly gender: InputMaybe<StringQueryOperatorInput>;
-  readonly government: InputMaybe<StringQueryOperatorInput>;
-  readonly groups: InputMaybe<StringQueryOperatorInput>;
-  readonly history: InputMaybe<StringQueryOperatorInput>;
-  readonly hours_per_day: InputMaybe<IntQueryOperatorInput>;
-  readonly ideal: InputMaybe<StringQueryOperatorInput>;
-  readonly images: InputMaybe<StringQueryOperatorInput>;
-  readonly items: InputMaybe<StringQueryOperatorInput>;
-  readonly likes: InputMaybe<StringQueryOperatorInput>;
-  readonly location: InputMaybe<StringQueryOperatorInput>;
-  readonly locations: InputMaybe<StringQueryOperatorInput>;
-  readonly movement: InputMaybe<StringQueryOperatorInput>;
-  readonly npcs: InputMaybe<MdxFrontmatterNpcsFilterListInput>;
-  readonly obsidianUIMode: InputMaybe<StringQueryOperatorInput>;
-  readonly occupation: InputMaybe<StringQueryOperatorInput>;
-  readonly owners: InputMaybe<StringQueryOperatorInput>;
-  readonly party: InputMaybe<StringQueryOperatorInput>;
-  readonly partyRelationships: InputMaybe<MdxFrontmatterPartyRelationshipsFilterInput>;
-  readonly personality: InputMaybe<StringQueryOperatorInput>;
-  readonly population: InputMaybe<IntQueryOperatorInput>;
-  readonly prep_notes: InputMaybe<StringQueryOperatorInput>;
-  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
-  readonly race: InputMaybe<StringQueryOperatorInput>;
-  readonly relationships: InputMaybe<StringQueryOperatorInput>;
-  readonly resources: InputMaybe<StringQueryOperatorInput>;
-  readonly rulers: InputMaybe<StringQueryOperatorInput>;
-  readonly secrets: InputMaybe<StringQueryOperatorInput>;
-  readonly size: InputMaybe<StringQueryOperatorInput>;
-  readonly speed: InputMaybe<StringQueryOperatorInput>;
-  readonly staff: InputMaybe<StringQueryOperatorInput>;
-  readonly statblock: InputMaybe<StringQueryOperatorInput>;
-  readonly steps: InputMaybe<MdxFrontmatterStepsFilterListInput>;
-  readonly summary: InputMaybe<StringQueryOperatorInput>;
-  readonly tags: InputMaybe<StringQueryOperatorInput>;
-  readonly terrain: InputMaybe<StringQueryOperatorInput>;
-  readonly timelines: InputMaybe<StringQueryOperatorInput>;
-  readonly travel_bonus: InputMaybe<IntQueryOperatorInput>;
-  readonly travel_calc: InputMaybe<FloatQueryOperatorInput>;
-  readonly travel_hours_per_day: InputMaybe<IntQueryOperatorInput>;
-  readonly travel_multiplier: InputMaybe<IntQueryOperatorInput>;
-  readonly travel_speed: InputMaybe<FloatQueryOperatorInput>;
-  readonly type: InputMaybe<StringQueryOperatorInput>;
-  readonly var_mins: InputMaybe<IntQueryOperatorInput>;
-  readonly world: InputMaybe<StringQueryOperatorInput>;
-};
-
-type MdxFrontmatterNpcs = {
-  readonly description: Maybe<Scalars['String']>;
-  readonly name: Maybe<Scalars['String']>;
-};
-
-type MdxFrontmatterNpcsFieldSelector = {
-  readonly description: InputMaybe<FieldSelectorEnum>;
-  readonly name: InputMaybe<FieldSelectorEnum>;
-};
-
-type MdxFrontmatterNpcsFilterInput = {
-  readonly description: InputMaybe<StringQueryOperatorInput>;
-  readonly name: InputMaybe<StringQueryOperatorInput>;
-};
-
-type MdxFrontmatterNpcsFilterListInput = {
-  readonly elemMatch: InputMaybe<MdxFrontmatterNpcsFilterInput>;
-};
-
-type MdxFrontmatterNpcsSortInput = {
-  readonly description: InputMaybe<SortOrderEnum>;
-  readonly name: InputMaybe<SortOrderEnum>;
-};
-
-type MdxFrontmatterPartyRelationships = {
-  readonly Midnight_Covenant: Maybe<Scalars['String']>;
-};
-
-type MdxFrontmatterPartyRelationshipsFieldSelector = {
-  readonly Midnight_Covenant: InputMaybe<FieldSelectorEnum>;
-};
-
-type MdxFrontmatterPartyRelationshipsFilterInput = {
-  readonly Midnight_Covenant: InputMaybe<StringQueryOperatorInput>;
-};
-
-type MdxFrontmatterPartyRelationshipsSortInput = {
-  readonly Midnight_Covenant: InputMaybe<SortOrderEnum>;
-};
-
-type MdxFrontmatterSortInput = {
-  readonly aat_render_enabled: InputMaybe<SortOrderEnum>;
-  readonly active: InputMaybe<MdxFrontmatterActiveSortInput>;
-  readonly age: InputMaybe<SortOrderEnum>;
-  readonly aliases: InputMaybe<SortOrderEnum>;
-  readonly alignment: InputMaybe<SortOrderEnum>;
-  readonly banner_y: InputMaybe<SortOrderEnum>;
-  readonly bond: InputMaybe<SortOrderEnum>;
-  readonly calendar: InputMaybe<SortOrderEnum>;
-  readonly campaign: InputMaybe<SortOrderEnum>;
-  readonly completed: InputMaybe<MdxFrontmatterCompletedSortInput>;
-  readonly condition: InputMaybe<SortOrderEnum>;
-  readonly cost_modifier: InputMaybe<SortOrderEnum>;
-  readonly cssclasses: InputMaybe<SortOrderEnum>;
-  readonly date: InputMaybe<SortOrderEnum>;
-  readonly description: InputMaybe<SortOrderEnum>;
-  readonly dislikes: InputMaybe<SortOrderEnum>;
-  readonly economic_scale: InputMaybe<SortOrderEnum>;
-  readonly encumbered: InputMaybe<SortOrderEnum>;
-  readonly exhaustion_level: InputMaybe<SortOrderEnum>;
-  readonly exports: InputMaybe<SortOrderEnum>;
-  readonly fc_category: InputMaybe<SortOrderEnum>;
-  readonly fc_date: InputMaybe<SortOrderEnum>;
-  readonly fc_end: InputMaybe<SortOrderEnum>;
-  readonly flaw: InputMaybe<SortOrderEnum>;
-  readonly gender: InputMaybe<SortOrderEnum>;
-  readonly government: InputMaybe<SortOrderEnum>;
-  readonly groups: InputMaybe<SortOrderEnum>;
-  readonly history: InputMaybe<SortOrderEnum>;
-  readonly hours_per_day: InputMaybe<SortOrderEnum>;
-  readonly ideal: InputMaybe<SortOrderEnum>;
-  readonly images: InputMaybe<SortOrderEnum>;
-  readonly items: InputMaybe<SortOrderEnum>;
-  readonly likes: InputMaybe<SortOrderEnum>;
-  readonly location: InputMaybe<SortOrderEnum>;
-  readonly locations: InputMaybe<SortOrderEnum>;
-  readonly movement: InputMaybe<SortOrderEnum>;
-  readonly npcs: InputMaybe<MdxFrontmatterNpcsSortInput>;
-  readonly obsidianUIMode: InputMaybe<SortOrderEnum>;
-  readonly occupation: InputMaybe<SortOrderEnum>;
-  readonly owners: InputMaybe<SortOrderEnum>;
-  readonly party: InputMaybe<SortOrderEnum>;
-  readonly partyRelationships: InputMaybe<MdxFrontmatterPartyRelationshipsSortInput>;
-  readonly personality: InputMaybe<SortOrderEnum>;
-  readonly population: InputMaybe<SortOrderEnum>;
-  readonly prep_notes: InputMaybe<SortOrderEnum>;
-  readonly pronounced: InputMaybe<SortOrderEnum>;
-  readonly race: InputMaybe<SortOrderEnum>;
-  readonly relationships: InputMaybe<SortOrderEnum>;
-  readonly resources: InputMaybe<SortOrderEnum>;
-  readonly rulers: InputMaybe<SortOrderEnum>;
-  readonly secrets: InputMaybe<SortOrderEnum>;
-  readonly size: InputMaybe<SortOrderEnum>;
-  readonly speed: InputMaybe<SortOrderEnum>;
-  readonly staff: InputMaybe<SortOrderEnum>;
-  readonly statblock: InputMaybe<SortOrderEnum>;
-  readonly steps: InputMaybe<MdxFrontmatterStepsSortInput>;
-  readonly summary: InputMaybe<SortOrderEnum>;
-  readonly tags: InputMaybe<SortOrderEnum>;
-  readonly terrain: InputMaybe<SortOrderEnum>;
-  readonly timelines: InputMaybe<SortOrderEnum>;
-  readonly travel_bonus: InputMaybe<SortOrderEnum>;
-  readonly travel_calc: InputMaybe<SortOrderEnum>;
-  readonly travel_hours_per_day: InputMaybe<SortOrderEnum>;
-  readonly travel_multiplier: InputMaybe<SortOrderEnum>;
-  readonly travel_speed: InputMaybe<SortOrderEnum>;
-  readonly type: InputMaybe<SortOrderEnum>;
-  readonly var_mins: InputMaybe<SortOrderEnum>;
-  readonly world: InputMaybe<SortOrderEnum>;
-};
-
-type MdxFrontmatterSteps = {
-  readonly completed: Maybe<MdxFrontmatterStepsCompleted>;
-  readonly text: Maybe<Scalars['String']>;
-};
-
-type MdxFrontmatterStepsCompleted = {
-  readonly Midnight_Covenant: Maybe<Scalars['Boolean']>;
-};
-
-type MdxFrontmatterStepsCompletedFieldSelector = {
-  readonly Midnight_Covenant: InputMaybe<FieldSelectorEnum>;
-};
-
-type MdxFrontmatterStepsCompletedFilterInput = {
-  readonly Midnight_Covenant: InputMaybe<BooleanQueryOperatorInput>;
-};
-
-type MdxFrontmatterStepsCompletedSortInput = {
-  readonly Midnight_Covenant: InputMaybe<SortOrderEnum>;
-};
-
-type MdxFrontmatterStepsFieldSelector = {
-  readonly completed: InputMaybe<MdxFrontmatterStepsCompletedFieldSelector>;
-  readonly text: InputMaybe<FieldSelectorEnum>;
-};
-
-type MdxFrontmatterStepsFilterInput = {
-  readonly completed: InputMaybe<MdxFrontmatterStepsCompletedFilterInput>;
-  readonly text: InputMaybe<StringQueryOperatorInput>;
-};
-
-type MdxFrontmatterStepsFilterListInput = {
-  readonly elemMatch: InputMaybe<MdxFrontmatterStepsFilterInput>;
-};
-
-type MdxFrontmatterStepsSortInput = {
-  readonly completed: InputMaybe<MdxFrontmatterStepsCompletedSortInput>;
-  readonly text: InputMaybe<SortOrderEnum>;
-};
-
-type MdxGroupConnection = {
-  readonly distinct: ReadonlyArray<Scalars['String']>;
-  readonly edges: ReadonlyArray<MdxEdge>;
-  readonly field: Scalars['String'];
-  readonly fieldValue: Maybe<Scalars['String']>;
-  readonly group: ReadonlyArray<MdxGroupConnection>;
-  readonly max: Maybe<Scalars['Float']>;
-  readonly min: Maybe<Scalars['Float']>;
-  readonly nodes: ReadonlyArray<Mdx>;
-  readonly pageInfo: PageInfo;
-  readonly sum: Maybe<Scalars['Float']>;
-  readonly totalCount: Scalars['Int'];
-};
-
-
-type MdxGroupConnection_distinctArgs = {
-  field: MdxFieldSelector;
-};
-
-
-type MdxGroupConnection_groupArgs = {
-  field: MdxFieldSelector;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-};
-
-
-type MdxGroupConnection_maxArgs = {
-  field: MdxFieldSelector;
-};
-
-
-type MdxGroupConnection_minArgs = {
-  field: MdxFieldSelector;
-};
-
-
-type MdxGroupConnection_sumArgs = {
-  field: MdxFieldSelector;
-};
-
-type MdxSortInput = {
-  readonly body: InputMaybe<SortOrderEnum>;
-  readonly childCampaign: InputMaybe<CampaignSortInput>;
-  readonly childNpc: InputMaybe<NpcSortInput>;
-  readonly childParty: InputMaybe<PartySortInput>;
-  readonly childPointOfInterest: InputMaybe<PointOfInterestSortInput>;
-  readonly childQuest: InputMaybe<QuestSortInput>;
-  readonly childRegion: InputMaybe<RegionSortInput>;
-  readonly childSession: InputMaybe<SessionSortInput>;
-  readonly childSettlement: InputMaybe<SettlementSortInput>;
-  readonly childShop: InputMaybe<ShopSortInput>;
-  readonly childWorld: InputMaybe<WorldSortInput>;
-  readonly children: InputMaybe<NodeSortInput>;
-  readonly childrenCampaign: InputMaybe<CampaignSortInput>;
-  readonly childrenNpc: InputMaybe<NpcSortInput>;
-  readonly childrenParty: InputMaybe<PartySortInput>;
-  readonly childrenPointOfInterest: InputMaybe<PointOfInterestSortInput>;
-  readonly childrenQuest: InputMaybe<QuestSortInput>;
-  readonly childrenRegion: InputMaybe<RegionSortInput>;
-  readonly childrenSession: InputMaybe<SessionSortInput>;
-  readonly childrenSettlement: InputMaybe<SettlementSortInput>;
-  readonly childrenShop: InputMaybe<ShopSortInput>;
-  readonly childrenWorld: InputMaybe<WorldSortInput>;
-  readonly excerpt: InputMaybe<SortOrderEnum>;
-  readonly frontmatter: InputMaybe<MdxFrontmatterSortInput>;
-  readonly id: InputMaybe<SortOrderEnum>;
-  readonly internal: InputMaybe<InternalSortInput>;
-  readonly parent: InputMaybe<NodeSortInput>;
-  readonly tableOfContents: InputMaybe<SortOrderEnum>;
 };
 
 /** Node Interface */
@@ -2234,33 +2466,25 @@ type NodeSortInput = {
   readonly parent: InputMaybe<NodeSortInput>;
 };
 
-type Npc = Node & {
-  readonly age: Maybe<Scalars['Int']>;
-  readonly aliases: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly alignment: Maybe<Scalars['String']>;
-  readonly bond: Maybe<Scalars['String']>;
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+type Npc = Entity & Node & {
+  readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
-  readonly condition: Maybe<Scalars['String']>;
-  readonly dislikes: Maybe<Scalars['String']>;
-  readonly flaw: Maybe<Scalars['String']>;
-  readonly gender: Maybe<Scalars['String']>;
-  readonly goals: Maybe<Scalars['String']>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
   readonly id: Scalars['ID'];
-  readonly ideal: Maybe<Scalars['String']>;
   readonly image: Maybe<File>;
-  readonly images: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
   readonly internal: Internal;
-  readonly likes: Maybe<Scalars['String']>;
-  readonly location: Maybe<Location>;
   readonly name: Scalars['String'];
-  readonly occupation: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
   readonly parent: Maybe<Node>;
-  readonly partyRelationships: Maybe<ReadonlyArray<Maybe<PartyRelationship>>>;
-  readonly personality: Maybe<Scalars['String']>;
-  readonly playerImpression: Maybe<Scalars['String']>;
-  readonly race: Maybe<Scalars['String']>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
   readonly slug: Scalars['String'];
+  readonly summary: Maybe<Scalars['String']>;
 };
 
 type NpcConnection = {
@@ -2309,61 +2533,45 @@ type NpcEdge = {
 };
 
 type NpcFieldSelector = {
-  readonly age: InputMaybe<FieldSelectorEnum>;
-  readonly aliases: InputMaybe<FieldSelectorEnum>;
-  readonly alignment: InputMaybe<FieldSelectorEnum>;
-  readonly bond: InputMaybe<FieldSelectorEnum>;
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
+  readonly appearances: InputMaybe<SessionFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
-  readonly condition: InputMaybe<FieldSelectorEnum>;
-  readonly dislikes: InputMaybe<FieldSelectorEnum>;
-  readonly flaw: InputMaybe<FieldSelectorEnum>;
-  readonly gender: InputMaybe<FieldSelectorEnum>;
-  readonly goals: InputMaybe<FieldSelectorEnum>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
   readonly id: InputMaybe<FieldSelectorEnum>;
-  readonly ideal: InputMaybe<FieldSelectorEnum>;
   readonly image: InputMaybe<FileFieldSelector>;
-  readonly images: InputMaybe<FieldSelectorEnum>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
   readonly internal: InputMaybe<InternalFieldSelector>;
-  readonly likes: InputMaybe<FieldSelectorEnum>;
-  readonly location: InputMaybe<LocationFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly occupation: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
-  readonly partyRelationships: InputMaybe<PartyRelationshipFieldSelector>;
-  readonly personality: InputMaybe<FieldSelectorEnum>;
-  readonly playerImpression: InputMaybe<FieldSelectorEnum>;
-  readonly race: InputMaybe<FieldSelectorEnum>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
 type NpcFilterInput = {
-  readonly age: InputMaybe<IntQueryOperatorInput>;
-  readonly aliases: InputMaybe<StringQueryOperatorInput>;
-  readonly alignment: InputMaybe<StringQueryOperatorInput>;
-  readonly bond: InputMaybe<StringQueryOperatorInput>;
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
+  readonly appearances: InputMaybe<SessionFilterListInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
-  readonly condition: InputMaybe<StringQueryOperatorInput>;
-  readonly dislikes: InputMaybe<StringQueryOperatorInput>;
-  readonly flaw: InputMaybe<StringQueryOperatorInput>;
-  readonly gender: InputMaybe<StringQueryOperatorInput>;
-  readonly goals: InputMaybe<StringQueryOperatorInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
-  readonly ideal: InputMaybe<StringQueryOperatorInput>;
   readonly image: InputMaybe<FileFilterInput>;
-  readonly images: InputMaybe<StringQueryOperatorInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
-  readonly likes: InputMaybe<StringQueryOperatorInput>;
-  readonly location: InputMaybe<LocationFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly occupation: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
-  readonly partyRelationships: InputMaybe<PartyRelationshipFilterListInput>;
-  readonly personality: InputMaybe<StringQueryOperatorInput>;
-  readonly playerImpression: InputMaybe<StringQueryOperatorInput>;
-  readonly race: InputMaybe<StringQueryOperatorInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 type NpcFilterListInput = {
@@ -2412,32 +2620,24 @@ type NpcGroupConnection_sumArgs = {
 };
 
 type NpcSortInput = {
-  readonly age: InputMaybe<SortOrderEnum>;
-  readonly aliases: InputMaybe<SortOrderEnum>;
-  readonly alignment: InputMaybe<SortOrderEnum>;
-  readonly bond: InputMaybe<SortOrderEnum>;
-  readonly campaigns: InputMaybe<CampaignSortInput>;
+  readonly appearances: InputMaybe<SessionSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
-  readonly condition: InputMaybe<SortOrderEnum>;
-  readonly dislikes: InputMaybe<SortOrderEnum>;
-  readonly flaw: InputMaybe<SortOrderEnum>;
-  readonly gender: InputMaybe<SortOrderEnum>;
-  readonly goals: InputMaybe<SortOrderEnum>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
   readonly id: InputMaybe<SortOrderEnum>;
-  readonly ideal: InputMaybe<SortOrderEnum>;
   readonly image: InputMaybe<FileSortInput>;
-  readonly images: InputMaybe<SortOrderEnum>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
   readonly internal: InputMaybe<InternalSortInput>;
-  readonly likes: InputMaybe<SortOrderEnum>;
-  readonly location: InputMaybe<LocationSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
-  readonly occupation: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
-  readonly partyRelationships: InputMaybe<PartyRelationshipSortInput>;
-  readonly personality: InputMaybe<SortOrderEnum>;
-  readonly playerImpression: InputMaybe<SortOrderEnum>;
-  readonly race: InputMaybe<SortOrderEnum>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
+  readonly summary: InputMaybe<SortOrderEnum>;
 };
 
 type PNGOptions = {
@@ -2455,173 +2655,207 @@ type PageInfo = {
   readonly totalCount: Scalars['Int'];
 };
 
-type Party = Node & {
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+type Plane = Entity & Location & Node & {
+  readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
+  readonly childrenLocations: ReadonlyArray<Location>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
   readonly id: Scalars['ID'];
+  readonly image: Maybe<File>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
+  readonly parentLocation: Maybe<Location>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
   readonly slug: Scalars['String'];
+  readonly summary: Maybe<Scalars['String']>;
 };
 
-type PartyConnection = {
+type PlaneConnection = {
   readonly distinct: ReadonlyArray<Scalars['String']>;
-  readonly edges: ReadonlyArray<PartyEdge>;
-  readonly group: ReadonlyArray<PartyGroupConnection>;
+  readonly edges: ReadonlyArray<PlaneEdge>;
+  readonly group: ReadonlyArray<PlaneGroupConnection>;
   readonly max: Maybe<Scalars['Float']>;
   readonly min: Maybe<Scalars['Float']>;
-  readonly nodes: ReadonlyArray<Party>;
+  readonly nodes: ReadonlyArray<Plane>;
   readonly pageInfo: PageInfo;
   readonly sum: Maybe<Scalars['Float']>;
   readonly totalCount: Scalars['Int'];
 };
 
 
-type PartyConnection_distinctArgs = {
-  field: PartyFieldSelector;
+type PlaneConnection_distinctArgs = {
+  field: PlaneFieldSelector;
 };
 
 
-type PartyConnection_groupArgs = {
-  field: PartyFieldSelector;
+type PlaneConnection_groupArgs = {
+  field: PlaneFieldSelector;
   limit: InputMaybe<Scalars['Int']>;
   skip: InputMaybe<Scalars['Int']>;
 };
 
 
-type PartyConnection_maxArgs = {
-  field: PartyFieldSelector;
+type PlaneConnection_maxArgs = {
+  field: PlaneFieldSelector;
 };
 
 
-type PartyConnection_minArgs = {
-  field: PartyFieldSelector;
+type PlaneConnection_minArgs = {
+  field: PlaneFieldSelector;
 };
 
 
-type PartyConnection_sumArgs = {
-  field: PartyFieldSelector;
+type PlaneConnection_sumArgs = {
+  field: PlaneFieldSelector;
 };
 
-type PartyEdge = {
-  readonly next: Maybe<Party>;
-  readonly node: Party;
-  readonly previous: Maybe<Party>;
+type PlaneEdge = {
+  readonly next: Maybe<Plane>;
+  readonly node: Plane;
+  readonly previous: Maybe<Plane>;
 };
 
-type PartyFieldSelector = {
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
+type PlaneFieldSelector = {
+  readonly appearances: InputMaybe<SessionFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
+  readonly childrenLocations: InputMaybe<LocationFieldSelector>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
   readonly id: InputMaybe<FieldSelectorEnum>;
+  readonly image: InputMaybe<FileFieldSelector>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
-type PartyFilterInput = {
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
+type PlaneFilterInput = {
+  readonly appearances: InputMaybe<SessionFilterListInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
+  readonly childrenLocations: InputMaybe<LocationFilterListInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
+  readonly image: InputMaybe<FileFilterInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
 
-type PartyFilterListInput = {
-  readonly elemMatch: InputMaybe<PartyFilterInput>;
+type PlaneFilterListInput = {
+  readonly elemMatch: InputMaybe<PlaneFilterInput>;
 };
 
-type PartyGroupConnection = {
+type PlaneGroupConnection = {
   readonly distinct: ReadonlyArray<Scalars['String']>;
-  readonly edges: ReadonlyArray<PartyEdge>;
+  readonly edges: ReadonlyArray<PlaneEdge>;
   readonly field: Scalars['String'];
   readonly fieldValue: Maybe<Scalars['String']>;
-  readonly group: ReadonlyArray<PartyGroupConnection>;
+  readonly group: ReadonlyArray<PlaneGroupConnection>;
   readonly max: Maybe<Scalars['Float']>;
   readonly min: Maybe<Scalars['Float']>;
-  readonly nodes: ReadonlyArray<Party>;
+  readonly nodes: ReadonlyArray<Plane>;
   readonly pageInfo: PageInfo;
   readonly sum: Maybe<Scalars['Float']>;
   readonly totalCount: Scalars['Int'];
 };
 
 
-type PartyGroupConnection_distinctArgs = {
-  field: PartyFieldSelector;
+type PlaneGroupConnection_distinctArgs = {
+  field: PlaneFieldSelector;
 };
 
 
-type PartyGroupConnection_groupArgs = {
-  field: PartyFieldSelector;
+type PlaneGroupConnection_groupArgs = {
+  field: PlaneFieldSelector;
   limit: InputMaybe<Scalars['Int']>;
   skip: InputMaybe<Scalars['Int']>;
 };
 
 
-type PartyGroupConnection_maxArgs = {
-  field: PartyFieldSelector;
+type PlaneGroupConnection_maxArgs = {
+  field: PlaneFieldSelector;
 };
 
 
-type PartyGroupConnection_minArgs = {
-  field: PartyFieldSelector;
+type PlaneGroupConnection_minArgs = {
+  field: PlaneFieldSelector;
 };
 
 
-type PartyGroupConnection_sumArgs = {
-  field: PartyFieldSelector;
+type PlaneGroupConnection_sumArgs = {
+  field: PlaneFieldSelector;
 };
 
-type PartyRelationship = {
-  readonly party: Maybe<Party>;
-  readonly relationship: Maybe<Scalars['String']>;
-};
-
-type PartyRelationshipFieldSelector = {
-  readonly party: InputMaybe<PartyFieldSelector>;
-  readonly relationship: InputMaybe<FieldSelectorEnum>;
-};
-
-type PartyRelationshipFilterInput = {
-  readonly party: InputMaybe<PartyFilterInput>;
-  readonly relationship: InputMaybe<StringQueryOperatorInput>;
-};
-
-type PartyRelationshipFilterListInput = {
-  readonly elemMatch: InputMaybe<PartyRelationshipFilterInput>;
-};
-
-type PartyRelationshipSortInput = {
-  readonly party: InputMaybe<PartySortInput>;
-  readonly relationship: InputMaybe<SortOrderEnum>;
-};
-
-type PartySortInput = {
-  readonly campaigns: InputMaybe<CampaignSortInput>;
+type PlaneSortInput = {
+  readonly appearances: InputMaybe<SessionSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
+  readonly childrenLocations: InputMaybe<LocationSortInput>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
   readonly id: InputMaybe<SortOrderEnum>;
+  readonly image: InputMaybe<FileSortInput>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
+  readonly summary: InputMaybe<SortOrderEnum>;
 };
 
-type PointOfInterest = Location & Node & {
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+type PointOfInterest = Entity & Location & Node & {
+  readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
-  readonly childrenLocations: Maybe<ReadonlyArray<Maybe<Location>>>;
-  readonly history: Maybe<Scalars['String']>;
+  readonly childrenLocations: ReadonlyArray<Location>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
   readonly id: Scalars['ID'];
   readonly image: Maybe<File>;
-  readonly images: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
   readonly internal: Internal;
   readonly name: Scalars['String'];
-  readonly overview: Maybe<Scalars['String']>;
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
   readonly slug: Scalars['String'];
   readonly summary: Maybe<Scalars['String']>;
 };
@@ -2672,35 +2906,47 @@ type PointOfInterestEdge = {
 };
 
 type PointOfInterestFieldSelector = {
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
+  readonly appearances: InputMaybe<SessionFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
   readonly childrenLocations: InputMaybe<LocationFieldSelector>;
-  readonly history: InputMaybe<FieldSelectorEnum>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
   readonly id: InputMaybe<FieldSelectorEnum>;
   readonly image: InputMaybe<FileFieldSelector>;
-  readonly images: InputMaybe<FieldSelectorEnum>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly overview: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
   readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
 type PointOfInterestFilterInput = {
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
+  readonly appearances: InputMaybe<SessionFilterListInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
   readonly childrenLocations: InputMaybe<LocationFilterListInput>;
-  readonly history: InputMaybe<StringQueryOperatorInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
   readonly image: InputMaybe<FileFilterInput>;
-  readonly images: InputMaybe<StringQueryOperatorInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly overview: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
   readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
@@ -2751,18 +2997,24 @@ type PointOfInterestGroupConnection_sumArgs = {
 };
 
 type PointOfInterestSortInput = {
-  readonly campaigns: InputMaybe<CampaignSortInput>;
+  readonly appearances: InputMaybe<SessionSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
   readonly childrenLocations: InputMaybe<LocationSortInput>;
-  readonly history: InputMaybe<SortOrderEnum>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
   readonly id: InputMaybe<SortOrderEnum>;
   readonly image: InputMaybe<FileSortInput>;
-  readonly images: InputMaybe<SortOrderEnum>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
-  readonly overview: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
   readonly summary: InputMaybe<SortOrderEnum>;
 };
@@ -2789,13 +3041,16 @@ type PotraceTurnPolicy =
 
 type Query = {
   readonly allCampaign: CampaignConnection;
+  readonly allDeity: DeityConnection;
   readonly allDirectory: DirectoryConnection;
+  readonly allEntity: EntityConnection;
+  readonly allFaction: FactionConnection;
   readonly allFile: FileConnection;
   readonly allImageSharp: ImageSharpConnection;
+  readonly allItem: ItemConnection;
   readonly allLocation: LocationConnection;
-  readonly allMdx: MdxConnection;
   readonly allNpc: NpcConnection;
-  readonly allParty: PartyConnection;
+  readonly allPlane: PlaneConnection;
   readonly allPointOfInterest: PointOfInterestConnection;
   readonly allQuest: QuestConnection;
   readonly allRegion: RegionConnection;
@@ -2807,15 +3062,17 @@ type Query = {
   readonly allSiteFunction: SiteFunctionConnection;
   readonly allSitePage: SitePageConnection;
   readonly allSitePlugin: SitePluginConnection;
-  readonly allWorld: WorldConnection;
   readonly campaign: Maybe<Campaign>;
+  readonly deity: Maybe<Deity>;
   readonly directory: Maybe<Directory>;
+  readonly entity: Maybe<Entity>;
+  readonly faction: Maybe<Faction>;
   readonly file: Maybe<File>;
   readonly imageSharp: Maybe<ImageSharp>;
+  readonly item: Maybe<Item>;
   readonly location: Maybe<Location>;
-  readonly mdx: Maybe<Mdx>;
   readonly npc: Maybe<Npc>;
-  readonly party: Maybe<Party>;
+  readonly plane: Maybe<Plane>;
   readonly pointOfInterest: Maybe<PointOfInterest>;
   readonly quest: Maybe<Quest>;
   readonly region: Maybe<Region>;
@@ -2827,7 +3084,6 @@ type Query = {
   readonly siteFunction: Maybe<SiteFunction>;
   readonly sitePage: Maybe<SitePage>;
   readonly sitePlugin: Maybe<SitePlugin>;
-  readonly world: Maybe<World>;
 };
 
 
@@ -2839,11 +3095,35 @@ type Query_allCampaignArgs = {
 };
 
 
+type Query_allDeityArgs = {
+  filter: InputMaybe<DeityFilterInput>;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+  sort: InputMaybe<ReadonlyArray<InputMaybe<DeitySortInput>>>;
+};
+
+
 type Query_allDirectoryArgs = {
   filter: InputMaybe<DirectoryFilterInput>;
   limit: InputMaybe<Scalars['Int']>;
   skip: InputMaybe<Scalars['Int']>;
   sort: InputMaybe<ReadonlyArray<InputMaybe<DirectorySortInput>>>;
+};
+
+
+type Query_allEntityArgs = {
+  filter: InputMaybe<EntityFilterInput>;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+  sort: InputMaybe<ReadonlyArray<InputMaybe<EntitySortInput>>>;
+};
+
+
+type Query_allFactionArgs = {
+  filter: InputMaybe<FactionFilterInput>;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+  sort: InputMaybe<ReadonlyArray<InputMaybe<FactionSortInput>>>;
 };
 
 
@@ -2863,19 +3143,19 @@ type Query_allImageSharpArgs = {
 };
 
 
+type Query_allItemArgs = {
+  filter: InputMaybe<ItemFilterInput>;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+  sort: InputMaybe<ReadonlyArray<InputMaybe<ItemSortInput>>>;
+};
+
+
 type Query_allLocationArgs = {
   filter: InputMaybe<LocationFilterInput>;
   limit: InputMaybe<Scalars['Int']>;
   skip: InputMaybe<Scalars['Int']>;
   sort: InputMaybe<ReadonlyArray<InputMaybe<LocationSortInput>>>;
-};
-
-
-type Query_allMdxArgs = {
-  filter: InputMaybe<MdxFilterInput>;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-  sort: InputMaybe<ReadonlyArray<InputMaybe<MdxSortInput>>>;
 };
 
 
@@ -2887,11 +3167,11 @@ type Query_allNpcArgs = {
 };
 
 
-type Query_allPartyArgs = {
-  filter: InputMaybe<PartyFilterInput>;
+type Query_allPlaneArgs = {
+  filter: InputMaybe<PlaneFilterInput>;
   limit: InputMaybe<Scalars['Int']>;
   skip: InputMaybe<Scalars['Int']>;
-  sort: InputMaybe<ReadonlyArray<InputMaybe<PartySortInput>>>;
+  sort: InputMaybe<ReadonlyArray<InputMaybe<PlaneSortInput>>>;
 };
 
 
@@ -2983,26 +3263,39 @@ type Query_allSitePluginArgs = {
 };
 
 
-type Query_allWorldArgs = {
-  filter: InputMaybe<WorldFilterInput>;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-  sort: InputMaybe<ReadonlyArray<InputMaybe<WorldSortInput>>>;
+type Query_campaignArgs = {
+  children: InputMaybe<NodeFilterListInput>;
+  exportedAt: InputMaybe<DateQueryOperatorInput>;
+  id: InputMaybe<StringQueryOperatorInput>;
+  internal: InputMaybe<InternalFilterInput>;
+  latestSession: InputMaybe<IntQueryOperatorInput>;
+  name: InputMaybe<StringQueryOperatorInput>;
+  parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
+  slug: InputMaybe<StringQueryOperatorInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
-type Query_campaignArgs = {
+type Query_deityArgs = {
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
+  image: InputMaybe<FileFilterInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
-  locations: InputMaybe<LocationFilterListInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
-  party: InputMaybe<PartyFilterInput>;
-  publicPremise: InputMaybe<StringQueryOperatorInput>;
-  sessions: InputMaybe<SessionFilterListInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
-  world: InputMaybe<WorldFilterInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
@@ -3045,6 +3338,50 @@ type Query_directoryArgs = {
 };
 
 
+type Query_entityArgs = {
+  appearances: InputMaybe<SessionFilterListInput>;
+  children: InputMaybe<NodeFilterListInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
+  id: InputMaybe<StringQueryOperatorInput>;
+  image: InputMaybe<FileFilterInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
+  internal: InputMaybe<InternalFilterInput>;
+  name: InputMaybe<StringQueryOperatorInput>;
+  parent: InputMaybe<NodeFilterInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
+  slug: InputMaybe<StringQueryOperatorInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
+};
+
+
+type Query_factionArgs = {
+  appearances: InputMaybe<SessionFilterListInput>;
+  children: InputMaybe<NodeFilterListInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
+  id: InputMaybe<StringQueryOperatorInput>;
+  image: InputMaybe<FileFilterInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
+  internal: InputMaybe<InternalFilterInput>;
+  name: InputMaybe<StringQueryOperatorInput>;
+  parent: InputMaybe<NodeFilterInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
+  slug: InputMaybe<StringQueryOperatorInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
+};
+
+
 type Query_fileArgs = {
   absolutePath: InputMaybe<StringQueryOperatorInput>;
   accessTime: InputMaybe<DateQueryOperatorInput>;
@@ -3057,11 +3394,33 @@ type Query_fileArgs = {
   blksize: InputMaybe<IntQueryOperatorInput>;
   blocks: InputMaybe<IntQueryOperatorInput>;
   changeTime: InputMaybe<DateQueryOperatorInput>;
+  childCampaign: InputMaybe<CampaignFilterInput>;
+  childDeity: InputMaybe<DeityFilterInput>;
+  childFaction: InputMaybe<FactionFilterInput>;
   childImageSharp: InputMaybe<ImageSharpFilterInput>;
-  childMdx: InputMaybe<MdxFilterInput>;
+  childItem: InputMaybe<ItemFilterInput>;
+  childNpc: InputMaybe<NpcFilterInput>;
+  childPlane: InputMaybe<PlaneFilterInput>;
+  childPointOfInterest: InputMaybe<PointOfInterestFilterInput>;
+  childQuest: InputMaybe<QuestFilterInput>;
+  childRegion: InputMaybe<RegionFilterInput>;
+  childSession: InputMaybe<SessionFilterInput>;
+  childSettlement: InputMaybe<SettlementFilterInput>;
+  childShop: InputMaybe<ShopFilterInput>;
   children: InputMaybe<NodeFilterListInput>;
+  childrenCampaign: InputMaybe<CampaignFilterListInput>;
+  childrenDeity: InputMaybe<DeityFilterListInput>;
+  childrenFaction: InputMaybe<FactionFilterListInput>;
   childrenImageSharp: InputMaybe<ImageSharpFilterListInput>;
-  childrenMdx: InputMaybe<MdxFilterListInput>;
+  childrenItem: InputMaybe<ItemFilterListInput>;
+  childrenNpc: InputMaybe<NpcFilterListInput>;
+  childrenPlane: InputMaybe<PlaneFilterListInput>;
+  childrenPointOfInterest: InputMaybe<PointOfInterestFilterListInput>;
+  childrenQuest: InputMaybe<QuestFilterListInput>;
+  childrenRegion: InputMaybe<RegionFilterListInput>;
+  childrenSession: InputMaybe<SessionFilterListInput>;
+  childrenSettlement: InputMaybe<SettlementFilterListInput>;
+  childrenShop: InputMaybe<ShopFilterListInput>;
   ctime: InputMaybe<DateQueryOperatorInput>;
   ctimeMs: InputMaybe<FloatQueryOperatorInput>;
   dev: InputMaybe<IntQueryOperatorInput>;
@@ -3104,205 +3463,228 @@ type Query_imageSharpArgs = {
 };
 
 
-type Query_locationArgs = {
-  campaigns: InputMaybe<CampaignFilterListInput>;
+type Query_itemArgs = {
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
-  childrenLocations: InputMaybe<LocationFilterListInput>;
-  history: InputMaybe<StringQueryOperatorInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
   image: InputMaybe<FileFilterInput>;
-  images: InputMaybe<StringQueryOperatorInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
-  overview: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
-  parentLocation: InputMaybe<LocationFilterInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
-type Query_mdxArgs = {
-  body: InputMaybe<StringQueryOperatorInput>;
-  childCampaign: InputMaybe<CampaignFilterInput>;
-  childNpc: InputMaybe<NpcFilterInput>;
-  childParty: InputMaybe<PartyFilterInput>;
-  childPointOfInterest: InputMaybe<PointOfInterestFilterInput>;
-  childQuest: InputMaybe<QuestFilterInput>;
-  childRegion: InputMaybe<RegionFilterInput>;
-  childSession: InputMaybe<SessionFilterInput>;
-  childSettlement: InputMaybe<SettlementFilterInput>;
-  childShop: InputMaybe<ShopFilterInput>;
-  childWorld: InputMaybe<WorldFilterInput>;
+type Query_locationArgs = {
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
-  childrenCampaign: InputMaybe<CampaignFilterListInput>;
-  childrenNpc: InputMaybe<NpcFilterListInput>;
-  childrenParty: InputMaybe<PartyFilterListInput>;
-  childrenPointOfInterest: InputMaybe<PointOfInterestFilterListInput>;
-  childrenQuest: InputMaybe<QuestFilterListInput>;
-  childrenRegion: InputMaybe<RegionFilterListInput>;
-  childrenSession: InputMaybe<SessionFilterListInput>;
-  childrenSettlement: InputMaybe<SettlementFilterListInput>;
-  childrenShop: InputMaybe<ShopFilterListInput>;
-  childrenWorld: InputMaybe<WorldFilterListInput>;
-  excerpt: InputMaybe<StringQueryOperatorInput>;
-  frontmatter: InputMaybe<MdxFrontmatterFilterInput>;
+  childrenLocations: InputMaybe<LocationFilterListInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
+  image: InputMaybe<FileFilterInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
+  name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
-  tableOfContents: InputMaybe<JSONQueryOperatorInput>;
+  parentLocation: InputMaybe<LocationFilterInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
+  slug: InputMaybe<StringQueryOperatorInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
 type Query_npcArgs = {
-  age: InputMaybe<IntQueryOperatorInput>;
-  aliases: InputMaybe<StringQueryOperatorInput>;
-  alignment: InputMaybe<StringQueryOperatorInput>;
-  bond: InputMaybe<StringQueryOperatorInput>;
-  campaigns: InputMaybe<CampaignFilterListInput>;
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
-  condition: InputMaybe<StringQueryOperatorInput>;
-  dislikes: InputMaybe<StringQueryOperatorInput>;
-  flaw: InputMaybe<StringQueryOperatorInput>;
-  gender: InputMaybe<StringQueryOperatorInput>;
-  goals: InputMaybe<StringQueryOperatorInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
-  ideal: InputMaybe<StringQueryOperatorInput>;
   image: InputMaybe<FileFilterInput>;
-  images: InputMaybe<StringQueryOperatorInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
-  likes: InputMaybe<StringQueryOperatorInput>;
-  location: InputMaybe<LocationFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
-  occupation: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
-  partyRelationships: InputMaybe<PartyRelationshipFilterListInput>;
-  personality: InputMaybe<StringQueryOperatorInput>;
-  playerImpression: InputMaybe<StringQueryOperatorInput>;
-  race: InputMaybe<StringQueryOperatorInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
-type Query_partyArgs = {
-  campaigns: InputMaybe<CampaignFilterListInput>;
+type Query_planeArgs = {
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
+  childrenLocations: InputMaybe<LocationFilterListInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
+  image: InputMaybe<FileFilterInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  parentLocation: InputMaybe<LocationFilterInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
 type Query_pointOfInterestArgs = {
-  campaigns: InputMaybe<CampaignFilterListInput>;
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
   childrenLocations: InputMaybe<LocationFilterListInput>;
-  history: InputMaybe<StringQueryOperatorInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
   image: InputMaybe<FileFilterInput>;
-  images: InputMaybe<StringQueryOperatorInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
-  overview: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
 type Query_questArgs = {
-  campaigns: InputMaybe<CampaignFilterListInput>;
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
-  description: InputMaybe<StringQueryOperatorInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
+  image: InputMaybe<FileFilterInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
-  parties: InputMaybe<QuestPartiesFilterListInput>;
-  playerSummary: InputMaybe<StringQueryOperatorInput>;
-  questNpcs: InputMaybe<QuestNpcFilterListInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
-  steps: InputMaybe<QuestStepFilterListInput>;
-  world: InputMaybe<WorldFilterInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
 type Query_regionArgs = {
-  campaigns: InputMaybe<CampaignFilterListInput>;
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
   childrenLocations: InputMaybe<LocationFilterListInput>;
-  climate: InputMaybe<StringQueryOperatorInput>;
-  history: InputMaybe<StringQueryOperatorInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
   image: InputMaybe<FileFilterInput>;
-  images: InputMaybe<StringQueryOperatorInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
-  overview: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
-  terrain: InputMaybe<StringQueryOperatorInput>;
 };
 
 
 type Query_sessionArgs = {
-  campaign: InputMaybe<CampaignFilterInput>;
   children: InputMaybe<NodeFilterListInput>;
+  date: InputMaybe<DateQueryOperatorInput>;
+  entities: InputMaybe<SessionEntityFilterListInput>;
+  fcDate: InputMaybe<StringQueryOperatorInput>;
+  fcEnd: InputMaybe<StringQueryOperatorInput>;
   id: InputMaybe<StringQueryOperatorInput>;
   internal: InputMaybe<InternalFilterInput>;
-  items: InputMaybe<StringQueryOperatorInput>;
-  locations: InputMaybe<LocationFilterListInput>;
   name: InputMaybe<StringQueryOperatorInput>;
-  npcs: InputMaybe<NpcFilterListInput>;
+  number: InputMaybe<IntQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
-  party: InputMaybe<PartyFilterInput>;
-  partyPresent: InputMaybe<StringQueryOperatorInput>;
-  quests: InputMaybe<QuestFilterListInput>;
-  sessionDate: InputMaybe<DateQueryOperatorInput>;
-  sessionNumber: InputMaybe<IntQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
 type Query_settlementArgs = {
-  campaigns: InputMaybe<CampaignFilterListInput>;
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
   childrenLocations: InputMaybe<LocationFilterListInput>;
-  government: InputMaybe<StringQueryOperatorInput>;
-  history: InputMaybe<StringQueryOperatorInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
   image: InputMaybe<FileFilterInput>;
-  images: InputMaybe<StringQueryOperatorInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
-  overview: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
-  population: InputMaybe<IntQueryOperatorInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 
 type Query_shopArgs = {
-  campaigns: InputMaybe<CampaignFilterListInput>;
+  appearances: InputMaybe<SessionFilterListInput>;
   children: InputMaybe<NodeFilterListInput>;
   childrenLocations: InputMaybe<LocationFilterListInput>;
-  history: InputMaybe<StringQueryOperatorInput>;
+  details: InputMaybe<DetailFilterListInput>;
+  entityType: InputMaybe<StringQueryOperatorInput>;
+  facts: InputMaybe<FactFilterListInput>;
   id: InputMaybe<StringQueryOperatorInput>;
   image: InputMaybe<FileFilterInput>;
-  images: InputMaybe<StringQueryOperatorInput>;
+  imagePaths: InputMaybe<StringQueryOperatorInput>;
+  inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
-  overview: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  pronounced: InputMaybe<StringQueryOperatorInput>;
+  publicBody: InputMaybe<StringQueryOperatorInput>;
+  relationships: InputMaybe<RelationshipFilterListInput>;
+  sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
 };
@@ -3380,38 +3762,25 @@ type Query_sitePluginArgs = {
   version: InputMaybe<StringQueryOperatorInput>;
 };
 
-
-type Query_worldArgs = {
-  campaigns: InputMaybe<CampaignFilterListInput>;
-  children: InputMaybe<NodeFilterListInput>;
-  childrenLocations: InputMaybe<LocationFilterListInput>;
-  history: InputMaybe<StringQueryOperatorInput>;
-  id: InputMaybe<StringQueryOperatorInput>;
-  image: InputMaybe<FileFilterInput>;
-  images: InputMaybe<StringQueryOperatorInput>;
-  internal: InputMaybe<InternalFilterInput>;
-  name: InputMaybe<StringQueryOperatorInput>;
-  overview: InputMaybe<StringQueryOperatorInput>;
-  parent: InputMaybe<NodeFilterInput>;
-  parentLocation: InputMaybe<LocationFilterInput>;
-  slug: InputMaybe<StringQueryOperatorInput>;
-  summary: InputMaybe<StringQueryOperatorInput>;
-};
-
-type Quest = Node & {
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+type Quest = Entity & Node & {
+  readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
-  readonly description: Maybe<Scalars['String']>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
   readonly id: Scalars['ID'];
+  readonly image: Maybe<File>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
-  readonly parties: Maybe<ReadonlyArray<Maybe<QuestParties>>>;
-  readonly playerSummary: Maybe<Scalars['String']>;
-  readonly questNpcs: Maybe<ReadonlyArray<Maybe<QuestNpc>>>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
   readonly slug: Scalars['String'];
-  readonly steps: Maybe<ReadonlyArray<Maybe<QuestStep>>>;
-  readonly world: Maybe<World>;
+  readonly summary: Maybe<Scalars['String']>;
 };
 
 type QuestConnection = {
@@ -3460,35 +3829,45 @@ type QuestEdge = {
 };
 
 type QuestFieldSelector = {
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
+  readonly appearances: InputMaybe<SessionFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
-  readonly description: InputMaybe<FieldSelectorEnum>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
   readonly id: InputMaybe<FieldSelectorEnum>;
+  readonly image: InputMaybe<FileFieldSelector>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
-  readonly parties: InputMaybe<QuestPartiesFieldSelector>;
-  readonly playerSummary: InputMaybe<FieldSelectorEnum>;
-  readonly questNpcs: InputMaybe<QuestNpcFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
-  readonly steps: InputMaybe<QuestStepFieldSelector>;
-  readonly world: InputMaybe<WorldFieldSelector>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
 type QuestFilterInput = {
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
+  readonly appearances: InputMaybe<SessionFilterListInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
-  readonly description: InputMaybe<StringQueryOperatorInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
+  readonly image: InputMaybe<FileFilterInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
-  readonly parties: InputMaybe<QuestPartiesFilterListInput>;
-  readonly playerSummary: InputMaybe<StringQueryOperatorInput>;
-  readonly questNpcs: InputMaybe<QuestNpcFilterListInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
-  readonly steps: InputMaybe<QuestStepFilterListInput>;
-  readonly world: InputMaybe<WorldFilterInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
 
 type QuestFilterListInput = {
@@ -3536,139 +3915,48 @@ type QuestGroupConnection_sumArgs = {
   field: QuestFieldSelector;
 };
 
-type QuestNpc = {
-  readonly description: Maybe<Scalars['String']>;
-  readonly name: Maybe<Scalars['String']>;
-};
-
-type QuestNpcFieldSelector = {
-  readonly description: InputMaybe<FieldSelectorEnum>;
-  readonly name: InputMaybe<FieldSelectorEnum>;
-};
-
-type QuestNpcFilterInput = {
-  readonly description: InputMaybe<StringQueryOperatorInput>;
-  readonly name: InputMaybe<StringQueryOperatorInput>;
-};
-
-type QuestNpcFilterListInput = {
-  readonly elemMatch: InputMaybe<QuestNpcFilterInput>;
-};
-
-type QuestNpcSortInput = {
-  readonly description: InputMaybe<SortOrderEnum>;
-  readonly name: InputMaybe<SortOrderEnum>;
-};
-
-type QuestParties = {
-  readonly active: Maybe<Scalars['Boolean']>;
-  readonly completed: Maybe<Scalars['Boolean']>;
-  readonly party: Maybe<Party>;
-};
-
-type QuestPartiesFieldSelector = {
-  readonly active: InputMaybe<FieldSelectorEnum>;
-  readonly completed: InputMaybe<FieldSelectorEnum>;
-  readonly party: InputMaybe<PartyFieldSelector>;
-};
-
-type QuestPartiesFilterInput = {
-  readonly active: InputMaybe<BooleanQueryOperatorInput>;
-  readonly completed: InputMaybe<BooleanQueryOperatorInput>;
-  readonly party: InputMaybe<PartyFilterInput>;
-};
-
-type QuestPartiesFilterListInput = {
-  readonly elemMatch: InputMaybe<QuestPartiesFilterInput>;
-};
-
-type QuestPartiesSortInput = {
-  readonly active: InputMaybe<SortOrderEnum>;
-  readonly completed: InputMaybe<SortOrderEnum>;
-  readonly party: InputMaybe<PartySortInput>;
-};
-
 type QuestSortInput = {
-  readonly campaigns: InputMaybe<CampaignSortInput>;
+  readonly appearances: InputMaybe<SessionSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
-  readonly description: InputMaybe<SortOrderEnum>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
   readonly id: InputMaybe<SortOrderEnum>;
+  readonly image: InputMaybe<FileSortInput>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
-  readonly parties: InputMaybe<QuestPartiesSortInput>;
-  readonly playerSummary: InputMaybe<SortOrderEnum>;
-  readonly questNpcs: InputMaybe<QuestNpcSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
-  readonly steps: InputMaybe<QuestStepSortInput>;
-  readonly world: InputMaybe<WorldSortInput>;
+  readonly summary: InputMaybe<SortOrderEnum>;
 };
 
-type QuestStep = {
-  readonly completed: Maybe<ReadonlyArray<Maybe<QuestStepCompletion>>>;
-  readonly text: Maybe<Scalars['String']>;
-};
-
-type QuestStepCompletion = {
-  readonly completed: Maybe<Scalars['Boolean']>;
-  readonly party: Maybe<Party>;
-};
-
-type QuestStepCompletionFieldSelector = {
-  readonly completed: InputMaybe<FieldSelectorEnum>;
-  readonly party: InputMaybe<PartyFieldSelector>;
-};
-
-type QuestStepCompletionFilterInput = {
-  readonly completed: InputMaybe<BooleanQueryOperatorInput>;
-  readonly party: InputMaybe<PartyFilterInput>;
-};
-
-type QuestStepCompletionFilterListInput = {
-  readonly elemMatch: InputMaybe<QuestStepCompletionFilterInput>;
-};
-
-type QuestStepCompletionSortInput = {
-  readonly completed: InputMaybe<SortOrderEnum>;
-  readonly party: InputMaybe<PartySortInput>;
-};
-
-type QuestStepFieldSelector = {
-  readonly completed: InputMaybe<QuestStepCompletionFieldSelector>;
-  readonly text: InputMaybe<FieldSelectorEnum>;
-};
-
-type QuestStepFilterInput = {
-  readonly completed: InputMaybe<QuestStepCompletionFilterListInput>;
-  readonly text: InputMaybe<StringQueryOperatorInput>;
-};
-
-type QuestStepFilterListInput = {
-  readonly elemMatch: InputMaybe<QuestStepFilterInput>;
-};
-
-type QuestStepSortInput = {
-  readonly completed: InputMaybe<QuestStepCompletionSortInput>;
-  readonly text: InputMaybe<SortOrderEnum>;
-};
-
-type Region = Location & Node & {
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+type Region = Entity & Location & Node & {
+  readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
-  readonly childrenLocations: Maybe<ReadonlyArray<Maybe<Location>>>;
-  readonly climate: Maybe<Scalars['String']>;
-  readonly history: Maybe<Scalars['String']>;
+  readonly childrenLocations: ReadonlyArray<Location>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
   readonly id: Scalars['ID'];
   readonly image: Maybe<File>;
-  readonly images: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
   readonly internal: Internal;
   readonly name: Scalars['String'];
-  readonly overview: Maybe<Scalars['String']>;
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
   readonly slug: Scalars['String'];
   readonly summary: Maybe<Scalars['String']>;
-  readonly terrain: Maybe<Scalars['String']>;
 };
 
 type RegionConnection = {
@@ -3717,41 +4005,49 @@ type RegionEdge = {
 };
 
 type RegionFieldSelector = {
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
+  readonly appearances: InputMaybe<SessionFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
   readonly childrenLocations: InputMaybe<LocationFieldSelector>;
-  readonly climate: InputMaybe<FieldSelectorEnum>;
-  readonly history: InputMaybe<FieldSelectorEnum>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
   readonly id: InputMaybe<FieldSelectorEnum>;
   readonly image: InputMaybe<FileFieldSelector>;
-  readonly images: InputMaybe<FieldSelectorEnum>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly overview: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
   readonly summary: InputMaybe<FieldSelectorEnum>;
-  readonly terrain: InputMaybe<FieldSelectorEnum>;
 };
 
 type RegionFilterInput = {
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
+  readonly appearances: InputMaybe<SessionFilterListInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
   readonly childrenLocations: InputMaybe<LocationFilterListInput>;
-  readonly climate: InputMaybe<StringQueryOperatorInput>;
-  readonly history: InputMaybe<StringQueryOperatorInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
   readonly image: InputMaybe<FileFilterInput>;
-  readonly images: InputMaybe<StringQueryOperatorInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly overview: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
   readonly summary: InputMaybe<StringQueryOperatorInput>;
-  readonly terrain: InputMaybe<StringQueryOperatorInput>;
 };
 
 type RegionFilterListInput = {
@@ -3800,45 +4096,70 @@ type RegionGroupConnection_sumArgs = {
 };
 
 type RegionSortInput = {
-  readonly campaigns: InputMaybe<CampaignSortInput>;
+  readonly appearances: InputMaybe<SessionSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
   readonly childrenLocations: InputMaybe<LocationSortInput>;
-  readonly climate: InputMaybe<SortOrderEnum>;
-  readonly history: InputMaybe<SortOrderEnum>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
   readonly id: InputMaybe<SortOrderEnum>;
   readonly image: InputMaybe<FileSortInput>;
-  readonly images: InputMaybe<SortOrderEnum>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
-  readonly overview: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
   readonly summary: InputMaybe<SortOrderEnum>;
-  readonly terrain: InputMaybe<SortOrderEnum>;
+};
+
+type Relationship = {
+  readonly entity: Maybe<Entity>;
+  readonly type: Scalars['String'];
+};
+
+type RelationshipFieldSelector = {
+  readonly entity: InputMaybe<EntityFieldSelector>;
+  readonly type: InputMaybe<FieldSelectorEnum>;
+};
+
+type RelationshipFilterInput = {
+  readonly entity: InputMaybe<EntityFilterInput>;
+  readonly type: InputMaybe<StringQueryOperatorInput>;
+};
+
+type RelationshipFilterListInput = {
+  readonly elemMatch: InputMaybe<RelationshipFilterInput>;
+};
+
+type RelationshipSortInput = {
+  readonly entity: InputMaybe<EntitySortInput>;
+  readonly type: InputMaybe<SortOrderEnum>;
 };
 
 type Session = Node & {
-  readonly campaign: Maybe<Campaign>;
   readonly children: ReadonlyArray<Node>;
+  readonly date: Maybe<Scalars['Date']>;
+  readonly entities: ReadonlyArray<SessionEntity>;
+  readonly fcDate: Maybe<Scalars['String']>;
+  readonly fcEnd: Maybe<Scalars['String']>;
   readonly id: Scalars['ID'];
   readonly internal: Internal;
-  readonly items: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly locations: Maybe<ReadonlyArray<Maybe<Location>>>;
   readonly name: Scalars['String'];
-  readonly npcs: Maybe<ReadonlyArray<Maybe<Npc>>>;
+  readonly number: Scalars['Int'];
   readonly parent: Maybe<Node>;
-  readonly party: Maybe<Party>;
-  readonly partyPresent: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly quests: Maybe<ReadonlyArray<Maybe<Quest>>>;
-  readonly sessionDate: Maybe<Scalars['Date']>;
-  readonly sessionNumber: Maybe<Scalars['Int']>;
+  readonly publicBody: Maybe<Scalars['String']>;
   readonly slug: Scalars['String'];
   readonly summary: Maybe<Scalars['String']>;
 };
 
 
-type Session_sessionDateArgs = {
+type Session_dateArgs = {
   difference: InputMaybe<Scalars['String']>;
   formatString: InputMaybe<Scalars['String']>;
   fromNow: InputMaybe<Scalars['Boolean']>;
@@ -3890,40 +4211,58 @@ type SessionEdge = {
   readonly previous: Maybe<Session>;
 };
 
+type SessionEntity = {
+  readonly entity: Maybe<Entity>;
+  readonly role: Scalars['String'];
+};
+
+type SessionEntityFieldSelector = {
+  readonly entity: InputMaybe<EntityFieldSelector>;
+  readonly role: InputMaybe<FieldSelectorEnum>;
+};
+
+type SessionEntityFilterInput = {
+  readonly entity: InputMaybe<EntityFilterInput>;
+  readonly role: InputMaybe<StringQueryOperatorInput>;
+};
+
+type SessionEntityFilterListInput = {
+  readonly elemMatch: InputMaybe<SessionEntityFilterInput>;
+};
+
+type SessionEntitySortInput = {
+  readonly entity: InputMaybe<EntitySortInput>;
+  readonly role: InputMaybe<SortOrderEnum>;
+};
+
 type SessionFieldSelector = {
-  readonly campaign: InputMaybe<CampaignFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
+  readonly date: InputMaybe<FieldSelectorEnum>;
+  readonly entities: InputMaybe<SessionEntityFieldSelector>;
+  readonly fcDate: InputMaybe<FieldSelectorEnum>;
+  readonly fcEnd: InputMaybe<FieldSelectorEnum>;
   readonly id: InputMaybe<FieldSelectorEnum>;
   readonly internal: InputMaybe<InternalFieldSelector>;
-  readonly items: InputMaybe<FieldSelectorEnum>;
-  readonly locations: InputMaybe<LocationFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly npcs: InputMaybe<NpcFieldSelector>;
+  readonly number: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
-  readonly party: InputMaybe<PartyFieldSelector>;
-  readonly partyPresent: InputMaybe<FieldSelectorEnum>;
-  readonly quests: InputMaybe<QuestFieldSelector>;
-  readonly sessionDate: InputMaybe<FieldSelectorEnum>;
-  readonly sessionNumber: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
   readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
 type SessionFilterInput = {
-  readonly campaign: InputMaybe<CampaignFilterInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
+  readonly date: InputMaybe<DateQueryOperatorInput>;
+  readonly entities: InputMaybe<SessionEntityFilterListInput>;
+  readonly fcDate: InputMaybe<StringQueryOperatorInput>;
+  readonly fcEnd: InputMaybe<StringQueryOperatorInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
-  readonly items: InputMaybe<StringQueryOperatorInput>;
-  readonly locations: InputMaybe<LocationFilterListInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly npcs: InputMaybe<NpcFilterListInput>;
+  readonly number: InputMaybe<IntQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
-  readonly party: InputMaybe<PartyFilterInput>;
-  readonly partyPresent: InputMaybe<StringQueryOperatorInput>;
-  readonly quests: InputMaybe<QuestFilterListInput>;
-  readonly sessionDate: InputMaybe<DateQueryOperatorInput>;
-  readonly sessionNumber: InputMaybe<IntQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
   readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
@@ -3974,39 +4313,40 @@ type SessionGroupConnection_sumArgs = {
 };
 
 type SessionSortInput = {
-  readonly campaign: InputMaybe<CampaignSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
+  readonly date: InputMaybe<SortOrderEnum>;
+  readonly entities: InputMaybe<SessionEntitySortInput>;
+  readonly fcDate: InputMaybe<SortOrderEnum>;
+  readonly fcEnd: InputMaybe<SortOrderEnum>;
   readonly id: InputMaybe<SortOrderEnum>;
   readonly internal: InputMaybe<InternalSortInput>;
-  readonly items: InputMaybe<SortOrderEnum>;
-  readonly locations: InputMaybe<LocationSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
-  readonly npcs: InputMaybe<NpcSortInput>;
+  readonly number: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
-  readonly party: InputMaybe<PartySortInput>;
-  readonly partyPresent: InputMaybe<SortOrderEnum>;
-  readonly quests: InputMaybe<QuestSortInput>;
-  readonly sessionDate: InputMaybe<SortOrderEnum>;
-  readonly sessionNumber: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
   readonly summary: InputMaybe<SortOrderEnum>;
 };
 
-type Settlement = Location & Node & {
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+type Settlement = Entity & Location & Node & {
+  readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
-  readonly childrenLocations: Maybe<ReadonlyArray<Maybe<Location>>>;
-  readonly government: Maybe<Scalars['String']>;
-  readonly history: Maybe<Scalars['String']>;
+  readonly childrenLocations: ReadonlyArray<Location>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
   readonly id: Scalars['ID'];
   readonly image: Maybe<File>;
-  readonly images: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
   readonly internal: Internal;
   readonly name: Scalars['String'];
-  readonly overview: Maybe<Scalars['String']>;
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
-  readonly population: Maybe<Scalars['Int']>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
   readonly slug: Scalars['String'];
   readonly summary: Maybe<Scalars['String']>;
 };
@@ -4057,39 +4397,47 @@ type SettlementEdge = {
 };
 
 type SettlementFieldSelector = {
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
+  readonly appearances: InputMaybe<SessionFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
   readonly childrenLocations: InputMaybe<LocationFieldSelector>;
-  readonly government: InputMaybe<FieldSelectorEnum>;
-  readonly history: InputMaybe<FieldSelectorEnum>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
   readonly id: InputMaybe<FieldSelectorEnum>;
   readonly image: InputMaybe<FileFieldSelector>;
-  readonly images: InputMaybe<FieldSelectorEnum>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly overview: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
-  readonly population: InputMaybe<FieldSelectorEnum>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
   readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
 type SettlementFilterInput = {
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
+  readonly appearances: InputMaybe<SessionFilterListInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
   readonly childrenLocations: InputMaybe<LocationFilterListInput>;
-  readonly government: InputMaybe<StringQueryOperatorInput>;
-  readonly history: InputMaybe<StringQueryOperatorInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
   readonly image: InputMaybe<FileFilterInput>;
-  readonly images: InputMaybe<StringQueryOperatorInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly overview: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
-  readonly population: InputMaybe<IntQueryOperatorInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
   readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
@@ -4140,37 +4488,47 @@ type SettlementGroupConnection_sumArgs = {
 };
 
 type SettlementSortInput = {
-  readonly campaigns: InputMaybe<CampaignSortInput>;
+  readonly appearances: InputMaybe<SessionSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
   readonly childrenLocations: InputMaybe<LocationSortInput>;
-  readonly government: InputMaybe<SortOrderEnum>;
-  readonly history: InputMaybe<SortOrderEnum>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
   readonly id: InputMaybe<SortOrderEnum>;
   readonly image: InputMaybe<FileSortInput>;
-  readonly images: InputMaybe<SortOrderEnum>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
-  readonly overview: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
-  readonly population: InputMaybe<SortOrderEnum>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
   readonly summary: InputMaybe<SortOrderEnum>;
 };
 
-type Shop = Location & Node & {
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
+type Shop = Entity & Location & Node & {
+  readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
-  readonly childrenLocations: Maybe<ReadonlyArray<Maybe<Location>>>;
-  readonly history: Maybe<Scalars['String']>;
+  readonly childrenLocations: ReadonlyArray<Location>;
+  readonly details: ReadonlyArray<Detail>;
+  readonly entityType: Scalars['String'];
+  readonly facts: ReadonlyArray<Fact>;
   readonly id: Scalars['ID'];
   readonly image: Maybe<File>;
-  readonly images: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
+  readonly imagePaths: ReadonlyArray<Scalars['String']>;
+  readonly inboundRelationships: ReadonlyArray<Relationship>;
   readonly internal: Internal;
   readonly name: Scalars['String'];
-  readonly overview: Maybe<Scalars['String']>;
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly pronounced: Maybe<Scalars['String']>;
+  readonly publicBody: Maybe<Scalars['String']>;
+  readonly relationships: ReadonlyArray<Relationship>;
+  readonly sessionNumbers: ReadonlyArray<Scalars['Int']>;
   readonly slug: Scalars['String'];
   readonly summary: Maybe<Scalars['String']>;
 };
@@ -4221,35 +4579,47 @@ type ShopEdge = {
 };
 
 type ShopFieldSelector = {
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
+  readonly appearances: InputMaybe<SessionFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
   readonly childrenLocations: InputMaybe<LocationFieldSelector>;
-  readonly history: InputMaybe<FieldSelectorEnum>;
+  readonly details: InputMaybe<DetailFieldSelector>;
+  readonly entityType: InputMaybe<FieldSelectorEnum>;
+  readonly facts: InputMaybe<FactFieldSelector>;
   readonly id: InputMaybe<FieldSelectorEnum>;
   readonly image: InputMaybe<FileFieldSelector>;
-  readonly images: InputMaybe<FieldSelectorEnum>;
+  readonly imagePaths: InputMaybe<FieldSelectorEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipFieldSelector>;
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly overview: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly pronounced: InputMaybe<FieldSelectorEnum>;
+  readonly publicBody: InputMaybe<FieldSelectorEnum>;
+  readonly relationships: InputMaybe<RelationshipFieldSelector>;
+  readonly sessionNumbers: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
   readonly summary: InputMaybe<FieldSelectorEnum>;
 };
 
 type ShopFilterInput = {
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
+  readonly appearances: InputMaybe<SessionFilterListInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
   readonly childrenLocations: InputMaybe<LocationFilterListInput>;
-  readonly history: InputMaybe<StringQueryOperatorInput>;
+  readonly details: InputMaybe<DetailFilterListInput>;
+  readonly entityType: InputMaybe<StringQueryOperatorInput>;
+  readonly facts: InputMaybe<FactFilterListInput>;
   readonly id: InputMaybe<StringQueryOperatorInput>;
   readonly image: InputMaybe<FileFilterInput>;
-  readonly images: InputMaybe<StringQueryOperatorInput>;
+  readonly imagePaths: InputMaybe<StringQueryOperatorInput>;
+  readonly inboundRelationships: InputMaybe<RelationshipFilterListInput>;
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly overview: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly pronounced: InputMaybe<StringQueryOperatorInput>;
+  readonly publicBody: InputMaybe<StringQueryOperatorInput>;
+  readonly relationships: InputMaybe<RelationshipFilterListInput>;
+  readonly sessionNumbers: InputMaybe<IntQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
   readonly summary: InputMaybe<StringQueryOperatorInput>;
 };
@@ -4300,18 +4670,24 @@ type ShopGroupConnection_sumArgs = {
 };
 
 type ShopSortInput = {
-  readonly campaigns: InputMaybe<CampaignSortInput>;
+  readonly appearances: InputMaybe<SessionSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
   readonly childrenLocations: InputMaybe<LocationSortInput>;
-  readonly history: InputMaybe<SortOrderEnum>;
+  readonly details: InputMaybe<DetailSortInput>;
+  readonly entityType: InputMaybe<SortOrderEnum>;
+  readonly facts: InputMaybe<FactSortInput>;
   readonly id: InputMaybe<SortOrderEnum>;
   readonly image: InputMaybe<FileSortInput>;
-  readonly images: InputMaybe<SortOrderEnum>;
+  readonly imagePaths: InputMaybe<SortOrderEnum>;
+  readonly inboundRelationships: InputMaybe<RelationshipSortInput>;
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
-  readonly overview: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly pronounced: InputMaybe<SortOrderEnum>;
+  readonly publicBody: InputMaybe<SortOrderEnum>;
+  readonly relationships: InputMaybe<RelationshipSortInput>;
+  readonly sessionNumbers: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
   readonly summary: InputMaybe<SortOrderEnum>;
 };
@@ -5196,170 +5572,56 @@ type WebPOptions = {
   readonly quality: InputMaybe<Scalars['Int']>;
 };
 
-type World = Location & Node & {
-  readonly campaigns: Maybe<ReadonlyArray<Maybe<Campaign>>>;
-  readonly children: ReadonlyArray<Node>;
-  readonly childrenLocations: Maybe<ReadonlyArray<Maybe<Location>>>;
-  readonly history: Maybe<Scalars['String']>;
-  readonly id: Scalars['ID'];
-  readonly image: Maybe<File>;
-  readonly images: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
-  readonly internal: Internal;
-  readonly name: Scalars['String'];
-  readonly overview: Maybe<Scalars['String']>;
-  readonly parent: Maybe<Node>;
-  readonly parentLocation: Maybe<Location>;
-  readonly slug: Scalars['String'];
-  readonly summary: Maybe<Scalars['String']>;
-};
-
-type WorldConnection = {
-  readonly distinct: ReadonlyArray<Scalars['String']>;
-  readonly edges: ReadonlyArray<WorldEdge>;
-  readonly group: ReadonlyArray<WorldGroupConnection>;
-  readonly max: Maybe<Scalars['Float']>;
-  readonly min: Maybe<Scalars['Float']>;
-  readonly nodes: ReadonlyArray<World>;
-  readonly pageInfo: PageInfo;
-  readonly sum: Maybe<Scalars['Float']>;
-  readonly totalCount: Scalars['Int'];
-};
-
-
-type WorldConnection_distinctArgs = {
-  field: WorldFieldSelector;
-};
-
-
-type WorldConnection_groupArgs = {
-  field: WorldFieldSelector;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-};
-
-
-type WorldConnection_maxArgs = {
-  field: WorldFieldSelector;
-};
-
-
-type WorldConnection_minArgs = {
-  field: WorldFieldSelector;
-};
-
-
-type WorldConnection_sumArgs = {
-  field: WorldFieldSelector;
-};
-
-type WorldEdge = {
-  readonly next: Maybe<World>;
-  readonly node: World;
-  readonly previous: Maybe<World>;
-};
-
-type WorldFieldSelector = {
-  readonly campaigns: InputMaybe<CampaignFieldSelector>;
-  readonly children: InputMaybe<NodeFieldSelector>;
-  readonly childrenLocations: InputMaybe<LocationFieldSelector>;
-  readonly history: InputMaybe<FieldSelectorEnum>;
-  readonly id: InputMaybe<FieldSelectorEnum>;
-  readonly image: InputMaybe<FileFieldSelector>;
-  readonly images: InputMaybe<FieldSelectorEnum>;
-  readonly internal: InputMaybe<InternalFieldSelector>;
-  readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly overview: InputMaybe<FieldSelectorEnum>;
-  readonly parent: InputMaybe<NodeFieldSelector>;
-  readonly parentLocation: InputMaybe<LocationFieldSelector>;
-  readonly slug: InputMaybe<FieldSelectorEnum>;
-  readonly summary: InputMaybe<FieldSelectorEnum>;
-};
-
-type WorldFilterInput = {
-  readonly campaigns: InputMaybe<CampaignFilterListInput>;
-  readonly children: InputMaybe<NodeFilterListInput>;
-  readonly childrenLocations: InputMaybe<LocationFilterListInput>;
-  readonly history: InputMaybe<StringQueryOperatorInput>;
-  readonly id: InputMaybe<StringQueryOperatorInput>;
-  readonly image: InputMaybe<FileFilterInput>;
-  readonly images: InputMaybe<StringQueryOperatorInput>;
-  readonly internal: InputMaybe<InternalFilterInput>;
-  readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly overview: InputMaybe<StringQueryOperatorInput>;
-  readonly parent: InputMaybe<NodeFilterInput>;
-  readonly parentLocation: InputMaybe<LocationFilterInput>;
-  readonly slug: InputMaybe<StringQueryOperatorInput>;
-  readonly summary: InputMaybe<StringQueryOperatorInput>;
-};
-
-type WorldFilterListInput = {
-  readonly elemMatch: InputMaybe<WorldFilterInput>;
-};
-
-type WorldGroupConnection = {
-  readonly distinct: ReadonlyArray<Scalars['String']>;
-  readonly edges: ReadonlyArray<WorldEdge>;
-  readonly field: Scalars['String'];
-  readonly fieldValue: Maybe<Scalars['String']>;
-  readonly group: ReadonlyArray<WorldGroupConnection>;
-  readonly max: Maybe<Scalars['Float']>;
-  readonly min: Maybe<Scalars['Float']>;
-  readonly nodes: ReadonlyArray<World>;
-  readonly pageInfo: PageInfo;
-  readonly sum: Maybe<Scalars['Float']>;
-  readonly totalCount: Scalars['Int'];
-};
-
-
-type WorldGroupConnection_distinctArgs = {
-  field: WorldFieldSelector;
-};
-
-
-type WorldGroupConnection_groupArgs = {
-  field: WorldFieldSelector;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-};
-
-
-type WorldGroupConnection_maxArgs = {
-  field: WorldFieldSelector;
-};
-
-
-type WorldGroupConnection_minArgs = {
-  field: WorldFieldSelector;
-};
-
-
-type WorldGroupConnection_sumArgs = {
-  field: WorldFieldSelector;
-};
-
-type WorldSortInput = {
-  readonly campaigns: InputMaybe<CampaignSortInput>;
-  readonly children: InputMaybe<NodeSortInput>;
-  readonly childrenLocations: InputMaybe<LocationSortInput>;
-  readonly history: InputMaybe<SortOrderEnum>;
-  readonly id: InputMaybe<SortOrderEnum>;
-  readonly image: InputMaybe<FileSortInput>;
-  readonly images: InputMaybe<SortOrderEnum>;
-  readonly internal: InputMaybe<InternalSortInput>;
-  readonly name: InputMaybe<SortOrderEnum>;
-  readonly overview: InputMaybe<SortOrderEnum>;
-  readonly parent: InputMaybe<NodeSortInput>;
-  readonly parentLocation: InputMaybe<LocationSortInput>;
-  readonly slug: InputMaybe<SortOrderEnum>;
-  readonly summary: InputMaybe<SortOrderEnum>;
-};
-
-type CampaignDetailQueryVariables = Exact<{
+type EntityDetailQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
 
-type CampaignDetailQuery = { readonly campaign: { readonly name: string, readonly slug: string, readonly publicPremise: string | null } | null, readonly locations: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } }> }, readonly npcs: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly race: string | null, readonly occupation: ReadonlyArray<string | null> | null }> }, readonly sessions: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly summary: string | null, readonly sessionDate: string | null, readonly sessionNumber: number | null }> }, readonly quests: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly description: string | null, readonly playerSummary: string | null, readonly parties: ReadonlyArray<{ readonly active: boolean | null, readonly completed: boolean | null } | null> | null }> } };
+type EntityDetailQuery = { readonly entity: { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | null };
+
+type EntityRefFields_Deity_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_Faction_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_Item_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_Npc_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_Plane_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_PointOfInterest_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_Quest_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_Region_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_Settlement_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFields_Shop_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+
+type EntityRefFieldsFragment = EntityRefFields_Deity_Fragment | EntityRefFields_Faction_Fragment | EntityRefFields_Item_Fragment | EntityRefFields_Npc_Fragment | EntityRefFields_Plane_Fragment | EntityRefFields_PointOfInterest_Fragment | EntityRefFields_Quest_Fragment | EntityRefFields_Region_Fragment | EntityRefFields_Settlement_Fragment | EntityRefFields_Shop_Fragment;
+
+type EntitySectionsFields_Deity_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_Faction_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_Item_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_Npc_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_Plane_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_PointOfInterest_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_Quest_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_Region_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_Settlement_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFields_Shop_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> };
+
+type EntitySectionsFieldsFragment = EntitySectionsFields_Deity_Fragment | EntitySectionsFields_Faction_Fragment | EntitySectionsFields_Item_Fragment | EntitySectionsFields_Npc_Fragment | EntitySectionsFields_Plane_Fragment | EntitySectionsFields_PointOfInterest_Fragment | EntitySectionsFields_Quest_Fragment | EntitySectionsFields_Region_Fragment | EntitySectionsFields_Settlement_Fragment | EntitySectionsFields_Shop_Fragment;
 
 type GatsbyImageSharpFixedFragment = { readonly base64: string | null, readonly width: number, readonly height: number, readonly src: string, readonly srcSet: string };
 
@@ -5390,19 +5652,24 @@ type GatsbyImageSharpFluidLimitPresentationSizeFragment = { readonly maxHeight: 
 type HomePageQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-type HomePageQuery = { readonly campaigns: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly publicPremise: string | null }> }, readonly locations: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly internal: { readonly type: string } }> }, readonly npcs: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly race: string | null, readonly occupation: ReadonlyArray<string | null> | null }> }, readonly sessions: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly summary: string | null, readonly sessionDate: string | null, readonly sessionNumber: number | null }> }, readonly quests: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly description: string | null, readonly playerSummary: string | null, readonly parties: ReadonlyArray<{ readonly active: boolean | null, readonly completed: boolean | null } | null> | null }> } };
+type HomePageQuery = { readonly campaign: { readonly name: string, readonly summary: string | null } | null, readonly locations: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionNumbers: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionNumbers: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionNumbers: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionNumbers: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionNumbers: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string }> }, readonly npcs: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionNumbers: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string }> }, readonly sessions: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly summary: string | null, readonly date: string | null }> }, readonly quests: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionNumbers: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string }> } };
 
 type LocationDetailQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
 
-type LocationDetailQuery = { readonly location: { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly history: string | null, readonly internal: { readonly type: string }, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | null> | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly history: string | null, readonly internal: { readonly type: string }, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | null> | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly history: string | null, readonly internal: { readonly type: string }, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | null> | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly history: string | null, readonly internal: { readonly type: string }, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | null> | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly history: string | null, readonly internal: { readonly type: string }, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | { readonly name: string, readonly slug: string, readonly internal: { readonly type: string } } | null> | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | null, readonly npcs: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly location: { readonly slug: string } | { readonly slug: string } | { readonly slug: string } | { readonly slug: string } | { readonly slug: string } | null }> } };
+type LocationDetailQuery = { readonly location: { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | null };
 
 type LocationsListQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-type LocationsListQuery = { readonly locations: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly internal: { readonly type: string }, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly internal: { readonly type: string }, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly internal: { readonly type: string }, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly internal: { readonly type: string }, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly name: string, readonly slug: string, readonly summary: string | null, readonly overview: string | null, readonly internal: { readonly type: string }, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null }> } };
+type LocationsListQuery = { readonly locations: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null }> } };
+
+type LoreListQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+type LoreListQuery = { readonly entries: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string }> } };
 
 type NotFoundQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -5414,36 +5681,29 @@ type NpcDetailQueryVariables = Exact<{
 }>;
 
 
-type NpcDetailQuery = { readonly npc: { readonly name: string, readonly race: string | null, readonly gender: string | null, readonly age: number | null, readonly alignment: string | null, readonly condition: string | null, readonly occupation: ReadonlyArray<string | null> | null, readonly personality: string | null, readonly ideal: string | null, readonly bond: string | null, readonly flaw: string | null, readonly goals: string | null, readonly likes: string | null, readonly dislikes: string | null, readonly aliases: ReadonlyArray<string | null> | null, readonly playerImpression: string | null, readonly partyRelationships: ReadonlyArray<{ readonly relationship: string | null } | null> | null, readonly location: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | null };
+type NpcDetailQuery = { readonly npc: { readonly name: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number }> } | null };
 
 type NpcsListQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-type NpcsListQuery = { readonly npcs: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly race: string | null, readonly occupation: ReadonlyArray<string | null> | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null }> } };
-
-type QuestDetailQueryVariables = Exact<{
-  id: Scalars['String'];
-}>;
-
-
-type QuestDetailQuery = { readonly quest: { readonly name: string, readonly description: string | null, readonly playerSummary: string | null, readonly parties: ReadonlyArray<{ readonly active: boolean | null, readonly completed: boolean | null } | null> | null, readonly steps: ReadonlyArray<{ readonly text: string | null, readonly completed: ReadonlyArray<{ readonly completed: boolean | null } | null> | null } | null> | null, readonly questNpcs: ReadonlyArray<{ readonly name: string | null, readonly description: string | null } | null> | null } | null };
+type NpcsListQuery = { readonly npcs: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null }> } };
 
 type QuestsListQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-type QuestsListQuery = { readonly quests: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly description: string | null, readonly playerSummary: string | null, readonly parties: ReadonlyArray<{ readonly active: boolean | null, readonly completed: boolean | null } | null> | null }> } };
+type QuestsListQuery = { readonly quests: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionNumbers: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string }> } };
 
 type SessionDetailQueryVariables = Exact<{
   id: Scalars['String'];
 }>;
 
 
-type SessionDetailQuery = { readonly session: { readonly name: string, readonly summary: string | null, readonly sessionDate: string | null, readonly sessionNumber: number | null, readonly partyPresent: ReadonlyArray<string | null> | null, readonly items: ReadonlyArray<string | null> | null, readonly locations: ReadonlyArray<{ readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null> | null, readonly npcs: ReadonlyArray<{ readonly name: string, readonly slug: string } | null> | null, readonly quests: ReadonlyArray<{ readonly name: string, readonly slug: string } | null> | null } | null };
+type SessionDetailQuery = { readonly session: { readonly name: string, readonly number: number, readonly date: string | null, readonly fcDate: string | null, readonly fcEnd: string | null, readonly summary: string | null, readonly publicBody: string | null, readonly entities: ReadonlyArray<{ readonly role: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }> } | null };
 
 type SessionsListQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-type SessionsListQuery = { readonly sessions: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly summary: string | null, readonly sessionDate: string | null, readonly sessionNumber: number | null }> } };
+type SessionsListQuery = { readonly sessions: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly summary: string | null, readonly date: string | null }> } };
 
 
 }

@@ -4,7 +4,17 @@
     {
       "name": "gatsby-dev",
       "runtimeExecutable": "C:\\Users\\coxri\\AppData\\Local\\mise\\shims\\yarn.CMD",
-      "runtimeArgs": ["dev"],
+      "runtimeArgs": [
+        "dev"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "gatsby-dev-unix",
+      "runtimeExecutable": "yarn",
+      "runtimeArgs": [
+        "dev"
+      ],
       "port": 8000
     }
   ]

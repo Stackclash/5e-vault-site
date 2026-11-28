@@ -17,5 +17,5 @@
     }
   },
   "include": ["src/**/*", "gatsby/**/*", "gatsby-config.ts", "gatsby-browser.tsx", "gatsby-ssr.tsx"],
-  "exclude": ["node_modules", "public", ".cache", "vault"]
+  "exclude": ["node_modules", "public", ".cache", "data"]
 }

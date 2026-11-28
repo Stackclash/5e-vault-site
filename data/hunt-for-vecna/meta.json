@@ -1,0 +1,14 @@
+{
+  "campaign": "The Hunt for Vecna",
+  "slug": "hunt-for-vecna",
+  "party": "Midnight Covenant",
+  "summary": "Drawn into the mists of Barovia, the Midnight Covenant destroyed Strahd von Zarovich, only to learn that his fall was the last thing Vecna needed to break free of his amber prison. Now, in the lands beyond the mists, they hunt Vecna and the followers working in his shadow before he can bring the ruin he promised upon the world.",
+  "latestSession": 49,
+  "exportedAt": "2026-11-28T19:33:13.412Z",
+  "counts": {
+    "entities": 115,
+    "sessions": 50,
+    "facts": 119,
+    "images": 36
+  }
+}

@@ -4,45 +4,43 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Gatsby 5 static site that publishes a player-facing D&D campaign compendium from the DM's Obsidian vault. The vault is a git submodule at `vault/` (github.com/Stackclash/5e-vault) and is treated as read-only input full of DM-only spoilers — the entire build pipeline exists to extract only player-safe content from it. If you edit vault notes themselves, follow `vault/CLAUDE.md`.
+A Gatsby 5 static site that publishes a player-facing D&D campaign compendium. Its only content input is the JSON written by the DM's vault exporter (`export.js` in github.com/Stackclash/5e-vault, `.claude/skills/vault-lint/scripts/`), committed under `data/<site_slug>/`. **No code here reads vault markdown**, and the site applies no visibility rule of its own: whatever the export contains is player-safe, and whatever it omits must stay off the site. If the export needs a change, it is changed in the vault repo, not patched around here.
 
-`TODO.md` tracks the phased build-out and a **locked decisions** table. Read it before structural changes; do not re-litigate locked decisions.
+`TODO.md` tracks the phased build-out and a **locked decisions** table. Read it before structural changes; do not re-litigate locked decisions. The plan for the move onto the export is `openspec/changes/site-reads-vault-export/`.
 
 ## Commands
 
-Package manager is yarn. The vault submodule must be present before anything builds: `git submodule update --init vault`.
+Package manager is yarn (Node via mise).
 
-- `yarn dev` — gatsby develop (cleans first via predev); GraphiQL at http://localhost:8000/___graphql
+- `yarn dev` — gatsby develop (cleans first via predev); GraphiQL at http://localhost:8000/___graphql. Also regenerates `src/types/gatsby-types.d.ts`.
 - `yarn build` — production build (cleans first)
 - `yarn serve` — serve the built site
 - `yarn test` — vitest run (all tests)
-- `yarn vitest run gatsby/extract.test.ts` — one file; add `-t "name"` for one test
+- `yarn vitest run gatsby/export.test.ts` — one file; add `-t "name"` for one test
 - `yarn lint` / `yarn lint:fix`
+- `VAULT_DIR=../5e-vault yarn export` — re-run the vault exporter into `data/` (no-op when only `exportedAt` changed)
 
-Tests live next to the code (`gatsby/extract.test.ts`) with fixtures copied from real vault notes in `gatsby/__fixtures__/`.
+Tests: `gatsby/export.test.ts` (mapping and link helpers) and `gatsby/data-contract.test.ts` (the committed export: known types, every reference resolves, images exist, no raw vault syntax).
 
 ## Architecture
 
-### Data pipeline (vault → GraphQL nodes)
+### Data contract (`data/hunt-for-vecna/`)
 
-1. `gatsby-config.ts` sources specific vault folders as named filesystem instances (`campaign`, `party`, `session`, `world`, `npc`, `location`, `quest`, `assets`). Folder paths matter: the vault renamed folders before (e.g. `1. DM Stuff` → `1. DM Toolkit`), and source paths must match `includePath` rules in `src/entity-config.ts`.
-2. `gatsby-plugin-mdx` (with `gatsby-remark-obsidian`) parses `.md` files into Mdx nodes. **Mdx bodies are never rendered as pages** — they contain Obsidian scaffolding (Meta Bind/Dataview) and DM spoilers. No template uses `__contentFilePath`.
-3. `gatsby/node/onCreateNode.ts` classifies each Mdx node against `src/entity-config.ts` (frontmatter tag + file path include/exclude + optional `filter` hook) and creates a typed child node: Campaign, Party, Session, World, Npc, Shop, Settlement, PointOfInterest, Region, Quest. First matching entity wins.
-4. Player-safe fields are extracted at node-creation time into plain strings using the pure helpers in `gatsby/extract.ts` (`reduceWikilinks`, `extractSection`, `extractCallout`, `cleanProse`, `normalizeImagePath`, `parseSessionFilename`). Extraction is an **allowlist**: only known-safe frontmatter fields and body sections (locations get the `Overview` callout and `## History` section) are pulled. NPC bodies are never touched — frontmatter only (`## Secrets`/`## DM Notes` live in the body).
-5. `gatsby/node/createSchemaCustomization.ts` defines the schema; `Location` is an interface implemented by World, Region, Settlement, PointOfInterest, and Shop.
-6. `gatsby/node/createResolvers.ts` resolves all cross-entity relationships lazily. Relationships are **not stored on nodes** — resolvers fetch the entity's parent Mdx node and match frontmatter wikilinks (`[[Name]]`) against other entities by name, via helpers in `gatsby/utils.ts` (`extractWikilinkName`, `getParentNode`, location-hierarchy walkers). The location hierarchy is walked upward through `location` frontmatter until a World is reached.
-7. `gatsby/node/createPages.ts` generates pages from templates in `src/templates/`. Root `gatsby-node.ts` just re-exports the four APIs from `gatsby/node/`.
+`entities.json` (slug, name, type, pronounced, summary, publicBody, facts[{text, session}], relationships[{type, target}], sessions[], images[], fields{}), `sessions.json` (number, slug, title, date, fcDate, fcEnd, summary, publicBody, entities[{role, target}]), `meta.json`, `images/`. Slugs are globally unique. Text links are `[text](entity:<slug>)`. Never hand-edit `data/`; it is replaced wholesale by each export.
 
-### Images
+### Pipeline
 
-Frontmatter `images[]` paths are vault-root-relative and normalized (backslashes fixed; `PlaceholderImage.png` → null, render a CSS fallback instead). The `image: File` resolver in `createResolvers.ts` maps a path prefix to its filesystem source instance (`ASSET_SOURCE_PREFIXES`) and matches the remainder against `File.relativePath`. NPC portraits are covered by the existing `npc` source — adding an overlapping source gets silently deduped by Gatsby (first source wins).
+1. `gatsby-config.ts` sources `data/` as filesystem instance `export`.
+2. `gatsby/node/onCreateNode.ts` parses the three JSON files (not `gatsby-transformer-json`: the export's `fields` key is reserved on Gatsby nodes) and creates typed nodes via the pure mappers in `gatsby/export.ts`. Export `type` → GraphQL type and route is the single table `ENTITY_KINDS` in `src/lib/entity-types.ts`; an unknown type is skipped with a build warning. `entity:` links are rewritten to site paths at this step.
+3. `gatsby/node/createSchemaCustomization.ts`: `Entity` interface (all entity types) and `Location` interface (Plane, Region, Settlement, PointOfInterest, Shop), `@dontInfer`.
+4. `gatsby/node/createResolvers.ts` resolves by slug: `relationships`, `inboundRelationships`, `parentLocation`/`childrenLocations` (the `location` relationship), `appearances`, `Fact.session`, `Session.entities`, `image` (first `imagePaths` entry → `File.relativePath` in the `export` source).
+5. `gatsby/node/createPages.ts` makes detail pages: `npc-detail`, `location-detail`, `entity-detail` (quests and lore), `session-detail` with prev/next. Root `gatsby-node.ts` re-exports the four APIs from `gatsby/node/`.
 
-### Player-safety rules (from TODO.md locked decisions)
+Rendering exported text: `src/lib/entity-text.ts` + `src/components/linked-text.tsx` (plain text, paragraphs, site links only; no HTML). Shared entity sections and GraphQL fragments (`EntityRefFields`, `EntitySectionsFields`) are in `src/components/entity-sections.tsx`.
 
-- Never publish `vault/5. Mechanics/` or `vault/6. Resources/`; wikilinks into them are reduced to plain text by `reduceWikilinks`.
-- NPCs appear only if frontmatter `partyRelationships` is a non-empty map (the `filter` hook on the npc entity).
-- The campaign bible body is never rendered — structured frontmatter/relations only.
-- Every extracted prose field must pass through `reduceWikilinks`; no raw `[[`, `INPUT[`, or DM-notes text may reach the site.
+### Sync
+
+`.github/workflows/sync-vault-export.yaml` (daily, manual, or `repository_dispatch` `vault-updated`) checks out the vault at `vars.VAULT_REF` (default `main`), runs `yarn export`, runs the contract test, and pushes `data/` to `main` when it changed.
 
 ### Frontend
 
@@ -50,4 +48,4 @@ React 18 + Tailwind CSS 4 (via PostCSS) + shadcn/ui (new-york style) in `src/com
 
 ### Deploy
 
-GitHub Pages via `.github/workflows/deploy.yaml`, built with `PREFIX_PATHS=true` for the `/5e-vault-site` path prefix. CI checks out the vault submodule at its `origin/main` tip; the local submodule pin is for dev only. Both repos are public — the site filters content for players, but the vault itself is world-readable on GitHub.
+Vercel, git-integrated, `pathPrefix: "/"`; every push to `main` (including the sync bot's) deploys. Both repos are public: the site filters content for players, but the vault itself is world-readable on GitHub.

@@ -33,63 +33,11 @@ const config: GatsbyConfig = {
     "gatsby-plugin-sharp",
     "gatsby-transformer-sharp",
     {
+      // The vault exporter's output (see scripts/export-vault.mjs) — the site's only content input.
       resolve: "gatsby-source-filesystem",
       options: {
-        name: "campaign",
-        path: `${__dirname}/vault/1. DM Toolkit/Campaigns`,
-        fastHash: true,
-      },
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        name: "party",
-        path: `${__dirname}/vault/3. The Party/Parties`,
-        fastHash: true,
-      },
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        name: "session",
-        path: `${__dirname}/vault/1. DM Toolkit/Session Journals`,
-        fastHash: true,
-      },
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        name: "world",
-        path: `${__dirname}/vault/4. World Almanac/Worlds`,
-        fastHash: true,
-      },
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        name: "npc",
-        path: `${__dirname}/vault/4. World Almanac/NPCs`,
-        fastHash: true,
-      },
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        name: "location",
-        path: `${__dirname}/vault/4. World Almanac`,
-        ignore: [
-          "**/Worlds/**",
-          "**/NPCs/**",
-        ],
-        fastHash: true,
-      },
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        name: "quest",
-        path: `${__dirname}/vault/3. The Party/Quests`,
-        fastHash: true,
+        name: "export",
+        path: `${__dirname}/data`,
       },
     },
     {
@@ -98,22 +46,6 @@ const config: GatsbyConfig = {
         name: "images",
         path: `${__dirname}/static/images`,
       },
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        name: "assets",
-        path: `${__dirname}/vault/z_Assets`,
-        ignore: ["**/Music/**", "**/Weather/**", "**/*.json"],
-        fastHash: true,
-      },
-    },
-    {
-      resolve: 'gatsby-plugin-mdx',
-      options: {
-          extensions: ['.md'],
-          gatsbyRemarkPlugins: ['gatsby-remark-obsidian']
-      }
     },
   ],
 };

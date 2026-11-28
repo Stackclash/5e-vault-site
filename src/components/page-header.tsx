@@ -1,6 +1,7 @@
 import { Link } from "gatsby";
 import { ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { LinkedText } from "./linked-text";
 
 interface Breadcrumb {
   label: string;
@@ -81,7 +82,7 @@ export function PageHeader({
         </div>
         {description && (
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">
-            {description}
+            <LinkedText text={description} />
           </p>
         )}
       </div>

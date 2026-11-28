@@ -1,5 +1,5 @@
 {
-  "installCommand": "git submodule update --init vault && git -C vault fetch origin && git -C vault checkout origin/main && yarn install",
+  "installCommand": "yarn install --frozen-lockfile",
   "buildCommand": "yarn build",
   "outputDirectory": "public"
 }
