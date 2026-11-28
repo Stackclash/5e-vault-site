@@ -94,5 +94,5 @@ Plan: `openspec/changes/site-reads-vault-export/`.
 - [x] **5.3 Pages:** NPC, location, quest/lore, session templates and list pages rebuilt on the export's fields; new `/lore` list; `entity:` links rendered as site links.
 - [x] **5.4 Removed:** `vault/` submodule, MDX plugins, `gatsby/extract.ts` + vault fixtures, `src/entity-config.ts`, quest status logic, campaign page, GitHub Pages workflow.
 - [x] **5.5 Automation:** `.github/workflows/sync-vault-export.yaml`.
-- [ ] **5.6 Go live:** push the vault's `v2` (local `846bb68099` is ahead of `origin/v2`) and merge it to the vault's `main`, or set the site repo variable `VAULT_REF=v2` meanwhile; run the sync workflow once by hand; optionally add the vault-side dispatch (README).
+- [ ] **5.6 Go live, in this order:** (1) DM merges vault `v2` (pushed, `c80a8c6864`, has `export.js`) into the vault's `main`; (2) merge this site PR; (3) run the "Sync vault export" workflow once by hand. It reads the vault's `main`; no `VAULT_REF` override needed. Optionally add the vault-side dispatch (README).
 

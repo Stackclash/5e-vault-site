@@ -30,5 +30,6 @@
 - [x] 5.3 Serve and check one page of each type; grep `public/` for `[[`, `entity:`, `INPUT[`.
 
 ## 6. Go live (DM)
-- [ ] 6.1 Push vault `v2` and merge it to the vault's `main` (or set repo variable `VAULT_REF=v2`), then run the sync workflow once by hand.
-- [ ] 6.2 Optional: add the vault-side `notify-site` workflow and `SITE_DISPATCH_TOKEN` (README).
+- [x] 6.1 Push vault `v2` (origin/v2 = c80a8c6864).
+- [ ] 6.2 DM merges vault `v2` into the vault's `main`, then this site PR is merged, then the sync workflow is run once by hand (it reads the vault's `main`).
+- [ ] 6.3 Optional: add the vault-side `notify-site` workflow and `SITE_DISPATCH_TOKEN` (README).
