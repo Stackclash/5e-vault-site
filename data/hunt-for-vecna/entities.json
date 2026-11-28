@@ -1,0 +1,2784 @@
+[
+  {
+    "slug": "abbey-of-saint-markovia",
+    "name": "Abbey of Saint Markovia",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "The abbey at Krezk, where the Abbot lives with several mongrelfolk, among them Clovin.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "krezk"
+      }
+    ],
+    "sessions": [
+      25
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "adrian-martikov",
+    "name": "Adrian Martikov",
+    "type": "npc",
+    "pronounced": "AY-dree-an MAR-ti-kov",
+    "summary": "Davian Martikov's son, whom the party found hiding with his family near the Wizard of Wines.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "father",
+        "target": "davian-martikov"
+      }
+    ],
+    "sessions": [
+      27
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "argynvostholt",
+    "name": "Argynvostholt",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "An ancient castle shrouded in mist, home of the fallen Order of the Silver Dragon. The spirit of the silver dragon Argynvost asked the party to redeem his fallen knights and relight the beacon of its high tower.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The town of Zmei lies right next to Argynvostholt.",
+        "session": 16
+      },
+      {
+        "text": "Argynvost's spirit asked the party to redeem his fallen knights and relight the beacon of Argynvostholt's high tower.",
+        "session": 16
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      16,
+      17
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "baba-lysaga",
+    "name": "Baba Lysaga",
+    "type": "npc",
+    "pronounced": "BAH-bah LEE-sah-gah",
+    "summary": "An old witch who appeared in a house in a tree at the foot of Mount Ghakis. She offered to feed the party and send them to Strahd's castle, and turned Yevelda into a goat for her rudeness.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      18,
+      23
+    ],
+    "images": [
+      "images/baba-lysaga-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "baba-lysagas-creeping-hut",
+    "name": "Baba Lysagas Creeping Hut",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "Baba Lysaga's house, perched in the branches of a great tree that appeared out of nowhere at the foot of Mount Ghakis. A crystal pulsing with dark energy lay at its heart.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "A crystal pulsing with dark energy was the heart of the hut.",
+        "session": 23
+      },
+      {
+        "text": "An ethereal chest inside could not be reached by mortal hands.",
+        "session": 23
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      18,
+      23
+    ],
+    "images": [
+      "images/baba-lysagas-creeping-hut-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "baron-vargas-vallakovich",
+    "name": "Baron Vargas Vallakovich",
+    "type": "npc",
+    "pronounced": "VAR-gas val-lah-KO-vich",
+    "summary": "Vallaki's burgomaster, who believes his festivals can free the town from Strahd. He proposed that Ireena marry his son Victor; the party later saved him and his wife from a mob.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Baron Vargas believes his festivals' enforced happiness will free Vallaki from Strahd.",
+        "session": 7
+      },
+      {
+        "text": "Baron Vargas proposed that Ireena marry his son Victor.",
+        "session": 7
+      },
+      {
+        "text": "Baron Vargas hid in his mansion under guard during Strahd's attack, which enraged Vallaki's villagers.",
+        "session": 9
+      }
+    ],
+    "relationships": [
+      {
+        "type": "leader",
+        "target": "house-vallakovich"
+      },
+      {
+        "type": "wife",
+        "target": "lydia-petrovna"
+      }
+    ],
+    "sessions": [
+      7,
+      8,
+      9
+    ],
+    "images": [
+      "images/baron-vargas-vallakovich-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "barovia",
+    "name": "Barovia",
+    "type": "region",
+    "pronounced": "Bar - o - via",
+    "summary": "Strahd's mist-bound domain, where the party found themselves trapped.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Many Barovians have no souls; souls in Barovia are reborn into new bodies.",
+        "session": 13
+      },
+      {
+        "text": "With Strahd destroyed, the fog that had bound Barovia for centuries lifted.",
+        "session": 34
+      }
+    ],
+    "relationships": [],
+    "sessions": [],
+    "images": [
+      "images/barovia-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "belview-family",
+    "name": "Belview Family",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "A family of mongrelfolk who live at the Abbey of Saint Markovia and serve the Abbot. Clovin is one of them.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      25
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "bildraths-mercantile",
+    "name": "Bildrath's Mercantile",
+    "type": "shop",
+    "pronounced": "",
+    "summary": "A general store in the Village of Barovia, where Marin bought a dagger.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "village-of-barovia"
+      }
+    ],
+    "sessions": [
+      3
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "blinsky-toys",
+    "name": "Blinsky Toys",
+    "type": "shop",
+    "pronounced": "",
+    "summary": "Gadof Blinsky's toy shop in Vallaki, where the party bought a Music Box of Mind Shielding, a Cackling Skull Bomb, and a Jack-in-the-Dark before Strahd's wedding.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "vallaki"
+      }
+    ],
+    "sessions": [
+      31
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "blood-of-the-vine-tavern",
+    "name": "Blood of the Vine Tavern",
+    "type": "shop",
+    "pronounced": "",
+    "summary": "A tavern in the Village of Barovia, where the party took a room to rest Marin and Ismark first asked for their help.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "village-of-barovia"
+      }
+    ],
+    "sessions": [
+      3
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "book-of-epic-boredom",
+    "name": "Book of Epic Boredom",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A book of epic boredom the party kept from the smugglers' haul in the Bruokdon warehouse (S41).",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      41
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "bruokdon",
+    "name": "Bruokdon",
+    "type": "settlement",
+    "pronounced": "",
+    "summary": "A bustling Greenfall city and Redgrave's old hometown, home of the Umbral Athenaeum, where the party formally registered as the Midnight Covenant.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Bruokdon lies a couple of days' travel northeast of Thornmere.",
+        "session": 35
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "greenfall"
+      }
+    ],
+    "sessions": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "images": [
+      "images/bruokdon-1.png"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "castle-ravenloft",
+    "name": "Castle Ravenloft",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "Strahd's castle, where a teleportation circle once sent the party by surprise. They broke up Strahd's wedding there and destroyed him in his crypts, and the castle collapsed behind them.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Victor's teleportation circle links to a network that can send travellers to Castle Ravenloft.",
+        "session": 10
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      10,
+      32,
+      33
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "clovin-belview",
+    "name": "Clovin Belview",
+    "type": "npc",
+    "pronounced": "CLOH-vin BEL-view",
+    "summary": "A mongrelfolk who lives at the Abbey of Saint Markovia.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "works-at",
+        "target": "abbey-of-saint-markovia"
+      }
+    ],
+    "sessions": [
+      25
+    ],
+    "images": [
+      "images/clovin-belview-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "coffin-makers-shop",
+    "name": "Coffin Maker's Shop",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "Henrik van der Voort's shop in Vallaki, where the party fought vampire spawn to recover St. Andral's bones. A teleportation stone later brought them back there from Castle Ravenloft.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Vampire spawn lurk at the Coffin Maker's Shop.",
+        "session": 6
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "vallaki"
+      }
+    ],
+    "sessions": [
+      6,
+      10
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "corwin-vantor",
+    "name": "Corwin Vantor",
+    "type": "npc",
+    "pronounced": "KOR-win VAN-tor",
+    "summary": "A monster hunter who built a device to detect doppelgangers for Mistress Lyssandra Veil. He was killed at the handoff, and Wisp's familiar found his body with the real device crushed beneath it.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "client",
+        "target": "mistress-lyssandra-veil"
+      }
+    ],
+    "sessions": [
+      44
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "dag-tomescu",
+    "name": "Dag Tomescu",
+    "type": "npc",
+    "pronounced": "DAG TOE-mes-cu",
+    "summary": "Stefania Martikov's husband, whom the party found hiding with the Martikov family near the Wizard of Wines.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "wife",
+        "target": "stefania-martikov"
+      }
+    ],
+    "sessions": [
+      27
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "dark-powers-of-the-shadowfell",
+    "name": "Dark Powers of the Shadowfell",
+    "type": "story-deity",
+    "pronounced": "",
+    "summary": "Whispering powers that offered Marin renewed life and, later, the power to wake Yan's head.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Marin accepted power from the Dark Powers to bring Yan's head to life permanently.",
+        "session": 14
+      }
+    ],
+    "relationships": [],
+    "sessions": [],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "davian-martikov",
+    "name": "Davian Martikov",
+    "type": "npc",
+    "pronounced": "DAY-vee-an MAR-ti-kov",
+    "summary": "The head of the Martikov family of the Wizard of Wines. Dark druids drove the family from their winery and left them hiding in a nearby cottage, until the party cleared the druids out.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "home",
+        "target": "the-wizard-of-wines"
+      }
+    ],
+    "sessions": [
+      27
+    ],
+    "images": [
+      "images/davian-martikov-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "death-house",
+    "name": "Death House",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "A haunted house in the Village of Barovia, once home to a cult that revered Strahd. The party fought its ghosts and carried out the bones of the children Rose and Thorn.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The cultists who lived in Death House revered Strahd.",
+        "session": 1
+      },
+      {
+        "text": "Rose and Thorn were locked in the attic of Death House, and their remains were found there.",
+        "session": 1
+      },
+      {
+        "text": "The ghosts of Carl and Elisabeth, the house's previous owners, haunt Death House.",
+        "session": 3
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "village-of-barovia"
+      }
+    ],
+    "sessions": [
+      1,
+      2,
+      3
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "donavich",
+    "name": "Donavich",
+    "type": "npc",
+    "pronounced": "DON-a-vich",
+    "summary": "The nervous priest of the Village of Barovia's church; screams rise from its basement, and he admits they come from his son.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Donavich's son is a vampire spawn, and the screams beneath the church are his.",
+        "session": 3
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      3
+    ],
+    "images": [
+      "images/donavich-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "dusk-elves-of-duskferry",
+    "name": "Dusk Elves of Duskferry",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "A small community of dusk elves at the edge of Duskferry who tend a shrine to Eilistraee.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      46
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "duskferry",
+    "name": "Duskferry",
+    "type": "settlement",
+    "pronounced": "",
+    "summary": "A river town between Bruokdon and Greyfen Hollow, where a checkpoint inspects every manifest. A small community of dusk elves tends a shrine to Eilistraee at its edge.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "greenfall"
+      }
+    ],
+    "sessions": [
+      46
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "eamon-morcant",
+    "name": "Eamon Morcant",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "A man who had lived in Thornmere all his life, yet was shunned as a stranger because the villagers had been made to forget him.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      35
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "elvir-martikov",
+    "name": "Elvir Martikov",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "Davian Martikov's son, whom the party found hiding with his family near the Wizard of Wines.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "father",
+        "target": "davian-martikov"
+      }
+    ],
+    "sessions": [
+      27
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "emil-toranescu",
+    "name": "Emil Toranescu",
+    "type": "npc",
+    "pronounced": "EH-mil tor-uh-NES-koo",
+    "summary": "The werewolf the party freed from Castle Ravenloft, who went back to lead the werewolf pack.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Once freed, Emil returned to the werewolf pack and took control of it.",
+        "session": 34
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      33,
+      34
+    ],
+    "images": [
+      "images/emil-toranescu-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "eternal-watch",
+    "name": "Eternal Watch",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "A name that surfaced again and again in the Umbral Athenaeum's library beside the Silent Ascendency's, whenever the party searched for Vecna.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      40
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "exethanter",
+    "name": "Exethanter",
+    "type": "npc",
+    "pronounced": "ex-ETH-an-ter",
+    "summary": "A forgetful lich in the Amber Temple who studies its dark secrets; he showed the party how to escape with their teleportation gem.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      20
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "ezmerelda-davenir",
+    "name": "Ezmerelda Davenir",
+    "type": "npc",
+    "pronounced": "ez-meh-REL-da dah-veh-NEER",
+    "summary": "A fierce monster hunter who came to the tower looking for her mentor, Rudolph van Richten. The werewolves besieged the tower to take her after she failed to kill Strahd. She stood with the party at Strahd's wedding, and after his fall chose to stay in Barovia hunting the monsters that remain.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Ezmerelda is searching for her mentor, Rudolph van Richten.",
+        "session": 13
+      },
+      {
+        "text": "Ezmerelda tried to assassinate Strahd and failed.",
+        "session": 13
+      },
+      {
+        "text": "Ezmerelda knows the cure for lycanthropy: wolfsbane, the ground heart of the werewolf that bit the victim, and fiend's chilli from the slopes of Mt. Ghakis.",
+        "session": 15
+      },
+      {
+        "text": "Ezmerelda left the tower heading east to find van Richten.",
+        "session": 16
+      }
+    ],
+    "relationships": [
+      {
+        "type": "enemy",
+        "target": "strahd-von-zarovich"
+      }
+    ],
+    "sessions": [
+      13,
+      15,
+      16,
+      31,
+      32,
+      33,
+      34
+    ],
+    "images": [
+      "images/ezmerelda-davenir-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "ferrymens-guild",
+    "name": "Ferrymen's Guild",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "The guild that works the river at Duskferry; the Silent Ascendency's contact there, the Tallyman, works within it.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      45,
+      46
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "gadof-blinsky",
+    "name": "Gadof Blinsky",
+    "type": "npc",
+    "pronounced": "GAD-off BLIN-skee",
+    "summary": "A Vallaki tinkerer who upgraded Nyxia with Docent qualities and gave the party his Eyes of Minute Seeing.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      12,
+      31
+    ],
+    "images": [
+      "images/gadof-blinsky-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "gertruda",
+    "name": "Gertruda",
+    "type": "npc",
+    "pronounced": "ger-TROO-dah",
+    "summary": "A young woman of the Village of Barovia, missing for about a week, whom Victor had been visiting by teleportation.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Gertruda and Victor Vallakovich were secret lovers.",
+        "session": 10
+      },
+      {
+        "text": "Gertruda used Victor's teleportation circle and ended up at Castle Ravenloft.",
+        "session": 10
+      }
+    ],
+    "relationships": [
+      {
+        "type": "lover",
+        "target": "victor-vallakovich"
+      }
+    ],
+    "sessions": [],
+    "images": [
+      "images/gertruda-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "golden-hammer",
+    "name": "Golden Hammer",
+    "type": "shop",
+    "pronounced": "",
+    "summary": "A Bruokdon smithy run by Redgrave's old friend Arnoth, a goliath, where the party outfitted themselves with enchanted gear.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "bruokdon"
+      }
+    ],
+    "sessions": [
+      36
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "greenfall",
+    "name": "Greenfall",
+    "type": "region",
+    "pronounced": "",
+    "summary": "The land beyond Barovia's forests, where the party arrived after Strahd's fall.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "greyfen-hollow",
+    "name": "Greyfen Hollow",
+    "type": "place-of-interest",
+    "pronounced": "GRAY-fen",
+    "summary": "Grey trunks rising out of black water in the marsh beyond Duskferry, with no sound of anything living. An elevator beneath it leads down into caves where the Silent Ascendency melts down stolen magic items.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "In the caves beneath Greyfen Hollow, the cult melts stolen magic items down in machines and pipes the result to a glowing green pool crackling with arcane energy.",
+        "session": 48
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "greenfall"
+      }
+    ],
+    "sessions": [
+      46,
+      47,
+      48,
+      49
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "gulthias-staff",
+    "name": "Gulthias Staff",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A staff the party recovered from the base of the Gulthias Tree on Yester Hill.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      29
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "henrik-van-der-voort",
+    "name": "Henrik Van Der Voort",
+    "type": "npc",
+    "pronounced": "HEN-rik van der VOHRT",
+    "summary": "Vallaki's coffin maker, who stole St. Andral's bones on Strahd's orders. Yevelda broke his leg throwing him at a vampire spawn.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Strahd ordered Henrik to steal St. Andral's bones.",
+        "session": 6
+      },
+      {
+        "text": "Henrik knew his patron only as the nobleman Vasili von Holtz, and later learned he was Strahd.",
+        "session": 6
+      }
+    ],
+    "relationships": [
+      {
+        "type": "patron",
+        "target": "strahd-von-zarovich"
+      }
+    ],
+    "sessions": [
+      6
+    ],
+    "images": [
+      "images/henrik-van-der-voort-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "hesper-crane",
+    "name": "Hesper Crane",
+    "type": "npc",
+    "pronounced": "HESS-per Crayn",
+    "summary": "The Cinderworks quartermaster whose ledger pointed the party to Duskferry.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Hesper Crane's ledger named the network's next contact in Duskferry, known only as 'the Tallyman.'",
+        "session": 45
+      }
+    ],
+    "relationships": [
+      {
+        "type": "agent",
+        "target": "silent-ascendency"
+      },
+      {
+        "type": "works-at",
+        "target": "the-cinderworks"
+      }
+    ],
+    "sessions": [
+      45
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "holy-symbol-of-ravenkind",
+    "name": "Holy Symbol of Ravenkind",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A holy amulet whose light froze Strahd in place in his brother's tomb, so Redgrave could drive a stake through his heart.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Its light froze Strahd in place.",
+        "session": 33
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      33
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "house-vallakovich",
+    "name": "House Vallakovich",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "Vallaki's ruling family: Baron Vargas, his wife, and their son Victor.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      7,
+      9
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "ireena-kolyana",
+    "name": "Ireena Kolyana",
+    "type": "npc",
+    "pronounced": "ee-REE-nah kohl-YAH-nah",
+    "summary": "Ismark's sister, whom Strahd wants and has bitten twice. The party escorted her from the Village of Barovia to St. Andral's Church in Vallaki.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Strahd wants Ireena and has bitten her twice.",
+        "session": 3
+      },
+      {
+        "text": "Ireena's adoptive father had just died, and she wanted him buried before she left.",
+        "session": 3
+      },
+      {
+        "text": "Tatyana is an early reincarnation of Ireena.",
+        "session": 22
+      },
+      {
+        "text": "While the party was away, Strahd took Ireena from Van Richten's Tower and meant to marry her as Tatiana.",
+        "session": 23
+      }
+    ],
+    "relationships": [
+      {
+        "type": "brother",
+        "target": "ismark-kolyanovich"
+      },
+      {
+        "type": "enemy",
+        "target": "strahd-von-zarovich"
+      }
+    ],
+    "sessions": [
+      3,
+      5,
+      12,
+      13,
+      14,
+      16,
+      33
+    ],
+    "images": [
+      "images/ireena-kolyana-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "ismark-kolyanovich",
+    "name": "Ismark Kolyanovich",
+    "type": "npc",
+    "pronounced": "IS-mark KOHL-yan-o-vich",
+    "summary": "Ireena's brother in the Village of Barovia, who asked the party to escort her to Vallaki.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      3,
+      10
+    ],
+    "images": [
+      "images/ismark-kolyanovich-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "izek-strazni",
+    "name": "Izek Strazni",
+    "type": "npc",
+    "pronounced": "EYE-zek STRAHZ-nee",
+    "summary": "A man from Vallaki whom Yevelda flirted with during the mob; he fought beside the party in the werewolf siege at the tower. Long after Barovia they found him guarding a glowing green pool beneath Greyfen Hollow, with a fiendish arm, and fought him. Redgrave cut the arm away, and in Limbo he remade Izek fully human.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (S49).",
+        "session": 49
+      },
+      {
+        "text": "Redgrave cut Izek's fiendish arm off with the Sunsword, and the severed arm carried Izek, Redgrave, and Yevelda into Limbo.",
+        "session": 49
+      },
+      {
+        "text": "In Limbo, Redgrave remade Izek's body and stripped away everything demonic; Izek is fully human.",
+        "session": 49
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      48,
+      49
+    ],
+    "images": [
+      "images/izek-strazni-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "karl-wachter",
+    "name": "Karl Wachter",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "Lady Fiona Wachter's son, arrested by the party in Vallaki along with his mother and brother.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "brother",
+        "target": "nikolai-wachter"
+      },
+      {
+        "type": "mother",
+        "target": "lady-fiona-wachter"
+      }
+    ],
+    "sessions": [
+      33
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "keepers-of-the-feather",
+    "name": "Keepers of the Feather",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "A secret order that fights Strahd from the shadows. Urwin Martikov, a wereraven, is one of its members.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      24
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "khazans-wand-of-secrets",
+    "name": "Khazan's Wand of Secrets",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A wand that appeared in the tower; it can reveal hidden things and reshape and repair the tower itself.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The wand can manipulate and repair the structure of the tower.",
+        "session": 13
+      },
+      {
+        "text": "Used at growing strength, the wand revealed a hidden door in the tower.",
+        "session": 14
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      13,
+      14
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "kiril-stoyanovich",
+    "name": "Kiril Stoyanovich",
+    "type": "npc",
+    "pronounced": "KEER-il stoy-uh-NO-vich",
+    "summary": "Leader of the werewolves who besieged the tower to take Ezmerelda; Yevelda killed him.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      13,
+      15
+    ],
+    "images": [
+      "images/kiril-stoyanovich-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "krezk",
+    "name": "Krezk",
+    "type": "settlement",
+    "pronounced": "",
+    "summary": "A Barovian village, home to the Abbey of Saint Markovia. The party reached it by teleportation gem.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      25,
+      26,
+      27
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "lady-fiona-wachter",
+    "name": "Lady Fiona Wachter",
+    "type": "npc",
+    "pronounced": "FEE-oh-nuh VAHK-ter",
+    "summary": "A manipulative figure in Vallaki who stirred up the mob that tried to execute Baron Vargas and his wife. The party arrested her and her sons Nikolai and Karl for turning Vallaki to Strahd's cause (S33).",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Fiona Wachter openly admitted her allegiance to Strahd.",
+        "session": 11
+      },
+      {
+        "text": "Fiona Wachter wanted to rule Vallaki, saying the town needed a new direction away from the Vallakovichs.",
+        "session": 11
+      }
+    ],
+    "relationships": [
+      {
+        "type": "rival",
+        "target": "baron-vargas-vallakovich"
+      }
+    ],
+    "sessions": [
+      9,
+      11,
+      33
+    ],
+    "images": [
+      "images/lady-fiona-wachter-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "limbo",
+    "name": "Limbo",
+    "type": "plane",
+    "pronounced": "",
+    "summary": "A plane of raw, unformed matter where reality holds only by force of will. Redgrave, Yevelda, and Izek were carried there by Izek's severed arm (S49).",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "In Limbo, reality exists only through force of will.",
+        "session": 49
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      49
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "lord-caldris-velmont",
+    "name": "Lord Caldris Velmont",
+    "type": "npc",
+    "pronounced": "KAL-dris VEL-mont",
+    "summary": "A council member of the Umbral Athenaeum whom the Silent Ascendency held chained beneath his own home while a doppelganger wore his face. The party freed him, and he has worked with them against the Ascendency since.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The Silent Ascendency captured Velmont and took over his magic-item smuggling operation.",
+        "session": 43
+      }
+    ],
+    "relationships": [
+      {
+        "type": "enemy",
+        "target": "marrow"
+      },
+      {
+        "type": "enemy",
+        "target": "silent-ascendency"
+      },
+      {
+        "type": "member",
+        "target": "umbral-athenaeum-council"
+      }
+    ],
+    "sessions": [
+      42,
+      43,
+      44,
+      45
+    ],
+    "images": [
+      "images/lord-caldris-velmont-1.png"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "lydia-petrovna",
+    "name": "Lydia Petrovna",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "Baron Vargas's wife, whom the party saved from the Vallaki mob alongside her husband.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      9
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "lyssandras-pendant",
+    "name": "Lyssandra's Pendant",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A pendant Mistress Lyssandra Veil gave Roark. Through it he can send word to the Umbral Athenaeum, as he did from Greyfen Hollow (S49).",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Mistress Lyssandra Veil gave Roark the pendant while the two of them went to collect Corwin Vantor's device.",
+        "session": 44
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      49
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "mad-mary",
+    "name": "Mad Mary",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "A distraught woman in the Village of Barovia who told the party that Gertruda had been missing for about a week.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      10
+    ],
+    "images": [
+      "images/mad-mary-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "madam-eva",
+    "name": "Madam Eva",
+    "type": "npc",
+    "pronounced": "MAD-ame EE-vah",
+    "summary": "A Vistani seer at Tser Pool who seemed to know the party's pasts and read their fortune with tarot cards.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Madam Eva knows things about the party's pasts that she has no ordinary way of knowing.",
+        "session": 4
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      4
+    ],
+    "images": [],
+    "fields": {
+      "occupation": [
+        "Seer"
+      ]
+    }
+  },
+  {
+    "slug": "marrow",
+    "name": "Marrow",
+    "type": "npc",
+    "pronounced": "MAIR-oh",
+    "summary": "A doppelganger, leader of the Silent Ascendency's cell in Bruokdon, that wore the faces of Lord Velmont, Professor Gousse, and Roark Battleborn. Faerah killed it in a Bruokdon street, and an amber gem was found lodged at the base of its neck.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Marrow was the Silent Ascendency's cell leader in Bruokdon.",
+        "session": 44
+      },
+      {
+        "text": "Marrow captured and impersonated Lord Caldris Velmont, then Professor Gousse Windcaller, and escaped into a crowd when Faerah saw through it.",
+        "session": 43
+      },
+      {
+        "text": "Marrow took Roark Battleborn's identity; Faerah saw through it and killed Marrow in single combat.",
+        "session": 44
+      },
+      {
+        "text": "The dwarf's confession to leading the Bruokdon cell was a lie.",
+        "session": 44
+      }
+    ],
+    "relationships": [
+      {
+        "type": "leader",
+        "target": "silent-ascendency"
+      }
+    ],
+    "sessions": [
+      43,
+      44
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "marrows-amber-gem",
+    "name": "Marrow's Amber Gem",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "An amber gem that was lodged at the base of Marrow's neck. Redgrave took it from the body after Faerah killed Marrow in Bruokdon (S44).",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The gem can hold a creature's essence, and it held Roark Battleborn's.",
+        "session": 44
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      44
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "martin-thricefold",
+    "name": "Martin Thricefold",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "A cloaked old man the party found poring over the Umbral Athenaeum's books behind an illusion. Kidnappers disguised as guards took him; the party freed him from their hideout. Roark had heard he might know where his father is.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Martin Thricefold is a follower of the god who is Roark's father.",
+        "session": 39
+      }
+    ],
+    "relationships": [
+      {
+        "type": "worships",
+        "target": "the-trickster-god"
+      }
+    ],
+    "sessions": [
+      37,
+      38,
+      39
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "milivoj",
+    "name": "Milivoj",
+    "type": "npc",
+    "pronounced": "MIL-ih-voy",
+    "summary": "A Vallaki man who, once persuaded, told the party where St. Andral's stolen bones had been taken.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Milivoj knew that St. Andral's stolen bones had been taken to Henrik van der Voort's coffin shop.",
+        "session": 6
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      6
+    ],
+    "images": [
+      "images/milivoj-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "mistress-lyssandra-veil",
+    "name": "Mistress Lyssandra Veil",
+    "type": "npc",
+    "pronounced": "liss-AN-drah VAYL",
+    "summary": "A mistress of the Umbral Athenaeum who planned with the party and Professor Gousse to flush out the doppelganger hiding among its members. Ascendency agents later held her captive until the party freed her from a smuggling wagon (S44).",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "enemy",
+        "target": "silent-ascendency"
+      }
+    ],
+    "sessions": [
+      43,
+      44
+    ],
+    "images": [
+      "images/mistress-lyssandra-veil-1.png"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "naerissa",
+    "name": "Naerissa",
+    "type": "npc",
+    "pronounced": "nay-EAR-ih-sah",
+    "summary": "Elder of a small, reclusive dusk elf community at Duskferry's edge, tending a hidden shrine to Eilistraee on a reed-bank spit downshore of the Waterline. She was guided out of the Underdark years ago by a group led by Faerah's sister, and recognized Faerah's pendant on sight as the twin of the one her sister wore — proof the sister's escape work was real, organized, and larger than Faerah ever knew. She spoke of a bigger, older congregation of the same order somewhere in the Greenfall wilds, but wouldn't say more about it.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Naerissa does not know whether Faerah's sister survived; she knows only that the sister did not leave with them.",
+        "session": 46
+      },
+      {
+        "text": "The larger Unbroken Circle congregation lives in the Greenfall wilds.",
+        "session": 46
+      }
+    ],
+    "relationships": [
+      {
+        "type": "leader",
+        "target": "dusk-elves-of-duskferry"
+      },
+      {
+        "type": "member",
+        "target": "the-unbroken-circle"
+      }
+    ],
+    "sessions": [
+      46
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "nikolai-wachter",
+    "name": "Nikolai Wachter",
+    "type": "npc",
+    "pronounced": "NIK-oh-lye VAHK-ter",
+    "summary": "Lady Fiona Wachter's son, arrested by the party in Vallaki along with his mother and brother.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "mother",
+        "target": "lady-fiona-wachter"
+      }
+    ],
+    "sessions": [
+      33
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "nimrie",
+    "name": "Nimrie",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "A drow woman at Duskferry who brought Faerah to Naerissa and the shrine of Eilistraee.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      46
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "order-of-the-silver-dragon",
+    "name": "Order of the Silver Dragon",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "A knightly order whose members defended the village of Zmei against Strahd's army. The memory stirred something buried in Redgrave.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Argynvost was a silver dragon and the leader of the Order of the Silver Dragon.",
+        "session": 16
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      13,
+      16
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "ostwin-reyes",
+    "name": "Ostwin Reyes",
+    "type": "npc",
+    "pronounced": "OST-win RAY-ez",
+    "summary": "The Ferrymen's Guild clerk in Duskferry who was the Ascendency's contact, known by the code name 'the Tallyman.'",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Reyes knows the shipments' onward route toward Greyfen Hollow, but not what happens there.",
+        "session": 46
+      },
+      {
+        "text": "Ostwin Reyes is the Tallyman, the Silent Ascendency's contact in Duskferry.",
+        "session": 46
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      46
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "penguin-token",
+    "name": "Penguin Token",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A penguin token the party kept from the smugglers' haul in the Bruokdon warehouse (S41).",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      41
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "professor-alindra-quicksilver",
+    "name": "Professor Alindra Quicksilver",
+    "type": "npc",
+    "pronounced": "ah-LIN-drah QUICK-sil-ver",
+    "summary": "A professor at the Umbral Athenaeum who supplied the party with healing potions, Salamander Fire, and Dust of Disappearance before the Cinderworks job.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      45
+    ],
+    "images": [
+      "images/professor-alindra-quicksilver-1.png"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "professor-gousse-windcaller",
+    "name": "Professor Gousse Windcaller",
+    "type": "npc",
+    "pronounced": "GOOSS (rhymes with “goose”)",
+    "summary": "A council member of the Umbral Athenaeum who sensed the pulse of energy released from Barovia, granted the party the run of its library, and has worked with them against the Silent Ascendency in Bruokdon.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Professor Gousse agreed to investigate the green pool beneath Greyfen Hollow.",
+        "session": 49
+      }
+    ],
+    "relationships": [
+      {
+        "type": "member",
+        "target": "umbral-athenaeum-council"
+      }
+    ],
+    "sessions": [
+      36,
+      37,
+      40,
+      42,
+      43,
+      44,
+      49
+    ],
+    "images": [
+      "images/professor-gousse-windcaller-1.png"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "rahadin",
+    "name": "Rahadin",
+    "type": "npc",
+    "pronounced": "RAH-hah-din",
+    "summary": "Strahd's stern chamberlain, first seen in a vision from the Tome of Strahd sparring with the young Strahd. He caught the party sneaking into Castle Ravenloft and brought them to the wedding gathering.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "serves",
+        "target": "strahd-von-zarovich"
+      }
+    ],
+    "sessions": [
+      13,
+      32
+    ],
+    "images": [
+      "images/rahadin-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "rictavio",
+    "name": "Rictavio",
+    "type": "npc",
+    "pronounced": "rik-TAH-vee-oh",
+    "summary": "A traveling ringmaster whom Yan's severed head named as his killer. He joined the party's stand at Strahd's wedding, fought beside them as Castle Ravenloft fell, and stayed in Barovia to hunt the monsters that remain.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Rictavio killed Yan, a Vistani whose preserved head was kept in the tower.",
+        "session": 14
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      31,
+      32,
+      33,
+      34
+    ],
+    "images": [
+      "images/rictavio-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "rose",
+    "name": "Rose",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "The ghost of a girl who lived in Death House with her little brother Thorn. She guided the party to the house's hidden basement, and they carried her bones out to rest.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "brother",
+        "target": "thorn"
+      },
+      {
+        "type": "home",
+        "target": "death-house"
+      }
+    ],
+    "sessions": [
+      1
+    ],
+    "images": [
+      "images/rose-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "ruins-of-berez",
+    "name": "Ruins of Berez",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "A ruined town haunted by the ghosts of its long-dead villagers. Their burgomaster, Ulrich, the only ghost aware of the living, warned the party of a witch who lives there.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "A witch lives in Berez.",
+        "session": 17
+      },
+      {
+        "text": "The burgomaster and priest of Berez killed Marina to save her from Strahd's thrall, and in his fury Strahd sent a tidal wave that ruined the town into a swamp.",
+        "session": 22
+      },
+      {
+        "text": "The ghosts of Berez relive Marina's fate at night.",
+        "session": 22
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      17,
+      18,
+      22,
+      23
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "savid",
+    "name": "Savid",
+    "type": "npc",
+    "pronounced": "SAV-id",
+    "summary": "A troubled man the party found hiding from the undead in Argynvostholt while he searched for a missing Vistani girl. A ghost killed him while the party was away.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "A ghost killed Savid while he searched for a lost Vistani girl.",
+        "session": 17
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      16,
+      17,
+      21
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "silent-ascendency",
+    "name": "Silent Ascendency",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "The cult behind the stolen-magic smuggling in Bruokdon, draining the items' magic to fuel a ritual.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The Silent Ascendency has been draining stolen magic items to fuel a ritual.",
+        "session": 42
+      },
+      {
+        "text": "The Silent Ascendency's name surfaced again and again in the Athenaeum's records on Vecna.",
+        "session": 40
+      },
+      {
+        "text": "Days before Velmont's rescue, the Silent Ascendency grew excited and sharply increased the flow of smuggled magic items.",
+        "session": 43
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      40,
+      42,
+      43,
+      44,
+      45,
+      48
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "sir-godfrey-gwilym",
+    "name": "Sir Godfrey Gwilym",
+    "type": "npc",
+    "pronounced": "sir GOD-free GWIL-im",
+    "summary": "A knight of the Order of the Silver Dragon, buried at Argynvostholt. Redgrave learned from Godfrey's diary and grave that he was once Godfrey.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Redgrave was once Godfrey Gwilym, a knight of the Order of the Silver Dragon.",
+        "session": 17
+      },
+      {
+        "text": "Godfrey's close friend Emeric left to investigate a danger, Eludrax; Godfrey followed him and fought Eludrax.",
+        "session": 17
+      }
+    ],
+    "relationships": [
+      {
+        "type": "member",
+        "target": "order-of-the-silver-dragon"
+      }
+    ],
+    "sessions": [],
+    "images": [
+      "images/sir-godfrey-gwilym-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "skull-of-argynvost",
+    "name": "Skull of Argynvost",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "The skull of the silver dragon Argynvost, which the party found in the rubble of Castle Ravenloft after it collapsed, and later returned to Argynvostholt.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The party returned the skull to Argynvostholt.",
+        "session": 34
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      33
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "st-andrals-church",
+    "name": "St. Andral's Church",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "Father Lucian's church in Vallaki, where the party brought Ireena for sanctuary. The saint's bones, which protected it from Barovia's evil, were stolen from its crypt.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The bones of St. Andral protected the church from Barovia's evil until they were stolen from its crypt.",
+        "session": 5
+      },
+      {
+        "text": "St. Andral's bones were stolen again during Father Lucian's sermon; once they were returned, their power drove Strahd and his spawn from the church.",
+        "session": 8
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "vallaki"
+      }
+    ],
+    "sessions": [
+      5,
+      6,
+      8,
+      9
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "stefania-martikov",
+    "name": "Stefania Martikov",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "Davian Martikov's daughter, whom the party found hiding with her family near the Wizard of Wines.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "father",
+        "target": "davian-martikov"
+      }
+    ],
+    "sessions": [
+      27
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "strahd-von-zarovich",
+    "name": "Strahd Von Zarovich",
+    "type": "npc",
+    "pronounced": "strahd von zah-ROH-vich",
+    "summary": "The vampire count who ruled Barovia from Castle Ravenloft, sealed in the mists with his domain. He sometimes went about disguised as the nobleman Vasili von Holtz. The Midnight Covenant destroyed him.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Strahd poses as the nobleman Vasili von Holtz.",
+        "session": 6
+      },
+      {
+        "text": "Strahd led a horde of vampire spawn against St. Andral's Church during the Festival of the Blazing Sun.",
+        "session": 8
+      },
+      {
+        "text": "Strahd's homeland was the kingdom of Mauristatia.",
+        "session": 13
+      },
+      {
+        "text": "Strahd's childhood was in the year 473.",
+        "session": 13
+      },
+      {
+        "text": "As a boy, Strahd felt his family's pressure, and a younger sibling was on the way.",
+        "session": 13
+      },
+      {
+        "text": "Strahd's army fought the Order of the Silver Dragon at the village of Zmei.",
+        "session": 13
+      },
+      {
+        "text": "Delus was a commander in Strahd's army.",
+        "session": 13
+      },
+      {
+        "text": "Legend says a dark power keeps Strahd imprisoned in Barovia.",
+        "session": 17
+      },
+      {
+        "text": "Strahd is hunting for Ireena and questioned the party about where she was.",
+        "session": 17
+      },
+      {
+        "text": "In his tome, Strahd dedicates himself to Barovia, the land he conquered.",
+        "session": 21
+      },
+      {
+        "text": "Strahd journeyed to the Amber Temple and made a pact with a malevolent entity there.",
+        "session": 22
+      },
+      {
+        "text": "Strahd was jealous of his brother Sergei and fell in love with Sergei's bride, Tatyana.",
+        "session": 22
+      },
+      {
+        "text": "At Sergei's wedding, Strahd killed his brother and offered himself to Tatyana; in terror she fled and fell to her death from Castle Ravenloft.",
+        "session": 22
+      },
+      {
+        "text": "Strahd invited the party to his wedding to Tatiana, leaving the invitation in the ruins of their tower.",
+        "session": 23
+      },
+      {
+        "text": "A divination told Redgrave: 'When the heart no longer beats, the lord's reign will end, but only where he was born will he find rest.'",
+        "session": 25
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      8,
+      13,
+      17,
+      22,
+      32,
+      33
+    ],
+    "images": [
+      "images/strahd-von-zarovich-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "sunsword",
+    "name": "Sunsword",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "The radiant blade of the Fortunes of Ravenloft, carried by Redgrave. With it he cut the fiendish arm from Izek Strazni (S49).",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      49
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "szoldar-szoldarovich",
+    "name": "Szoldar Szoldarovich",
+    "type": "npc",
+    "pronounced": "ZOL-dar zol-DAR-oh-vich",
+    "summary": "A Vallaki man who, with Yevgeni Krushkin, gave the party Elven Chain and a Cloak of Elvenkind.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "friend",
+        "target": "yevgeni-krushkin"
+      }
+    ],
+    "sessions": [
+      12
+    ],
+    "images": [
+      "images/szoldar-szoldarovich-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "tavish-ironwood",
+    "name": "Tavish Ironwood",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "The leader of the smugglers moving stolen enchanted items out of Bruokdon. Faerah captured him in the warehouse raid; under questioning he named Lord Velmont as his backer before a hidden Feeblemind brand shattered his mind.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      41,
+      42
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "teleportation-gem",
+    "name": "Teleportation Gem",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A gem keyed to a teleportation network; with Victor's notes, it carried the party out of the Amber Temple to the Tsolenka Pass.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      20,
+      25
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-abbot",
+    "name": "The Abbot",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "The master of the Abbey of Saint Markovia, who has a plan to placate Strahd by giving him the 'perfect' bride.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The Abbot plans to placate Strahd by giving him a 'perfect' bride.",
+        "session": 25
+      },
+      {
+        "text": "The Abbot was one of the allies expected to turn on Strahd once the wedding began.",
+        "session": 31
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      25,
+      31
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-amber-temple",
+    "name": "The Amber Temple",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "A vast, dark temple carved into Mount Ghakis that drains the life of those inside. Riddle-locked amber doors hide stones holding dark entities, and deep within, a lich lies imprisoned in amber.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "A wave of evil overcomes those who approach the Amber Temple, and the temple drains the life force of those inside.",
+        "session": 19
+      },
+      {
+        "text": "A lich is imprisoned in amber deep in the temple, above a damaged arcane mechanism whose portal draws in souls for it to consume.",
+        "session": 19
+      },
+      {
+        "text": "Strahd once visited the Amber Temple.",
+        "session": 20
+      },
+      {
+        "text": "The amber stones behind the temple's riddle-locked doors each hold a dark entity or force.",
+        "session": 20
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      18,
+      19,
+      20
+    ],
+    "images": [
+      "images/the-amber-temple-1.png"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "the-cinderworks",
+    "name": "The Cinderworks",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "A disused foundry outside Bruokdon, the first waypoint for the Silent Ascendency's smuggled magic items leaving the city. The party took it and captured its workers.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "greenfall"
+      }
+    ],
+    "sessions": [
+      45
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-death-house-family",
+    "name": "The Death House Family",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "The family who owned Death House. The party found their crypts beneath it and fought the ghosts of the parents, Carl and Elisabeth.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-ones-who-were-forgotten",
+    "name": "The Ones Who Were Forgotten",
+    "type": "quest",
+    "pronounced": "",
+    "summary": "In Thornmere the party found a whole village made to forget Eamon Morcant, and broke the rune that caused it.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      35
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-portal-wizard",
+    "name": "The Portal Wizard",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "A wizard who stepped through a flickering portal in the Wizard of Wines' fields and fought beside the party against the dark druids.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      27
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-second-ledger",
+    "name": "The Second Ledger",
+    "type": "quest",
+    "pronounced": "",
+    "summary": "Following the Silent Ascendency's smuggled magic items out of Bruokdon: from the Cinderworks, to the Tallyman at Duskferry, and on.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-trickster-god",
+    "name": "The Trickster God",
+    "type": "story-deity",
+    "pronounced": "",
+    "summary": "The god who is Roark Battleborn's father.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The Trickster God is Roark Battleborn's father.",
+        "session": 40
+      }
+    ],
+    "relationships": [],
+    "sessions": [],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-umbral-athenaeum",
+    "name": "The Umbral Athenaeum",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "Bruokdon's school of magic, governed by a council of masters, whose vast library the party searched for answers about Vecna.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "A corrupted teleportation circle inside the Athenaeum threw the party into the kidnappers' headquarters instead of after them.",
+        "session": 37
+      },
+      {
+        "text": "Enchanted objects stolen from the Umbral Athenaeum were being smuggled across Bruokdon.",
+        "session": 38
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "bruokdon"
+      }
+    ],
+    "sessions": [
+      37,
+      39,
+      40,
+      44,
+      45
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-unbroken-circle",
+    "name": "The Unbroken Circle",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "An order of Eilistraee's faithful that guided people out of the Underdark; Naerissa belongs to it, and an older congregation lives somewhere in the Greenfall wilds.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "the-wizard-of-wines",
+    "name": "The Wizard of Wines",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "The Martikov family's winery. Dark druids took it over and drove the family into a small cottage nearby, until the party cleared them out.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Dark druids took over the winery, and blights rose from the ground around it.",
+        "session": 27
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      27,
+      28,
+      29
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "thorn",
+    "name": "Thorn",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "The ghost of a small boy who lived in Death House with his sister Rose. His crying drew the party to the house, and they carried his bones out to rest.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "home",
+        "target": "death-house"
+      }
+    ],
+    "sessions": [
+      1
+    ],
+    "images": [
+      "images/thorn-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "thornmere",
+    "name": "Thornmere",
+    "type": "settlement",
+    "pronounced": "",
+    "summary": "A small Greenfall town whose villagers had been magically made to forget one of their own, Eamon Morcant, until the party broke the rune buried beneath his home.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Thornmere's children knew of the party's exploits in Barovia, and intimate details about each of them.",
+        "session": 35
+      },
+      {
+        "text": "Breaking the rune beneath Eamon Morcant's home restored the villagers' memories.",
+        "session": 35
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "greenfall"
+      }
+    ],
+    "sessions": [
+      35
+    ],
+    "images": [
+      "images/thornmere-1.png"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "tome-of-strahd",
+    "name": "Tome of Strahd",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "Strahd's own history, written in his hand. Reading its chapters draws the reader into vivid memories of his life.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      12,
+      13,
+      21,
+      22,
+      24
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "trollwax",
+    "name": "Trollwax",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A pot of trollwax the party kept from the smugglers' haul in the Bruokdon warehouse (S41).",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      41
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "tser-pool",
+    "name": "Tser Pool",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "A Vistani camp by a pool, where the seer Madam Eva reads fortunes. The party laid the Death House children's bones to rest beneath a willow nearby.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      4
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "tsolenka-pass",
+    "name": "Tsolenka Pass",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "A mountain pass where the teleportation gem set the party down after their escape from the Amber Temple.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "A ruined fortress stands at Tsolenka Pass, where a bridge spans a great chasm high above the Luna River.",
+        "session": 21
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      20,
+      21
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "umbral-athenaeum-council",
+    "name": "Umbral Athenaeum Council",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "The council of masters who govern Bruokdon's Umbral Athenaeum.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      49
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "urwin-martikov",
+    "name": "Urwin Martikov",
+    "type": "npc",
+    "pronounced": "UR-win MAR-ti-kov",
+    "summary": "A Vallaki innkeeper and wereraven who gave the party Boots of Striding and Springing. After Strahd's fall he became head elder of Vallaki's new council of elders.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Urwin is a wereraven.",
+        "session": 24
+      }
+    ],
+    "relationships": [
+      {
+        "type": "member",
+        "target": "keepers-of-the-feather"
+      }
+    ],
+    "sessions": [
+      12,
+      24,
+      34
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "vallaki",
+    "name": "Vallaki",
+    "type": "settlement",
+    "pronounced": "",
+    "summary": "A Barovian town governed by a council of elders that the party set up after Strahd's fall, with Urwin Martikov as head elder.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Fiona Wachter took power in Vallaki with the party's reluctant consent.",
+        "session": 11
+      },
+      {
+        "text": "After the party's return, Vallaki no longer welcomed them.",
+        "session": 24
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      },
+      {
+        "type": "ruler",
+        "target": "urwin-martikov"
+      }
+    ],
+    "sessions": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      24,
+      30,
+      31,
+      33,
+      34
+    ],
+    "images": [],
+    "fields": {
+      "rulers": [
+        "[Urwin Martikov](entity:urwin-martikov)"
+      ]
+    }
+  },
+  {
+    "slug": "van-richtens-tower",
+    "name": "Van Richten's Tower",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "A vine-choked tower on a small island in a murky lake, opened by a magical lock that demands a dance. The party found the Tome of Strahd there, restored the tower with a wand, and held it against a werewolf siege.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "An abandoned, colourful wagon full of monster-hunting gear stood outside the tower.",
+        "session": 12
+      },
+      {
+        "text": "The tower's former owner, Khazan, was trapped and driven mad in a grim dimension behind a hidden door until the party defeated him.",
+        "session": 14
+      },
+      {
+        "text": "While the party was away, the tower was left in smoking ruin.",
+        "session": 23
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      12,
+      13,
+      14,
+      15,
+      23
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "vecna",
+    "name": "Vecna",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "The power freed from the Amber Temple when Strahd died (S33); the party has hunted him ever since.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Redgrave's killing blow on Strahd drew out Strahd's soul, and that was the final piece that freed Vecna from the Amber Temple.",
+        "session": 33
+      },
+      {
+        "text": "The entity imprisoned in amber in the Amber Temple is Marin's patron.",
+        "session": 20
+      },
+      {
+        "text": "As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.",
+        "session": 33
+      },
+      {
+        "text": "References to Vecna vanish from the page as soon as a reader draws near them.",
+        "session": 39
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      19,
+      20,
+      33
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "victor-vallakovich",
+    "name": "Victor Vallakovich",
+    "type": "npc",
+    "pronounced": "VIK-tor val-lah-KO-vich",
+    "summary": "Baron Vargas's son, a self-taught necromancer whom the party befriended. He went missing after the mob and turned up at Castle Ravenloft.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Victor is a self-taught necromancer who practises in his attic room.",
+        "session": 7
+      },
+      {
+        "text": "Victor used a teleportation sigil to visit Gertruda.",
+        "session": 10
+      }
+    ],
+    "relationships": [
+      {
+        "type": "father",
+        "target": "baron-vargas-vallakovich"
+      },
+      {
+        "type": "member",
+        "target": "house-vallakovich"
+      }
+    ],
+    "sessions": [
+      7,
+      10
+    ],
+    "images": [
+      "images/victor-vallakovich-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "village-of-barovia",
+    "name": "Village of Barovia",
+    "type": "settlement",
+    "pronounced": "",
+    "summary": "A gloomy village where the mists first brought the party together, home to the haunted Death House, a tavern, a general store, and a church.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "A wizard once gathered the townsfolk to rise against Strahd.",
+        "session": 3
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      1,
+      2,
+      3,
+      10
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "vistani",
+    "name": "Vistani",
+    "type": "faction",
+    "pronounced": "",
+    "summary": "Barovia's travelling folk. At Tser Pool the party met Magda, who sells potions, Alek the storyteller, and Sergei the dollmaker.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The Vistani can leave Barovia, an ability Strahd gave them.",
+        "session": 17
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      4
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "vladimir-horngaard",
+    "name": "Vladimir Horngaard",
+    "type": "npc",
+    "pronounced": "",
+    "summary": "A revenant knight at Argynvostholt who told the party Strahd's suffering must never end, and let them go once they had walked through a wall of fire.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Vladimir Horngaard believes Strahd's suffering must never end.",
+        "session": 16
+      }
+    ],
+    "relationships": [
+      {
+        "type": "home",
+        "target": "argynvostholt"
+      }
+    ],
+    "sessions": [
+      16
+    ],
+    "images": [
+      "images/vladimir-horngaard-1.webp"
+    ],
+    "fields": {}
+  },
+  {
+    "slug": "wachterhaus",
+    "name": "Wachterhaus",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "Fiona Wachter's house in Vallaki. A hidden cellar beneath it holds occult paraphernalia and a trap that summons skeletal warriors.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "vallaki"
+      }
+    ],
+    "sessions": [
+      11
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "wizard-of-wines-gems",
+    "name": "Wizard of Wines Gems",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "Magic gems tied to the Wizard of Wines vineyard. The party pulled one, a crystal pulsing with dark energy, from the heart of Baba Lysaga's creeping hut.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The second of the Wizard of Wines' stolen gems lay at the base of the Gulthias Tree on Yester Hill.",
+        "session": 29
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      23,
+      29
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "yester-hill",
+    "name": "Yester Hill",
+    "type": "place-of-interest",
+    "pronounced": "",
+    "summary": "A hill crowned by standing stones and the blighted Gulthias Tree, where the party broke the dark druids' ritual and felled the Gulthias Avatar.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "More wildlings like Karina are at Yester Hill.",
+        "session": 19
+      },
+      {
+        "text": "The dark druids planned a ritual on top of Yester Hill.",
+        "session": 28
+      },
+      {
+        "text": "The Gulthias Tree stands among standing stones at the crown of Yester Hill.",
+        "session": 29
+      },
+      {
+        "text": "The dark druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down.",
+        "session": 29
+      },
+      {
+        "text": "The vines of the Gulthias Tree seize those who come near and drag them in.",
+        "session": 29
+      }
+    ],
+    "relationships": [
+      {
+        "type": "location",
+        "target": "barovia"
+      }
+    ],
+    "sessions": [
+      29,
+      30
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "yester-hill-axe",
+    "name": "Yester Hill Axe",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A hand axe with thorns along its handle, which Yevelda bought at Grate Axpectations in Krezk.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      26
+    ],
+    "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "yevgeni-krushkin",
+    "name": "Yevgeni Krushkin",
+    "type": "npc",
+    "pronounced": "yev-GEH-nee KROOSH-kin",
+    "summary": "A Vallaki man who, with Szoldar Szoldarovich, gave the party Elven Chain and a Cloak of Elvenkind.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      12
+    ],
+    "images": [
+      "images/yevgeni-krushkin-1.webp"
+    ],
+    "fields": {}
+  }
+]
