@@ -5,39 +5,37 @@ import { Seo } from "../components/seo";
 import { HeroSection } from "../components/hero-section";
 import { CampaignOverview } from "../components/campaign-overview";
 import { HomePreviewSections } from "../components/home-preview-sections";
-import { selectActiveQuests, type QuestWithParties } from "../lib/campaign";
+import { stripLinks } from "../lib/entity-text";
+import { byLatestSession } from "../lib/sessions";
 
 export default function IndexPage({ data }: PageProps<Queries.HomePageQuery>) {
-  const campaign = data.campaigns.nodes[0];
-  const locations = (data.locations?.nodes ?? []) as any[];
-  const npcs = (data.npcs?.nodes ?? []) as any[];
-  const sessions = (data.sessions?.nodes ?? []) as any[];
-  const quests = (data.quests?.nodes ?? []) as any[];
-
-  const latestSession = sessions[0] ?? null;
-  const activeQuests = selectActiveQuests(quests as QuestWithParties[]);
+  const campaign = data.campaign;
+  const sessions = data.sessions.nodes;
+  const recentNpcs = byLatestSession(data.npcs.nodes);
+  const recentLocations = byLatestSession(data.locations.nodes);
+  const recentQuests = byLatestSession(data.quests.nodes);
 
   return (
     <Layout title={campaign?.name ?? ""}>
       <HeroSection
         title={campaign?.name ?? ""}
-        tagline={campaign?.publicPremise ?? undefined}
+        tagline={campaign?.summary ? stripLinks(campaign.summary) : undefined}
         counts={{
           sessions: sessions.length,
-          locations: locations.length,
-          npcs: npcs.length,
-          quests: quests.length,
+          locations: data.locations.nodes.length,
+          npcs: data.npcs.nodes.length,
+          quests: data.quests.nodes.length,
         }}
       />
-      <CampaignOverview latestSession={latestSession} activeQuests={activeQuests} />
+      <CampaignOverview latestSession={sessions[0] ?? null} quests={recentQuests} />
       <div className="mx-auto max-w-7xl px-6">
         <div className="h-px bg-border/30" />
       </div>
       <HomePreviewSections
-        locations={locations}
-        npcs={npcs}
+        locations={recentLocations}
+        npcs={recentNpcs}
         sessions={sessions}
-        quests={quests}
+        quests={recentQuests}
       />
     </Layout>
   );
@@ -49,50 +47,38 @@ export function Head() {
 
 export const query = graphql`
   query HomePage {
-    campaigns: allCampaign {
-      nodes {
-        name
-        slug
-        publicPremise
-      }
+    campaign {
+      name
+      summary
     }
     locations: allLocation {
       nodes {
-        name
-        slug
+        ...EntityRefFields
         summary
-        internal {
-          type
-        }
+        sessionNumbers
       }
     }
     npcs: allNpc {
       nodes {
-        name
-        slug
-        race
-        occupation
+        ...EntityRefFields
+        summary
+        sessionNumbers
       }
     }
-    sessions: allSession(sort: { sessionDate: DESC }) {
+    sessions: allSession(sort: { number: DESC }) {
       nodes {
         name
         slug
+        number
         summary
-        sessionDate
-        sessionNumber
+        date(formatString: "MMMM D, YYYY")
       }
     }
     quests: allQuest {
       nodes {
-        name
-        slug
-        description
-        playerSummary
-        parties {
-          active
-          completed
-        }
+        ...EntityRefFields
+        summary
+        sessionNumbers
       }
     }
   }

@@ -1,14 +1,18 @@
 import React from "react";
 import { graphql, Link, PageProps } from "gatsby";
-import { Scroll, MapPin, ArrowLeft, ArrowRight, Calendar, Users, User, Swords, Package } from "lucide-react";
+import { Scroll, MapPin, ArrowLeft, ArrowRight, Calendar, Moon, User, Swords, Package, Skull } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
+import { LinkedProse } from "../components/linked-text";
+import { EntityChip, type EntityRef } from "../components/entity-sections";
+import { stripLinks } from "../lib/entity-text";
 
 interface SessionNav {
   slug: string;
   name: string;
-  sessionNumber: number | null;
+  number: number;
 }
 
 interface SessionPageContext {
@@ -17,34 +21,48 @@ interface SessionPageContext {
   next: SessionNav | null;
 }
 
-export default function SessionDetail({
-  data,
-  pageContext,
-}: PageProps<Queries.SessionDetailQuery, SessionPageContext>) {
+// Exporter session roles, in display order.
+const ROLES: { role: string; label: string; icon: LucideIcon }[] = [
+  { role: "visited", label: "Places Visited", icon: MapPin },
+  { role: "met", label: "Met", icon: User },
+  { role: "encountered", label: "Encountered", icon: Skull },
+  { role: "found", label: "Found", icon: Package },
+  { role: "touched", label: "Quests", icon: Swords },
+];
+
+function formatDate(date: string | null | undefined) {
+  if (!date) return null;
+  // Dates are calendar days; parse as UTC so the day never shifts with the viewer's timezone.
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export default function SessionDetail({ data, pageContext }: PageProps<Queries.SessionDetailQuery, SessionPageContext>) {
   const session = data.session;
   if (!session) return null;
 
   const { prev, next } = pageContext;
-  const date = session.sessionDate
-    ? new Date(session.sessionDate).toLocaleDateString(undefined, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+  const date = formatDate(session.date);
+  const inWorld = session.fcDate
+    ? session.fcEnd && session.fcEnd !== session.fcDate
+      ? `${session.fcDate} – ${session.fcEnd}`
+      : session.fcDate
     : null;
-  const locations = (session.locations ?? []).filter(Boolean);
-  const partyPresent = (session.partyPresent ?? []).filter(Boolean);
-  const npcsMet = (session.npcs ?? []).filter(Boolean);
-  const questsTouched = (session.quests ?? []).filter(Boolean);
-  const itemsFound = (session.items ?? []).filter(Boolean);
-  const hasSessionLinks =
-    partyPresent.length > 0 || npcsMet.length > 0 || questsTouched.length > 0 || itemsFound.length > 0;
+  const groups = ROLES.map((r) => ({
+    ...r,
+    entities: session.entities.filter((e) => e.role === r.role && e.entity).map((e) => e.entity as EntityRef),
+  })).filter((g) => g.entities.length > 0);
+  const otherRoles = session.entities.filter((e) => e.entity && !ROLES.some((r) => r.role === e.role));
 
   return (
     <Layout title="Sessions">
       <PageHeader
         breadcrumbs={[{ label: "Sessions", href: "/sessions" }]}
-        subtitle={session.sessionNumber != null ? `Session ${session.sessionNumber}` : "Session Recap"}
+        subtitle={`Session ${session.number}`}
         title={session.name}
         icon={Scroll}
       />
@@ -57,98 +75,41 @@ export default function SessionDetail({
               {date}
             </span>
           )}
-          {locations.length > 0 && (
-            <span className="flex flex-wrap items-center gap-1.5">
-              <MapPin className="h-4 w-4" />
-              {locations.map((loc, i) => (
-                <React.Fragment key={loc!.slug}>
-                  {i > 0 && <span className="text-muted-foreground/40">·</span>}
-                  <Link to={`/locations/${loc!.slug}`} className="transition-colors hover:text-primary">
-                    {loc!.name}
-                  </Link>
-                </React.Fragment>
-              ))}
+          {inWorld && (
+            <span className="flex items-center gap-1.5" title="In-world date">
+              <Moon className="h-4 w-4" />
+              {inWorld}
             </span>
           )}
         </div>
 
         {session.summary ? (
-          <div className="whitespace-pre-line text-lg leading-relaxed text-muted-foreground">
-            {session.summary}
-          </div>
+          <LinkedProse text={session.summary} className="text-lg" />
         ) : (
           <p className="italic text-muted-foreground">No recap has been recorded for this session yet.</p>
         )}
+        {session.publicBody && <LinkedProse text={session.publicBody} className="mt-6 text-lg" />}
 
-        {/* Session Links */}
-        {hasSessionLinks && (
+        {(groups.length > 0 || otherRoles.length > 0) && (
           <div className="mt-12 grid gap-6 border-t border-border/50 pt-8 sm:grid-cols-2">
-            {partyPresent.length > 0 && (
-              <div>
+            {groups.map(({ role, label, icon: Icon, entities }) => (
+              <div key={role}>
                 <h3 className="mb-3 flex items-center gap-1.5 text-xs tracking-wider uppercase text-muted-foreground">
-                  <Users className="h-3.5 w-3.5" /> Party Present
+                  <Icon className="h-3.5 w-3.5" /> {label}
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {partyPresent.map((name) => (
-                    <span
-                      key={name}
-                      className="rounded-sm border border-border/50 bg-card px-2.5 py-1 text-sm text-foreground"
-                    >
-                      {name}
-                    </span>
+                  {entities.map((e) => (
+                    <EntityChip key={e.slug} entity={e} />
                   ))}
                 </div>
               </div>
-            )}
-            {npcsMet.length > 0 && (
+            ))}
+            {otherRoles.length > 0 && (
               <div>
-                <h3 className="mb-3 flex items-center gap-1.5 text-xs tracking-wider uppercase text-muted-foreground">
-                  <User className="h-3.5 w-3.5" /> NPCs Met
-                </h3>
+                <h3 className="mb-3 text-xs tracking-wider uppercase text-muted-foreground">Also</h3>
                 <div className="flex flex-wrap gap-2">
-                  {npcsMet.map((npc) => (
-                    <Link
-                      key={npc!.slug}
-                      to={`/npcs/${npc!.slug}`}
-                      className="rounded-sm border border-border/50 bg-card px-2.5 py-1 text-sm text-foreground transition-colors hover:border-primary/30 hover:text-primary"
-                    >
-                      {npc!.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-            {questsTouched.length > 0 && (
-              <div>
-                <h3 className="mb-3 flex items-center gap-1.5 text-xs tracking-wider uppercase text-muted-foreground">
-                  <Swords className="h-3.5 w-3.5" /> Quests Touched
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {questsTouched.map((quest) => (
-                    <Link
-                      key={quest!.slug}
-                      to={`/quests/${quest!.slug}`}
-                      className="rounded-sm border border-border/50 bg-card px-2.5 py-1 text-sm text-foreground transition-colors hover:border-primary/30 hover:text-primary"
-                    >
-                      {quest!.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-            {itemsFound.length > 0 && (
-              <div>
-                <h3 className="mb-3 flex items-center gap-1.5 text-xs tracking-wider uppercase text-muted-foreground">
-                  <Package className="h-3.5 w-3.5" /> Items Found
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {itemsFound.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-sm border border-border/50 bg-card px-2.5 py-1 text-sm text-foreground"
-                    >
-                      {item}
-                    </span>
+                  {otherRoles.map((e) => (
+                    <EntityChip key={`${e.role}-${e.entity!.slug}`} entity={e.entity as EntityRef} note={e.role} />
                   ))}
                 </div>
               </div>
@@ -156,7 +117,6 @@ export default function SessionDetail({
           </div>
         )}
 
-        {/* Prev / next nav */}
         <div className="mt-16 grid gap-4 border-t border-border/50 pt-8 sm:grid-cols-2">
           {prev ? (
             <Link
@@ -167,8 +127,7 @@ export default function SessionDetail({
                 <ArrowLeft className="h-3.5 w-3.5" /> Previous
               </span>
               <span className="font-serif text-foreground">
-                {prev.sessionNumber != null && `S${prev.sessionNumber}: `}
-                {prev.name}
+                S{prev.number}: {prev.name}
               </span>
             </Link>
           ) : (
@@ -183,8 +142,7 @@ export default function SessionDetail({
                 Next <ArrowRight className="h-3.5 w-3.5" />
               </span>
               <span className="font-serif text-foreground">
-                {next.sessionNumber != null && `S${next.sessionNumber}: `}
-                {next.name}
+                S{next.number}: {next.name}
               </span>
             </Link>
           )}
@@ -195,30 +153,31 @@ export default function SessionDetail({
 }
 
 export function Head({ data }: PageProps<Queries.SessionDetailQuery>) {
-  return <Seo title={data.session?.name} />;
+  const summary = data.session?.summary;
+  return (
+    <Seo
+      title={data.session ? `S${data.session.number}: ${data.session.name}` : undefined}
+      description={summary ? stripLinks(summary).slice(0, 300) : undefined}
+    />
+  );
 }
 
 export const query = graphql`
   query SessionDetail($id: String!) {
     session(id: { eq: $id }) {
       name
+      number
+      date
+      fcDate
+      fcEnd
       summary
-      sessionDate
-      sessionNumber
-      locations {
-        name
-        slug
+      publicBody
+      entities {
+        role
+        entity {
+          ...EntityRefFields
+        }
       }
-      partyPresent
-      npcs {
-        name
-        slug
-      }
-      quests {
-        name
-        slug
-      }
-      items
     }
   }
 `;

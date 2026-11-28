@@ -1,185 +1,87 @@
 import type { GatsbyNode } from "gatsby";
+import { ENTITY_KINDS } from "../../src/lib/entity-types";
 
-const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] =
-  ({ actions }) => {
-    actions.createTypes(`
-      type Campaign implements Node {
-        name: String!
-        slug: String!
-        world: World
-        party: Party
-        sessions: [Session!]
-        locations: [Location!]
-        publicPremise: String
-      }
+const ENTITY_FIELDS = `
+  id: ID!
+  name: String!
+  slug: String!
+  entityType: String!
+  pronounced: String
+  summary: String
+  publicBody: String
+  facts: [Fact!]!
+  details: [Detail!]!
+  imagePaths: [String!]!
+  sessionNumbers: [Int!]!
+  image: File
+  relationships: [Relationship!]!
+  inboundRelationships: [Relationship!]!
+  appearances: [Session!]!
+`;
 
-      type Party implements Node {
-        name: String!
-        slug: String!
-        campaigns: [Campaign]
-      }
+const LOCATION_FIELDS = `
+  parentLocation: Location
+  childrenLocations: [Location!]!
+`;
 
-      type Session implements Node {
-        name: String!
-        slug: String!
-        summary: String
-        party: Party
-        sessionDate: Date @dateformat
-        sessionNumber: Int
-        locations: [Location]
-        campaign: Campaign
-        partyPresent: [String]
-        npcs: [Npc]
-        quests: [Quest]
-        items: [String]
-      }
+const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ actions }) => {
+  const entityTypes = Object.values(ENTITY_KINDS)
+    .map(({ typeName, isLocation }) =>
+      isLocation
+        ? `type ${typeName} implements Node & Entity & Location @dontInfer {${ENTITY_FIELDS}${LOCATION_FIELDS}}`
+        : `type ${typeName} implements Node & Entity @dontInfer {${ENTITY_FIELDS}}`,
+    )
+    .join("\n");
 
-      interface Location implements Node {
-        id: ID!
-        name: String!
-        slug: String!
-        parentLocation: Location
-        childrenLocations: [Location]
-        campaigns: [Campaign]
-        summary: String
-        overview: String
-        history: String
-        images: [String]
-        image: File
-      }
+  actions.createTypes(`
+    type Campaign implements Node @dontInfer {
+      name: String!
+      slug: String!
+      party: String
+      summary: String
+      latestSession: Int
+      exportedAt: Date @dateformat
+    }
 
-      type World implements Node & Location {
-        name: String!
-        slug: String!
-        parentLocation: Location
-        childrenLocations: [Location]
-        campaigns: [Campaign]
-        summary: String
-        overview: String
-        history: String
-        images: [String]
-        image: File
-      }
+    type Fact {
+      text: String!
+      sessionNumber: Int
+      session: Session
+    }
 
-      type Shop implements Node & Location {
-        name: String!
-        slug: String!
-        parentLocation: Location
-        childrenLocations: [Location]
-        campaigns: [Campaign]
-        summary: String
-        overview: String
-        history: String
-        images: [String]
-        image: File
-      }
+    type Detail {
+      label: String!
+      values: [String!]!
+    }
 
-      type Settlement implements Node & Location {
-        name: String!
-        slug: String!
-        parentLocation: Location
-        childrenLocations: [Location]
-        campaigns: [Campaign]
-        summary: String
-        overview: String
-        history: String
-        images: [String]
-        image: File
-        population: Int
-        government: String
-      }
+    type Relationship {
+      type: String!
+      entity: Entity
+    }
 
-      type PointOfInterest implements Node & Location {
-        name: String!
-        slug: String!
-        parentLocation: Location
-        childrenLocations: [Location]
-        campaigns: [Campaign]
-        summary: String
-        overview: String
-        history: String
-        images: [String]
-        image: File
-      }
+    type SessionEntity {
+      role: String!
+      entity: Entity
+    }
 
-      type Region implements Node & Location {
-        name: String!
-        slug: String!
-        parentLocation: Location
-        childrenLocations: [Location]
-        campaigns: [Campaign]
-        summary: String
-        overview: String
-        history: String
-        images: [String]
-        image: File
-        terrain: String
-        climate: String
-      }
+    type Session implements Node @dontInfer {
+      number: Int!
+      slug: String!
+      name: String!
+      date: Date @dateformat
+      fcDate: String
+      fcEnd: String
+      summary: String
+      publicBody: String
+      entities: [SessionEntity!]!
+    }
 
-      type PartyRelationship {
-        party: Party
-        relationship: String
-      }
+    interface Entity implements Node {${ENTITY_FIELDS}}
 
-      type Npc implements Node {
-        name: String!
-        slug: String!
-        location: Location
-        partyRelationships: [PartyRelationship]
-        campaigns: [Campaign]
-        race: String
-        gender: String
-        age: Int
-        alignment: String
-        condition: String
-        occupation: [String]
-        personality: String
-        ideal: String
-        bond: String
-        flaw: String
-        goals: String
-        likes: String
-        dislikes: String
-        aliases: [String]
-        images: [String]
-        image: File
-        playerImpression: String
-      }
+    interface Location implements Node & Entity {${ENTITY_FIELDS}${LOCATION_FIELDS}}
 
-      type QuestParties {
-        party: Party
-        active: Boolean
-        completed: Boolean
-      }
-
-      type QuestStepCompletion {
-        party: Party
-        completed: Boolean
-      }
-
-      type QuestStep {
-        text: String
-        completed: [QuestStepCompletion]
-      }
-
-      type QuestNpc {
-        name: String
-        description: String
-      }
-
-      type Quest implements Node {
-        name: String!
-        slug: String!
-        world: World
-        description: String
-        playerSummary: String
-        campaigns: [Campaign]
-        parties: [QuestParties]
-        steps: [QuestStep]
-        questNpcs: [QuestNpc]
-      }
-    `);
-  };
+    ${entityTypes}
+  `);
+};
 
 export default createSchemaCustomization;

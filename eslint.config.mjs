@@ -18,7 +18,7 @@ export default [
       '*.config.js',
       'babel.config.js',
       'postcss.config.js',
-      'vault/**',
+      'data/**',
       '.ds-sync/**',
       'ds-bundle/**',
       '.design-sync/**',
@@ -88,6 +88,15 @@ export default [
       react: {
         version: 'detect',
       },
+    },
+  },
+
+  // Node scripts
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: { ...globals.node },
     },
   },
 

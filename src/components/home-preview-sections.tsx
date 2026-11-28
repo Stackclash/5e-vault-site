@@ -1,8 +1,10 @@
 import React from "react";
 import { Link } from "gatsby";
-import { MapPin, Users, Scroll, Swords, ArrowRight } from "lucide-react";
+import { MapPin, Users, User, Scroll, Swords, ArrowRight } from "lucide-react";
 import { SectionHeader } from "./section-header";
-import { locationTypeLabel } from "../lib/labels";
+import { EntityCard, type EntityCardData } from "./entity-card";
+import { entityLabel } from "../lib/entity-types";
+import { stripLinks } from "../lib/entity-text";
 
 function ViewAllLink({ href, label }: { href: string; label: string }) {
   return (
@@ -15,143 +17,19 @@ function ViewAllLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-interface LocationNode {
-  name: string;
-  slug: string;
-  summary?: string | null;
-  internal: {
-    type: string;
-  }
-}
-
-interface NpcNode {
-  name: string;
-  slug: string;
-  race?: string | null;
-  occupation?: (string | null)[] | null;
-}
-
 interface SessionNode {
   name: string;
   slug: string;
-  summary: string;
-  sessionDate: string;
-  sessionNumber: number;
-}
-
-interface QuestNode {
-  name: string;
-  slug: string;
-  description: string;
-  playerSummary?: string | null;
+  number: number;
+  summary: string | null;
+  date: string | null;
 }
 
 interface HomePreviewSectionsProps {
-  locations: LocationNode[];
-  npcs: NpcNode[];
-  sessions: SessionNode[];
-  quests: QuestNode[];
-}
-
-function LocationsPreview({ data }: { data: LocationNode[] }) {
-  return (
-    <section className="py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader subtitle="Known Regions" title="Locations" icon={MapPin} />
-        <div className="grid gap-6 md:grid-cols-3">
-          {data.slice(0, 3).map((loc) => {
-            return (
-              <Link key={loc.slug} to={`/locations/${loc.slug}`} className="group flex flex-col overflow-hidden rounded-lg border border-border/50 bg-card transition-colors hover:border-primary/30">
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="mb-1 text-xs tracking-wider uppercase text-muted-foreground">{locationTypeLabel(loc.internal.type)}</p>
-                  <h3 className="mb-2 font-serif text-lg font-bold tracking-wide text-foreground">{loc.name}</h3>
-                  {loc.summary && (
-                    <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{loc.summary}</p>
-                  )}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-        <ViewAllLink href="/locations" label="View All Locations" />
-      </div>
-    </section>
-  );
-}
-
-function NpcsPreview({ data }: { data: NpcNode[] }) {
-  return (
-    <section className="py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader subtitle="Allies & Contacts" title="Notable NPCs" icon={Users} />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {data.slice(0, 4).map((npc) => {
-            return (
-              <Link key={npc.slug} to={`/npcs/${npc.slug}`} className="group flex flex-col overflow-hidden rounded-lg border border-border/50 bg-card transition-colors hover:border-primary/30">
-                <div className="p-5">
-                  {(npc.race || npc.occupation?.[0]) && (
-                    <p className="mb-1 text-xs tracking-wider uppercase text-muted-foreground">
-                      {[npc.race, npc.occupation?.[0]].filter(Boolean).join(" · ")}
-                    </p>
-                  )}
-                  <h3 className="mb-1 font-serif text-lg font-bold tracking-wide text-foreground">{npc.name}</h3>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-        <ViewAllLink href="/npcs" label="View All NPCs" />
-      </div>
-    </section>
-  );
-}
-
-function SessionsPreview({ data }: { data: SessionNode[] }) {
-  return (
-    <section className="py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader subtitle="Adventure Log" title="Recent Sessions" icon={Scroll} />
-        <div className="grid gap-6 md:grid-cols-3">
-          {data.slice(0, 3).map((session) => {
-            const date = session.sessionDate ? new Date(session.sessionDate).toLocaleDateString() : "";
-            return (
-              <Link key={session.slug} to={`/sessions/${session.slug}`} className="group flex flex-col rounded-lg border border-border/50 bg-card p-6 transition-colors hover:border-primary/30">
-                <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="flex items-center gap-1.5 rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-serif text-xs tracking-wider uppercase text-primary">Session</span>
-                </div>
-                <h3 className="mb-2 font-serif text-lg font-bold tracking-wide text-foreground">{session.name}</h3>
-                {date && <p className="mb-3 text-xs text-muted-foreground">{date}</p>}
-                <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">{session.summary}</p>
-              </Link>
-            );
-          })}
-        </div>
-        <ViewAllLink href="/sessions" label="View All Sessions" />
-      </div>
-    </section>
-  );
-}
-
-function QuestPreview({ data }: { data: QuestNode[] }) {
-  return (
-    <section className="py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader subtitle="Party Objectives" title="Quests" icon={Swords} />
-        <div className="grid gap-6 md:grid-cols-3">
-          {data.slice(0, 3).map((quest) => {
-            return (
-              <Link key={quest.slug} to={`/quests/${quest.slug}`} className="group flex flex-col rounded-lg border border-border/50 bg-card p-6 transition-colors hover:border-primary/30">
-                <span className="mb-3 inline-flex self-start rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-serif text-xs tracking-wider uppercase text-primary">Quest</span>
-                <h3 className="mb-3 font-serif text-lg font-bold tracking-wide text-foreground">{quest.name}</h3>
-                <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">{quest.playerSummary || (typeof quest.description === 'string' ? quest.description : '')}</p>
-              </Link>
-            );
-          })}
-        </div>
-        <ViewAllLink href="/quests" label="View All Quests" />
-      </div>
-    </section>
-  );
+  locations: readonly EntityCardData[];
+  npcs: readonly EntityCardData[];
+  sessions: readonly SessionNode[];
+  quests: readonly EntityCardData[];
 }
 
 function SectionDivider() {
@@ -162,16 +40,79 @@ function SectionDivider() {
   );
 }
 
+function EntityPreview({
+  subtitle,
+  title,
+  icon,
+  cardIcon,
+  items,
+  count,
+  href,
+  showType,
+}: {
+  subtitle: string;
+  title: string;
+  icon: React.ComponentProps<typeof SectionHeader>["icon"];
+  cardIcon: React.ComponentProps<typeof EntityCard>["icon"];
+  items: readonly EntityCardData[];
+  count: number;
+  href: string;
+  showType?: boolean;
+}) {
+  if (items.length === 0) return null;
+  return (
+    <section className="py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeader subtitle={subtitle} title={title} icon={icon} />
+        <div className={count === 4 ? "grid gap-6 sm:grid-cols-2 lg:grid-cols-4" : "grid gap-6 md:grid-cols-3"}>
+          {items.slice(0, count).map((e) => (
+            <EntityCard key={e.slug} entity={e} icon={cardIcon} eyebrow={showType ? entityLabel(e.entityType) : undefined} />
+          ))}
+        </div>
+        <ViewAllLink href={href} label={`View All ${title.replace(/^(Recent|Notable) /, "")}`} />
+      </div>
+    </section>
+  );
+}
+
+function SessionsPreview({ data }: { data: readonly SessionNode[] }) {
+  if (data.length === 0) return null;
+  return (
+    <section className="py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeader subtitle="Adventure Log" title="Recent Sessions" icon={Scroll} />
+        <div className="grid gap-6 md:grid-cols-3">
+          {data.slice(0, 3).map((session) => (
+            <Link key={session.slug} to={`/sessions/${session.slug}`} className="group flex flex-col rounded-lg border border-border/50 bg-card p-6 transition-colors hover:border-primary/30">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <span className="flex items-center gap-1.5 rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-serif text-xs tracking-wider uppercase text-primary">
+                  Session {session.number}
+                </span>
+              </div>
+              <h3 className="mb-2 font-serif text-lg font-bold tracking-wide text-foreground">{session.name}</h3>
+              {session.date && <p className="mb-3 text-xs text-muted-foreground">{session.date}</p>}
+              {session.summary && (
+                <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">{stripLinks(session.summary)}</p>
+              )}
+            </Link>
+          ))}
+        </div>
+        <ViewAllLink href="/sessions" label="View All Sessions" />
+      </div>
+    </section>
+  );
+}
+
 export function HomePreviewSections({ locations, npcs, sessions, quests }: HomePreviewSectionsProps) {
   return (
     <>
-      {locations.length > 0 && <LocationsPreview data={locations} />}
+      <EntityPreview subtitle="Recently Explored" title="Locations" icon={MapPin} cardIcon={MapPin} items={locations} count={3} href="/locations" showType />
       <SectionDivider />
-      {npcs.length > 0 && <NpcsPreview data={npcs} />}
+      <EntityPreview subtitle="Recently Met" title="Notable NPCs" icon={Users} cardIcon={User} items={npcs} count={4} href="/npcs" />
       <SectionDivider />
-      {sessions.length > 0 && <SessionsPreview data={sessions} />}
+      <SessionsPreview data={sessions} />
       <SectionDivider />
-      {quests.length > 0 && <QuestPreview data={quests} />}
+      <EntityPreview subtitle="Party Objectives" title="Quests" icon={Swords} cardIcon={Swords} items={quests} count={3} href="/quests" />
     </>
   );
 }

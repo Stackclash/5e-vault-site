@@ -27,8 +27,8 @@ git add data && git commit
 ## Sourcing
 
 - `gatsby-source-filesystem` name `export`, path `data/`.
-- `gatsby-transformer-json` turns `entities.json` / `sessions.json` (arrays → one node per record) into raw `ExportEntity` / `ExportSession` nodes and `meta.json` into `ExportMeta` (`typeName` option).
-- `onCreateNode` maps each raw node to a typed child node, keeping today's shape (raw node → typed node): `Npc`, `Region`, `Settlement`, `PointOfInterest`, `Shop`, `Plane`, `Quest`, `Faction`, `Item`, `Deity`, `Session`, `Campaign`. A type the site does not know produces a build warning, not a silent drop.
+- `onCreateNode` parses `entities.json`, `sessions.json` and `meta.json` itself and creates typed nodes (`Npc`, `Plane`, `Region`, `Settlement`, `PointOfInterest`, `Shop`, `Quest`, `Faction`, `Item`, `Deity`, `Session`, `Campaign`), each a child of its JSON `File` node. *Deviation from the first draft:* `gatsby-transformer-json` was dropped because it copies every record key onto the node, and the export's `fields` key is reserved on Gatsby nodes. A type the site does not know produces a build warning, not a silent drop.
+- `entity:` links are rewritten to site routes at node creation (`sessions.json` reads its sibling `entities.json` for the slug → type map).
 - Image files under `data/hunt-for-vecna/images/` become `File` nodes through the same source; `image: File` resolves the first `images[]` entry by `relativePath`.
 
 ## Schema and resolvers
@@ -54,8 +54,18 @@ git add data && git commit
 - Contract test over the committed `data/` (runs in `yarn test`): every record has a known type; every relationship, session-entity, fact session and `entity:` target resolves; every `images[]` file exists; no raw vault syntax (`[[`, `INPUT[`, `VIEW[`, `%%`). This catches an exporter change before it reaches a page.
 - Build gate: `yarn build`, then check one page of each type renders from JSON.
 
-## Open questions for the DM
+## Automatic sync from the vault
 
-1. **Hosting.** The locked decision says GitHub Pages at `/5e-vault-site`, but commits db77984 / 25a1a27 moved to Vercel with `pathPrefix: "/"`, and `deploy.yaml` still builds with `PREFIX_PATHS=true`. Which host is live? Default if unanswered: keep both configs working (strip the submodule from each), leave the table row alone, and flag it.
-2. **Factions, items, deities.** The export now publishes 12 factions, 14 story items and 2 deities. The locked "cut Items (no data exists)" no longer has its reason. Default: give them detail pages and one list page, "Lore", at `/lore` (factions, items, deities grouped), and add it to the nav, so `entity:` links to them never dead-end. This changes the locked "rename Lore → Quests" nav decision, so it needs a yes.
-3. **Images.** Commit the 31 MB of exported images as-is (default), or ask the vault side to downscale in `export.js` first.
+`.github/workflows/sync-vault-export.yaml` in this repo keeps `data/` current without a person in the loop:
+
+- Triggers: daily `schedule`, `workflow_dispatch`, and `repository_dispatch` (type `vault-updated`) so the vault can ping it on push.
+- Steps: check out this repo; shallow-check out `Stackclash/5e-vault` at `vars.VAULT_REF` (default `main`); `npm ci` in the vault (the exporter needs `gray-matter` and `yaml`); run `yarn export` with `VAULT_DIR` pointing at it; run the contract test; if `data/` changed, commit as `github-actions[bot]` and push to `main`. Vercel's git integration deploys that push.
+- `yarn export` (`scripts/export-vault.mjs`) exports to a temp dir and replaces `data/hunt-for-vecna/` only when content differs. `meta.exportedAt` is ignored in that comparison, so a run with no vault changes commits nothing.
+- Safety gates, in order: the exporter refuses to run while the vault lint has errors; the contract test refuses broken references or raw vault syntax. Either failure stops the job before anything is committed, and the live site stays as it was.
+- The vault-side ping is optional and lives in the vault repo, which this change does not edit: a workflow on push to `main` that calls `repository_dispatch` on this repo with a fine-grained PAT (contents read/write on `5e-vault-site`). Without it the daily schedule picks changes up within a day.
+
+## DM decisions (2026-11-28)
+
+1. Hosting: Vercel. The GitHub Pages workflow and `PREFIX_PATHS` go; `pathPrefix` stays `/`.
+2. Factions, items, deities: accepted. Detail pages plus a `/lore` list page in the nav.
+3. Images: committed as exported.

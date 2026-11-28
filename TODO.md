@@ -1,6 +1,6 @@
 # TODO — Vault Compatibility & Deploy Readiness
 
-Tracks the work needed to make this site build against the current 5e-vault and deploy to GitHub Pages. Work top-to-bottom; mark items `- [x]` when completed. Each phase ends with a verification gate — don't start the next phase until the gate passes.
+Tracks the site's build-out. Phases 1–4 built it against the raw vault; Phase 5 moved it onto the vault exporter's JSON. Work top-to-bottom; mark items `- [x]` when completed. Each phase ends with a verification gate — don't start the next phase until the gate passes.
 
 ## Locked decisions (do not re-litigate; revisit only if the DM reopens them)
 
@@ -10,16 +10,16 @@ Tracks the work needed to make this site build against the current 5e-vault and 
 | Player pages | None in v1 — no Player entity, no `/party` page. Remove the hardcoded "Active Players: 5" hero stat. |
 | Campaign bible body | Never rendered — structured frontmatter/relations only. The body is spoiler-saturated. |
 | Session recaps | Publish session `summary` frontmatter verbatim — recaps narrate events players lived through. |
-| URL structure | Root-level routes (`/npcs/{slug}`, `/locations/{slug}`, `/sessions/{slug}`, `/quests/{slug}`); single campaign makes campaign-scoped prefixes pure friction. |
-| Nav entries | Cut **Items** (no data exists); rename **Lore → Quests**. |
-| Hosting | GitHub Pages project page with `pathPrefix: "/5e-vault-site"`. |
-| Deploy sync | *(Changed by the DM 2026-11-28.)* The `vault/` submodule is retired. The site reads only the vault exporter's JSON, committed under `data/`; the DM refreshes it by running the exporter and committing. Builds never check out the vault. |
-| Placeholder images | Treat `z_Assets/PlaceholderImage.png` as "no image" — render a CSS fallback card instead. |
-| MDX bodies | Never render note bodies as MDX — they're Obsidian scaffolding (Meta Bind/Dataview/Datacore/leaflet). Player-safe prose is extracted into plain node fields at build time (allowlist, not blocklist). |
+| URL structure | Root-level routes (`/npcs/{slug}`, `/locations/{slug}`, `/sessions/{slug}`, `/quests/{slug}`, `/lore/{slug}` for factions, items and deities); single campaign makes campaign-scoped prefixes pure friction. Slugs are the exporter's (public names). |
+| Nav entries | Locations / NPCs / Sessions / Quests / Lore. *(Changed by the DM 2026-11-28: the export now publishes factions, story items and deities, so they get detail pages and a `/lore` list page; the earlier "cut Items, rename Lore → Quests" rested on there being no such data.)* |
+| Hosting | *(Changed by the DM 2026-11-28.)* Vercel, git-integrated, `pathPrefix: "/"`. The GitHub Pages workflow is retired. |
+| Deploy sync | *(Changed by the DM 2026-11-28.)* The `vault/` submodule is retired. The site reads only the vault exporter's JSON, committed under `data/`. `.github/workflows/sync-vault-export.yaml` refreshes it (daily, on manual dispatch, or on a `vault-updated` dispatch from the vault) and pushes to `main`; the DM can also run `yarn export` and commit. Site builds never check out the vault. |
+| Placeholder images | *(Superseded 2026-11-28.)* The exporter drops `PlaceholderImage.png`; an entity with no image gets a CSS fallback card. |
+| MDX bodies | *(Superseded 2026-11-28.)* No vault markdown is read at all. The only prose is the exporter's `summary`, `publicBody` (the note's `## Public` section), facts and revealed field values, rendered as plain text with `entity:` links turned into site links. |
 
 **Caveat (surface, don't fix here):** both repos are public on GitHub (Stackclash/5e-vault, Stackclash/5e-vault-site). DM notes, `5. Mechanics/`, and `6. Resources/` are world-readable at the repo level regardless of site filtering — the site protects players from casual browsing, not from GitHub.
 
-**Never publish:** `5. Mechanics/` (9,113 generated 5etools files) and `6. Resources/` (210 copyrighted sourcebook/module files). Prose wikilinks into them get reduced to plain text.
+**Never publish:** `5. Mechanics/` (9,113 generated 5etools files) and `6. Resources/` (210 copyrighted sourcebook/module files). Since 2026-11-28 the vault exporter enforces this (only revealed entities are exported; other wikilinks become plain text) and `gatsby/data-contract.test.ts` rejects raw vault syntax in `data/`.
 
 ---
 
@@ -84,3 +84,15 @@ Frontmatter-first, plus allowlisted body sections extracted into plain string fi
 - [x] **4.3 Triggers:** `workflow_dispatch` + `push: branches: [main]` + weekly `schedule` (picks up vault-content drift without site commits).
 - [ ] **4.4 First deploy + smoke test:** confirm repo Pages source = "GitHub Actions"; run the workflow; verify under the `/5e-vault-site/` prefix: home, one NPC, one location, one session, one quest page, images loading, 404 page.
 - [x] **4.5 README.md:** replace the stub with build/dev/deploy instructions, submodule notes, and the entity/extraction architecture summary (fix the `src/entity.config.ts` → `src/entity-config.ts` reference).
+
+## Phase 5 — Read the vault export, not the vault (DM decisions 2026-11-28)
+
+Plan: `openspec/changes/site-reads-vault-export/`.
+
+- [x] **5.1 Data:** `yarn export` (`scripts/export-vault.mjs`) runs the vault's `export.js` and replaces `data/hunt-for-vecna/` only when content changed (`meta.exportedAt` ignored). Export committed.
+- [x] **5.2 Pipeline:** one `export` filesystem source over `data/`; `onCreateNode` parses `entities.json` / `sessions.json` / `meta.json` into typed nodes (Npc, Plane, Region, Settlement, PointOfInterest, Shop, Quest, Faction, Item, Deity, Session, Campaign). `Entity` and `Location` interfaces; relationships, inverse relationships, parent/child places, facts → sessions, and images resolved by slug.
+- [x] **5.3 Pages:** NPC, location, quest/lore, session templates and list pages rebuilt on the export's fields; new `/lore` list; `entity:` links rendered as site links.
+- [x] **5.4 Removed:** `vault/` submodule, MDX plugins, `gatsby/extract.ts` + vault fixtures, `src/entity-config.ts`, quest status logic, campaign page, GitHub Pages workflow.
+- [x] **5.5 Automation:** `.github/workflows/sync-vault-export.yaml`.
+- [ ] **5.6 Go live:** push the vault's `v2` (local `846bb68099` is ahead of `origin/v2`) and merge it to the vault's `main`, or set the site repo variable `VAULT_REF=v2` meanwhile; run the sync workflow once by hand; optionally add the vault-side dispatch (README).
+

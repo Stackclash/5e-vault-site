@@ -1,204 +1,76 @@
 # 5e Vault Site
 
-Player-facing Gatsby 5 site built from an Obsidian D&D campaign vault.
+Player-facing Gatsby 5 compendium for a D&D campaign run from an Obsidian vault ([Stackclash/5e-vault](https://github.com/Stackclash/5e-vault)).
 
-This project reads markdown notes from the `vault/` git submodule and publishes only player-safe content (campaign overview, locations, NPCs the party has met, session recaps, and quests).
+The site never reads the vault. The vault's own site exporter decides what players know (`revealed`, `public_name`, `summary`, learned `facts`, `reveal` lists, journals with `publish: true`) and writes player-safe JSON; this repo commits that JSON under `data/` and builds from it.
 
-## Prerequisites
+## Setup
 
-- Node.js 20+
-- Yarn
-- Git with submodule support
+Node 22 (via mise) and Yarn 1.
 
-## First-time setup
+```bash
+yarn
+yarn dev      # http://localhost:8000, GraphiQL at /___graphql
+yarn build
+yarn serve
+yarn test
+yarn lint
+```
 
-1. Initialize/update the vault submodule:
+## Content: `data/`
 
-	 ```bash
-	 git submodule update --init vault
-	 ```
+`data/hunt-for-vecna/` is the exporter's output, unmodified:
 
-2. Install dependencies:
-
-	 ```bash
-	 yarn
-	 ```
-
-## Local development
-
-- Start dev server (also cleans Gatsby cache via predev):
-
-	```bash
-	yarn dev
-	```
-
-	Site: `http://localhost:8000`
-
-- Run production build:
-
-	```bash
-	yarn build
-	```
-
-- Serve production build locally:
-
-	```bash
-	yarn serve
-	```
-
-- Lint:
-
-	```bash
-	yarn lint
-	```
-
-- Tests:
-
-	```bash
-	yarn test
-	```
-
-## Deployment (GitHub Pages)
-
-This repo deploys as a GitHub Pages project site under `/5e-vault-site`.
-
-- `gatsby-config.ts` sets:
-	- `pathPrefix: "/5e-vault-site"`
-- Workflow: `.github/workflows/deploy.yaml`
-	- triggers on `workflow_dispatch`, `push` to `main`, and weekly schedule
-	- checks out submodules
-	- forces vault submodule to latest `origin/main` each build
-	- builds with `PREFIX_PATHS=true`
-
-If `Stackclash/5e-vault` ever becomes private, workflow checkout/submodule sync will require a PAT or deploy key.
-
-## Content model
-
-Entity classification lives in `src/entity-config.ts` (note the hyphen).
-
-Current entities:
-
-- Campaign
-- Party
-- Session
-- World
-- Region
-- Settlement
-- PointOfInterest
-- Shop
-- Npc
-- Quest
-
-### Note types & frontmatter fields
-
-Own-note fields are extracted in `gatsby/node/onCreateNode.ts`; cross-note relationships (wikilinks resolved against other notes) are resolved lazily in `gatsby/node/createResolvers.ts`. Every prose field is passed through `reduceWikilinks`/`cleanProse` (`gatsby/extract.ts`) before publishing.
-
-**Campaign** — `1. DM Toolkit/Campaigns/`, tag `campaign`
-
-| Field | Used for |
+| File | Contents |
 |---|---|
-| `public_premise` | Public-facing premise text (homepage hero) |
-| `world` (wikilink) | Resolves the linked World |
-| `party` (wikilink) | Resolves the linked Party |
+| `entities.json` | Every revealed entity: `slug, name, type, pronounced, summary, publicBody, facts[{text, session}], relationships[{type, target}], sessions[], images[], fields{}` |
+| `sessions.json` | Published journals: `number, slug, title, date, fcDate, fcEnd, summary, publicBody, entities[{role, target}]` |
+| `meta.json` | Campaign name, party, summary, latest session, export time |
+| `images/` | Entity images, named by public slug |
 
-Body is never rendered — the campaign bible stays DM-only.
+Links inside text are `[text](entity:<slug>)`; the build turns them into site links.
 
-**Party** — `3. The Party/Parties/`, tag `party`
+### Refreshing it
 
-No frontmatter is read directly. A Party's campaigns are found by reverse lookup: any Campaign whose `party` field points back to it.
+Automatically: `.github/workflows/sync-vault-export.yaml` runs daily, on manual dispatch, and on a `vault-updated` repository dispatch. It checks out the vault (branch from the repo variable `VAULT_REF`, default `main`), runs the exporter, runs `gatsby/data-contract.test.ts`, and pushes `data/` to `main` only if the export changed. Vercel deploys that push. A vault lint error stops the exporter, and a broken reference fails the contract test. In both cases nothing is committed and the live site stays as it was.
 
-**Session** — `1. DM Toolkit/Session Journals/`, tag `session-journal`
+By hand, with the vault checked out next to this repo:
 
-Filename `S<number> <Title>` (e.g. `S32 Into the Lion's Den`) is parsed for session number and title; frontmatter `session_number` overrides the parsed number if present.
+```bash
+VAULT_DIR=../5e-vault yarn export
+```
 
-| Field | Used for |
-|---|---|
-| `date` | Session date |
-| `summary` | Recap prose |
-| `party_present` | Array of character names, shown as tags |
-| `items` | Array of item names found |
-| `campaign` (wikilink) | Resolves the parent Campaign |
-| `location` / `locations` (wikilink(s)) | Resolves session Location(s) |
-| `npcs` (array of wikilinks) | Resolves NPCs met |
-| `quests` (array of wikilinks) | Resolves Quests touched |
+`meta.exportedAt` alone never counts as a change.
 
-**World, Region, Settlement, PointOfInterest, Shop** (`Location` interface)
+### Instant sync from the vault (optional)
 
-| Type | Vault path | Tags |
-|---|---|---|
-| World | `4. World Almanac/Worlds/` | `world` |
-| Region | `4. World Almanac/Regions/` | `location`, `region` |
-| Settlement | `4. World Almanac/Settlements/` | `location`, `settlement` |
-| PointOfInterest | `4. World Almanac/Places of Interest/` | `location`, `point-of-interest` |
-| Shop | `4. World Almanac/Shops/` | `location`, `shop` |
+To sync on every vault push instead of daily, add this workflow to the vault repo, with a secret `SITE_DISPATCH_TOKEN`: a fine-grained token for `Stackclash/5e-vault-site` with **Contents: read and write** (required by the dispatch API).
 
-Common fields:
+```yaml
+# 5e-vault: .github/workflows/notify-site.yaml
+name: Notify site
+on:
+  push:
+    branches: [main]
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${{ secrets.SITE_DISPATCH_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Stackclash/5e-vault-site/dispatches \
+            -d '{"event_type":"vault-updated"}'
+```
 
-| Field | Used for |
-|---|---|
-| `summary` | Short description |
-| `images` | Array of vault-relative image paths; first entry resolves to the page's hero image |
-| `location` (wikilink) | Parent Location, builds the location hierarchy |
-| Body `Overview` callout | Long-form overview prose |
-| Body `## History` section | History prose |
+## Pipeline
 
-Type-specific fields: Settlement adds `population` (number) and `government` (string); Region adds `terrain` (string) and `climate` (string).
+1. `gatsby-source-filesystem` sources `data/` as the `export` instance (JSON and images).
+2. `gatsby/node/onCreateNode.ts` parses the three JSON files and creates typed nodes through `gatsby/export.ts`: Npc; Plane, Region, Settlement, PointOfInterest, Shop (the `Location` interface); Quest; Faction, Item, Deity; Session; Campaign. All entity types implement `Entity`. `entity:` links are rewritten to routes here.
+3. `gatsby/node/createSchemaCustomization.ts` defines the schema; `gatsby/node/createResolvers.ts` resolves relationships (both directions), parent and child places, fact sessions, appearances and images by slug.
+4. `gatsby/node/createPages.ts` creates `/npcs/`, `/locations/`, `/quests/`, `/lore/` and `/sessions/` detail pages. Routes per type live in `src/lib/entity-types.ts`.
 
-**Npc** — `4. World Almanac/NPCs/`, tag `npc`
+## Deploy
 
-Visibility rule: an NPC is only published if `partyRelationships` is a non-empty map — this is the sole "has the party met this NPC" signal. Body is never read, so `## Secrets`/`## DM Notes` stay unpublished by construction.
-
-| Field | Used for |
-|---|---|
-| `partyRelationships` | Map of party name → relationship label; shown as "Party Relationship" and drives the visibility filter |
-| `race`, `gender`, `age`, `alignment`, `condition` | Quick-facts panel |
-| `occupation` | Array, joined for display |
-| `aliases` | Array, shown as "Also Known As" |
-| `personality`, `ideal`, `bond`, `flaw`, `goals`, `likes`, `dislikes` | Character trait cards |
-| `player_impression` | "What the Party Knows" trait card |
-| `images` | Array of vault-relative image paths; first entry resolves to the portrait |
-| `location` (wikilink) | Resolves where the NPC is found |
-
-**Quest** — `3. The Party/Quests/`, tag `quest`
-
-| Field | Used for |
-|---|---|
-| `description` | Full quest text |
-| `player_summary` | Short summary shown in the page header and preview cards |
-| `world` (wikilink) | Resolves the parent World (also used to derive related Campaigns) |
-| `active`, `completed` | Maps of party name → boolean, combined into per-party status badges |
-| `steps` | Array of `{ text, completed: { partyName: boolean } }`, rendered as an objectives checklist |
-| `npcs` | Array of `{ name, description }`, rendered as related-NPC cards |
-
-## Extraction architecture
-
-Build pipeline summary:
-
-1. `gatsby-source-filesystem` sources selected vault folders.
-2. `gatsby-plugin-mdx` creates Mdx nodes from vault notes.
-3. `gatsby/node/onCreateNode.ts` classifies each note and creates typed child nodes.
-4. `gatsby/extract.ts` allowlists and cleans player-safe text:
-	 - wikilinks reduced to plain text
-	 - Obsidian/Meta Bind/Dataview scaffolding stripped
-	 - selected sections/callouts extracted
-5. `gatsby/node/createSchemaCustomization.ts` defines schema.
-6. `gatsby/node/createResolvers.ts` resolves relationships and image files lazily.
-7. `gatsby/node/createPages.ts` creates list/detail pages using safe extracted fields.
-
-Safety rules:
-
-- Never publish `vault/5. Mechanics` or `vault/6. Resources` content directly.
-- NPC visibility is restricted to notes with non-empty `partyRelationships`.
-- Campaign bible body is not rendered.
-- MDX note bodies are not rendered as site pages.
-
-## Useful paths
-
-- `gatsby/extract.ts`
-- `gatsby/node/onCreateNode.ts`
-- `gatsby/node/createResolvers.ts`
-- `gatsby/node/createPages.ts`
-- `src/entity-config.ts`
-- `src/templates/`
-
-
+Vercel, git-integrated, deploying `main` with `yarn build` → `public/`.

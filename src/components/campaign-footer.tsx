@@ -10,6 +10,7 @@ const footerLinks = [
   { label: "NPCs", href: "/npcs" },
   { label: "Sessions", href: "/sessions" },
   { label: "Quests", href: "/quests" },
+  { label: "Lore", href: "/lore" },
 ];
 
 export function CampaignFooter({ title }: CampaignFooterProps) {

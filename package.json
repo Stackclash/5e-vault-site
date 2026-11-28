@@ -11,7 +11,8 @@
     "clean": "gatsby clean",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
-    "test": "vitest run"
+    "test": "vitest run",
+    "export": "node scripts/export-vault.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",
@@ -44,10 +45,8 @@
     "clsx": "^2.1.1",
     "gatsby": "^5.13.0",
     "gatsby-plugin-image": "^3.16.0",
-    "gatsby-plugin-mdx": "^5.16.0",
     "gatsby-plugin-postcss": "^6.13.0",
     "gatsby-plugin-sharp": "^5.16.0",
-    "gatsby-remark-obsidian": "^0.5.0",
     "gatsby-source-filesystem": "^5.13.0",
     "gatsby-transformer-sharp": "^5.16.0",
     "lucide-react": "^0.469.0",
@@ -57,7 +56,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@mdx-js/react": "^3.1.1",
     "@tailwindcss/postcss": "^4.2.0",
     "@types/node": "^25.3.2",
     "@types/react": "^18.2.0",

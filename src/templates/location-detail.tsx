@@ -1,33 +1,20 @@
 import React from "react";
 import { graphql, Link, PageProps } from "gatsby";
-import { MapPin, User, Landmark } from "lucide-react";
+import { MapPin, Landmark } from "lucide-react";
 import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
 import { EntityImage } from "../components/entity-image";
-import { locationTypeLabel } from "../lib/labels";
-
-function Prose({ heading, text }: { heading: string; text?: string | null }) {
-  if (!text) return null;
-  return (
-    <div className="mb-10">
-      <h2 className="mb-4 font-serif text-2xl font-bold tracking-wide text-foreground">{heading}</h2>
-      <div className="max-w-3xl whitespace-pre-line leading-relaxed text-muted-foreground">{text}</div>
-    </div>
-  );
-}
+import { Details, EntitySections, Section, type EntitySectionsData } from "../components/entity-sections";
+import { entityLabel } from "../lib/entity-types";
+import { stripLinks } from "../lib/entity-text";
 
 export default function LocationDetail({ data }: PageProps<Queries.LocationDetailQuery>) {
   const location = data.location;
   if (!location) return null;
 
-  const typeLabel = locationTypeLabel(location.internal.type);
-  const children = (location.childrenLocations ?? []).filter(Boolean);
+  const children = location.childrenLocations;
   const parent = location.parentLocation;
-  const npcsHere = (data.npcs?.nodes ?? []).filter(
-    (npc) => npc.location?.slug === location.slug,
-  );
-
   const breadcrumbs = [{ label: "Locations", href: "/locations" }];
   if (parent) breadcrumbs.push({ label: parent.name, href: `/locations/${parent.slug}` });
 
@@ -35,95 +22,70 @@ export default function LocationDetail({ data }: PageProps<Queries.LocationDetai
     <Layout title="Locations">
       <PageHeader
         breadcrumbs={breadcrumbs}
-        subtitle={typeLabel}
+        subtitle={entityLabel(location.entityType)}
         title={location.name}
         icon={MapPin}
         description={location.summary ?? undefined}
       />
 
       <section className="mx-auto max-w-7xl px-6 pb-24">
-        {(location.image || location.overview || location.history) && (
-          <div className="mb-12 grid gap-10 md:grid-cols-[1fr_minmax(0,360px)]">
-            <div>
-              <Prose heading="Overview" text={location.overview} />
-              <Prose heading="History" text={location.history} />
-            </div>
-            <div className="order-first h-fit overflow-hidden rounded-lg border border-border/50 md:order-last">
-              <div className="aspect-[4/3]">
+        <div className="grid gap-10 md:grid-cols-[1fr_minmax(0,360px)]">
+          <div>
+            <EntitySections data={location as unknown as EntitySectionsData} skipRelationshipTypes={["location"]} />
+
+            {children.length > 0 && (
+              <Section title="Places Within" icon={Landmark}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {children.map((child) => (
+                    <Link
+                      key={child.slug}
+                      to={`/locations/${child.slug}`}
+                      className="group rounded-lg border border-border/50 bg-card p-5 transition-colors hover:border-primary/30"
+                    >
+                      <p className="mb-1 text-xs tracking-wider uppercase text-muted-foreground">
+                        {entityLabel(child.entityType)}
+                      </p>
+                      <h3 className="font-serif text-lg font-bold tracking-wide text-foreground">{child.name}</h3>
+                    </Link>
+                  ))}
+                </div>
+              </Section>
+            )}
+          </div>
+
+          <div className="order-first flex h-fit flex-col gap-6 md:order-last">
+            {location.image && (
+              <div className="aspect-[4/3] overflow-hidden rounded-lg border border-border/50">
                 <EntityImage image={location.image} alt={location.name} icon={MapPin} />
               </div>
-            </div>
+            )}
+            {location.pronounced && (
+              <div className="rounded-lg border border-primary/30 bg-primary/10 px-4 py-3 text-center">
+                <p className="text-xs tracking-widest uppercase text-primary/80">Pronounced</p>
+                <p className="font-serif text-lg text-primary">{location.pronounced}</p>
+              </div>
+            )}
+            <Details details={location.details} />
           </div>
-        )}
-
-        {/* Sub-locations */}
-        {children.length > 0 && (
-          <div className="mb-16">
-            <h2 className="mb-6 font-serif text-2xl font-bold tracking-wide text-foreground">
-              Places Within
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {children.map((child) => (
-                <Link
-                  key={child!.slug}
-                  to={`/locations/${child!.slug}`}
-                  className="group rounded-lg border border-border/50 bg-card p-5 transition-colors hover:border-primary/30"
-                >
-                  <p className="mb-1 flex items-center gap-1.5 text-xs tracking-wider uppercase text-muted-foreground">
-                    <Landmark className="h-3 w-3" />
-                    {locationTypeLabel(child!.internal.type)}
-                  </p>
-                  <h3 className="font-serif text-lg font-bold tracking-wide text-foreground">
-                    {child!.name}
-                  </h3>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* NPCs at this location */}
-        {npcsHere.length > 0 && (
-          <div>
-            <h2 className="mb-6 font-serif text-2xl font-bold tracking-wide text-foreground">
-              Notable Figures
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {npcsHere.map((npc) => (
-                <Link
-                  key={npc.slug}
-                  to={`/npcs/${npc.slug}`}
-                  className="group flex items-center gap-2 rounded-lg border border-border/50 bg-card p-5 transition-colors hover:border-primary/30"
-                >
-                  <User className="h-4 w-4 text-primary/60" />
-                  <h3 className="font-serif text-lg font-bold tracking-wide text-foreground">
-                    {npc.name}
-                  </h3>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        </div>
       </section>
     </Layout>
   );
 }
 
 export function Head({ data }: PageProps<Queries.LocationDetailQuery>) {
-  return <Seo title={data.location?.name} />;
+  const summary = data.location?.summary;
+  return <Seo title={data.location?.name} description={summary ? stripLinks(summary) : undefined} />;
 }
 
 export const query = graphql`
   query LocationDetail($id: String!) {
     location(id: { eq: $id }) {
       name
-      slug
+      entityType
       summary
-      overview
-      history
-      internal {
-        type
-      }
+      pronounced
+      ...EntitySectionsFields
       parentLocation {
         name
         slug
@@ -131,22 +93,11 @@ export const query = graphql`
       childrenLocations {
         name
         slug
-        internal {
-          type
-        }
+        entityType
       }
       image {
         childImageSharp {
           gatsbyImageData(width: 720, aspectRatio: 1.333, placeholder: BLURRED)
-        }
-      }
-    }
-    npcs: allNpc {
-      nodes {
-        name
-        slug
-        location {
-          slug
         }
       }
     }

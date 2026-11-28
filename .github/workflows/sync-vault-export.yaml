@@ -1,0 +1,78 @@
+name: Sync vault export
+
+# Refreshes data/ from the vault's site exporter and pushes it to main; Vercel deploys that push.
+# Nothing is committed if the vault lint fails (the exporter refuses to run), if the contract
+# test fails, or if the export is unchanged.
+on:
+  workflow_dispatch:
+  # Sent by the vault repo on push (optional; needs a token there, see README).
+  repository_dispatch:
+    types: [vault-updated]
+  schedule:
+    - cron: "0 9 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-vault-export
+  cancel-in-progress: false
+
+env:
+  # Vault branch to export from. Override with the repository variable VAULT_REF.
+  VAULT_REF: ${{ vars.VAULT_REF || 'main' }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check out vault
+        uses: actions/checkout@v4
+        with:
+          repository: Stackclash/5e-vault
+          ref: ${{ env.VAULT_REF }}
+          path: .vault
+          fetch-depth: 1
+          # The vault is public. If it goes private, add a token with read access here.
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: yarn
+
+      - name: Install vault exporter dependencies
+        working-directory: .vault
+        run: npm ci --no-audit --no-fund
+
+      - name: Export
+        id: export
+        env:
+          VAULT_DIR: ${{ github.workspace }}/.vault
+        run: |
+          result=$(node scripts/export-vault.mjs | tail -n 1)
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          echo "Export $result (vault ${VAULT_REF} @ $(git -C .vault rev-parse --short HEAD))"
+
+      - name: Install site dependencies
+        if: steps.export.outputs.result == 'changed'
+        run: yarn install --frozen-lockfile
+
+      - name: Contract test
+        if: steps.export.outputs.result == 'changed'
+        run: yarn vitest run gatsby/data-contract.test.ts
+
+      - name: Commit and push
+        if: steps.export.outputs.result == 'changed'
+        run: |
+          vault_sha=$(git -C .vault rev-parse --short HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "chore(data): sync vault export (5e-vault ${VAULT_REF}@${vault_sha})"
+          git push origin HEAD:main
