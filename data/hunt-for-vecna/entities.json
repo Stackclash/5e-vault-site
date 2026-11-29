@@ -686,6 +686,123 @@
     "fields": {}
   },
   {
+    "slug": "faerah-duskrane",
+    "name": "Faerah Duskrane",
+    "type": "player",
+    "pronounced": "",
+    "summary": "",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Faerah is a servant of Eilistraee.",
+        "session": "curse-of-strahd-s14-secrets-of-the-tower"
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      "curse-of-strahd-s1-welcome-to-barovia",
+      "curse-of-strahd-s2-secrets-in-the-dark",
+      "curse-of-strahd-s3-the-look-of-desperation",
+      "curse-of-strahd-s4-knowing-the-road",
+      "curse-of-strahd-s5-never-trust-a-hunter",
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s9-the-mob-of-vallaki",
+      "curse-of-strahd-s10-finding-victor",
+      "curse-of-strahd-s11-deal-with-the-devil",
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves",
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s17-secrets-long-dead",
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s19-temple-of-darkness",
+      "curse-of-strahd-s20-escape-the-darkness",
+      "curse-of-strahd-s21-crossing-the-bridge",
+      "curse-of-strahd-s22-ghostly-past",
+      "curse-of-strahd-s23-thieves-in-the-bog",
+      "curse-of-strahd-s24-secret-allies",
+      "curse-of-strahd-s25-the-calm-before-the-storm",
+      "curse-of-strahd-s26-shopping-day",
+      "curse-of-strahd-s27-trip-to-the-winery",
+      "curse-of-strahd-s28-the-siege-on-the-winery",
+      "curse-of-strahd-s29-yester-hill-ritual",
+      "curse-of-strahd-s30-second-gem-found",
+      "curse-of-strahd-s31-preparing-for-the-end",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia",
+      "hunt-for-vecna-s1-the-forgotten-man-of-thornmere",
+      "hunt-for-vecna-s2-the-big-city",
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s4-into-the-kidnappers-den",
+      "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s7-the-warehouse-raid",
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s12-duskferry",
+      "hunt-for-vecna-s13-beneath-greyfen-hollow",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark",
+      "hunt-for-vecna-s15-willed-into-being"
+    ],
+    "images": [],
+    "fields": {
+      "active": true,
+      "race": "Elf Drow",
+      "classes": [
+        {
+          "name": "Rogue",
+          "subclass": "Rogue Swashbuckler (XGE)",
+          "level": 11
+        }
+      ],
+      "level": 11,
+      "alignment": "Chaotic Good",
+      "image": "https://www.dndbeyond.com/avatars/36048/643/1581111423-105635812.jpeg?width=150&height=150&fit=crop&quality=95&auto=webp",
+      "url": "https://dndbeyond.com/characters/105635812",
+      "description": {
+        "gender": "Female",
+        "age": 88,
+        "hair": "Silver",
+        "eyes": "Lavender",
+        "skin": "Grey-blue",
+        "height": "5'4",
+        "weight": null,
+        "size": "Medium"
+      },
+      "ac": 18,
+      "hp": 79,
+      "speed": 30,
+      "passives": {
+        "perception": 15,
+        "investigation": 10,
+        "insight": 11
+      },
+      "proficiencies": {
+        "armor": [
+          "Light Armor"
+        ],
+        "weapons": [
+          "Simple Weapons"
+        ],
+        "tools": [
+          "Thieves' Tools"
+        ],
+        "languages": [
+          "Common",
+          "Elvish",
+          "Thieves’ Cant",
+          "Undercommon"
+        ]
+      }
+    }
+  },
+  {
     "slug": "ferrymens-guild",
     "name": "Ferrymen's Guild",
     "type": "faction",
@@ -1008,7 +1125,12 @@
         "session": "hunt-for-vecna-s15-willed-into-being"
       }
     ],
-    "relationships": [],
+    "relationships": [
+      {
+        "type": "friend",
+        "target": "yevelda-ovak"
+      }
+    ],
     "sessions": [
       "curse-of-strahd-s9-the-mob-of-vallaki",
       "curse-of-strahd-s12-sanctuary",
@@ -1296,6 +1418,105 @@
     }
   },
   {
+    "slug": "marin",
+    "name": "Marin",
+    "type": "player",
+    "pronounced": "",
+    "summary": "",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      "curse-of-strahd-s1-welcome-to-barovia",
+      "curse-of-strahd-s2-secrets-in-the-dark",
+      "curse-of-strahd-s3-the-look-of-desperation",
+      "curse-of-strahd-s4-knowing-the-road",
+      "curse-of-strahd-s5-never-trust-a-hunter",
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s9-the-mob-of-vallaki",
+      "curse-of-strahd-s10-finding-victor",
+      "curse-of-strahd-s11-deal-with-the-devil",
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves",
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s17-secrets-long-dead",
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s19-temple-of-darkness",
+      "curse-of-strahd-s20-escape-the-darkness",
+      "curse-of-strahd-s21-crossing-the-bridge",
+      "curse-of-strahd-s22-ghostly-past",
+      "curse-of-strahd-s23-thieves-in-the-bog",
+      "curse-of-strahd-s24-secret-allies",
+      "curse-of-strahd-s25-the-calm-before-the-storm",
+      "curse-of-strahd-s26-shopping-day",
+      "curse-of-strahd-s27-trip-to-the-winery",
+      "curse-of-strahd-s28-the-siege-on-the-winery",
+      "curse-of-strahd-s29-yester-hill-ritual",
+      "curse-of-strahd-s30-second-gem-found",
+      "curse-of-strahd-s31-preparing-for-the-end",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia"
+    ],
+    "images": [],
+    "fields": {
+      "active": false,
+      "race": "Half Elf",
+      "classes": [
+        {
+          "name": "Warlock",
+          "subclass": "Warlock The Hexblade (XGE)",
+          "level": 10
+        }
+      ],
+      "level": 10,
+      "alignment": "Chaotic Neutral",
+      "image": "https://www.dndbeyond.com/avatars/53614/533/1581111423-103873194.jpeg?width=150&height=150&fit=crop&quality=95&auto=webp",
+      "url": "https://dndbeyond.com/characters/103873194",
+      "description": {
+        "gender": "",
+        "age": null,
+        "hair": "",
+        "eyes": "",
+        "skin": "",
+        "height": "",
+        "weight": null,
+        "size": "Medium"
+      },
+      "ac": 19,
+      "hp": 75,
+      "speed": 30,
+      "passives": {
+        "perception": 11,
+        "investigation": 10,
+        "insight": 15
+      },
+      "proficiencies": {
+        "armor": [
+          "Light Armor",
+          "Medium Armor",
+          "Shields"
+        ],
+        "weapons": [
+          "Simple Weapons",
+          "Martial Weapons"
+        ],
+        "tools": [],
+        "languages": [
+          "Common",
+          "Elvish",
+          "Celestial",
+          "Draconic",
+          "Goblin"
+        ]
+      }
+    }
+  },
+  {
     "slug": "marrow",
     "name": "Marrow",
     "type": "npc",
@@ -1321,6 +1542,10 @@
       }
     ],
     "relationships": [
+      {
+        "type": "enemy",
+        "target": "faerah-duskrane"
+      },
       {
         "type": "leader",
         "target": "silent-ascendency"
@@ -1627,6 +1852,131 @@
     "fields": {}
   },
   {
+    "slug": "redgrave",
+    "name": "Redgrave",
+    "type": "player",
+    "pronounced": "",
+    "summary": "",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Redgrave carries the soul of a member of the Order of the Silver Dragon.",
+        "session": "curse-of-strahd-s16-dark-castle-in-the-storm"
+      },
+      {
+        "text": "In Limbo, Gond answered Redgrave's prayer and told him that in that realm anything is possible if he exerts his will.",
+        "session": "hunt-for-vecna-s15-willed-into-being"
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      "curse-of-strahd-s1-welcome-to-barovia",
+      "curse-of-strahd-s2-secrets-in-the-dark",
+      "curse-of-strahd-s3-the-look-of-desperation",
+      "curse-of-strahd-s4-knowing-the-road",
+      "curse-of-strahd-s5-never-trust-a-hunter",
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s9-the-mob-of-vallaki",
+      "curse-of-strahd-s10-finding-victor",
+      "curse-of-strahd-s11-deal-with-the-devil",
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves",
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s17-secrets-long-dead",
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s19-temple-of-darkness",
+      "curse-of-strahd-s20-escape-the-darkness",
+      "curse-of-strahd-s21-crossing-the-bridge",
+      "curse-of-strahd-s22-ghostly-past",
+      "curse-of-strahd-s23-thieves-in-the-bog",
+      "curse-of-strahd-s24-secret-allies",
+      "curse-of-strahd-s25-the-calm-before-the-storm",
+      "curse-of-strahd-s26-shopping-day",
+      "curse-of-strahd-s27-trip-to-the-winery",
+      "curse-of-strahd-s28-the-siege-on-the-winery",
+      "curse-of-strahd-s29-yester-hill-ritual",
+      "curse-of-strahd-s30-second-gem-found",
+      "curse-of-strahd-s31-preparing-for-the-end",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia",
+      "hunt-for-vecna-s1-the-forgotten-man-of-thornmere",
+      "hunt-for-vecna-s2-the-big-city",
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s4-into-the-kidnappers-den",
+      "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s7-the-warehouse-raid",
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s12-duskferry",
+      "hunt-for-vecna-s13-beneath-greyfen-hollow",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark",
+      "hunt-for-vecna-s15-willed-into-being"
+    ],
+    "images": [],
+    "fields": {
+      "active": true,
+      "race": "Warforged Envoy",
+      "classes": [
+        {
+          "name": "Cleric",
+          "subclass": "Forge Domain",
+          "level": 11
+        }
+      ],
+      "level": 11,
+      "alignment": "Neutral Good",
+      "image": "https://www.dndbeyond.com/avatars/10846/680/1581111423-29682199.jpeg?width=150&height=150&fit=crop&quality=95&auto=webp",
+      "url": "https://dndbeyond.com/characters/29682199",
+      "description": {
+        "gender": "",
+        "age": null,
+        "hair": "",
+        "eyes": "Emeralds",
+        "skin": "Metallic with gold engraving",
+        "height": "6'5\"",
+        "weight": 300,
+        "size": "Medium"
+      },
+      "ac": 25,
+      "hp": 80,
+      "speed": 30,
+      "passives": {
+        "perception": 19,
+        "investigation": 10,
+        "insight": 19
+      },
+      "proficiencies": {
+        "armor": [
+          "Light Armor",
+          "Medium Armor",
+          "Shields",
+          "Heavy Armor"
+        ],
+        "weapons": [
+          "Simple Weapons"
+        ],
+        "tools": [
+          "Mason's Tools",
+          "Smith's Tools",
+          "Tinker's Tools"
+        ],
+        "languages": [
+          "Common",
+          "Draconic",
+          "Elvish"
+        ]
+      }
+    }
+  },
+  {
     "slug": "rictavio",
     "name": "Rictavio",
     "type": "npc",
@@ -1650,6 +2000,81 @@
       "images/rictavio-1.webp"
     ],
     "fields": {}
+  },
+  {
+    "slug": "roark-battleborn",
+    "name": "Roark Battleborn",
+    "type": "player",
+    "pronounced": "",
+    "summary": "",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      "hunt-for-vecna-s2-the-big-city",
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s4-into-the-kidnappers-den",
+      "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s7-the-warehouse-raid",
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s12-duskferry",
+      "hunt-for-vecna-s13-beneath-greyfen-hollow",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark",
+      "hunt-for-vecna-s15-willed-into-being"
+    ],
+    "images": [],
+    "fields": {
+      "active": true,
+      "race": "Human",
+      "classes": [
+        {
+          "name": "Barbarian",
+          "subclass": "Path of the Berserker",
+          "level": 10
+        }
+      ],
+      "level": 10,
+      "image": "https://www.dndbeyond.com/avatars/17/230/636377844267563561.jpeg?width=150&height=150&fit=crop&quality=95&auto=webp",
+      "url": "https://dndbeyond.com/characters/146541185",
+      "description": {
+        "gender": null,
+        "age": null,
+        "hair": null,
+        "eyes": null,
+        "skin": null,
+        "height": null,
+        "weight": null,
+        "size": ""
+      },
+      "ac": 15,
+      "hp": 137,
+      "speed": 30,
+      "passives": {
+        "perception": 14,
+        "investigation": 10,
+        "insight": 10
+      },
+      "proficiencies": {
+        "armor": [
+          "Light Armor",
+          "Medium Armor",
+          "Shields"
+        ],
+        "weapons": [
+          "Simple Weapons",
+          "Martial Weapons"
+        ],
+        "tools": [],
+        "languages": [
+          "Common",
+          "Giant"
+        ]
+      }
+    }
   },
   {
     "slug": "rose",
@@ -1734,6 +2159,108 @@
     ],
     "images": [],
     "fields": {}
+  },
+  {
+    "slug": "seluvis-felomelorn",
+    "name": "Seluvis Felo'melorn",
+    "type": "player",
+    "pronounced": "",
+    "summary": "",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      "curse-of-strahd-s1-welcome-to-barovia",
+      "curse-of-strahd-s2-secrets-in-the-dark",
+      "curse-of-strahd-s3-the-look-of-desperation",
+      "curse-of-strahd-s4-knowing-the-road",
+      "curse-of-strahd-s5-never-trust-a-hunter",
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s9-the-mob-of-vallaki",
+      "curse-of-strahd-s10-finding-victor",
+      "curse-of-strahd-s11-deal-with-the-devil",
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves",
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s17-secrets-long-dead",
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s19-temple-of-darkness",
+      "curse-of-strahd-s20-escape-the-darkness",
+      "curse-of-strahd-s21-crossing-the-bridge",
+      "curse-of-strahd-s22-ghostly-past",
+      "curse-of-strahd-s23-thieves-in-the-bog",
+      "curse-of-strahd-s24-secret-allies",
+      "curse-of-strahd-s25-the-calm-before-the-storm",
+      "curse-of-strahd-s26-shopping-day",
+      "curse-of-strahd-s27-trip-to-the-winery",
+      "curse-of-strahd-s28-the-siege-on-the-winery",
+      "curse-of-strahd-s29-yester-hill-ritual",
+      "curse-of-strahd-s30-second-gem-found",
+      "curse-of-strahd-s31-preparing-for-the-end",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia"
+    ],
+    "images": [],
+    "fields": {
+      "active": false,
+      "race": "Elf High",
+      "classes": [
+        {
+          "name": "Artificer (TCE)",
+          "subclass": "Artificer Armorer (TCE)",
+          "level": 10
+        }
+      ],
+      "level": 10,
+      "image": "https://www.dndbeyond.com/avatars/35471/817/1581111423-103214475.jpeg?width=150&height=150&fit=crop&quality=95&auto=webp",
+      "url": "https://dndbeyond.com/characters/103214475",
+      "description": {
+        "gender": null,
+        "age": null,
+        "hair": null,
+        "eyes": null,
+        "skin": null,
+        "height": null,
+        "weight": null,
+        "size": "Medium"
+      },
+      "ac": 24,
+      "hp": 73,
+      "speed": 30,
+      "passives": {
+        "perception": 15,
+        "investigation": 19,
+        "insight": 15
+      },
+      "proficiencies": {
+        "armor": [
+          "Light Armor",
+          "Medium Armor",
+          "Shields",
+          "Heavy Armor"
+        ],
+        "weapons": [
+          "Simple Weapons"
+        ],
+        "tools": [
+          "Thieves' Tools",
+          "Tinker's Tools",
+          "Smith's Tools",
+          "Cartographer's Tools"
+        ],
+        "languages": [
+          "Common",
+          "Elvish",
+          "Dwarvish",
+          "Halfling"
+        ]
+      }
+    }
   },
   {
     "slug": "silent-ascendency",
@@ -2687,6 +3214,78 @@
     "fields": {}
   },
   {
+    "slug": "wisp",
+    "name": "Wisp",
+    "type": "player",
+    "pronounced": "",
+    "summary": "",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      "hunt-for-vecna-s2-the-big-city",
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s4-into-the-kidnappers-den",
+      "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s7-the-warehouse-raid",
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s12-duskferry",
+      "hunt-for-vecna-s13-beneath-greyfen-hollow",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark",
+      "hunt-for-vecna-s15-willed-into-being"
+    ],
+    "images": [],
+    "fields": {
+      "active": true,
+      "race": "Awakened Cat",
+      "classes": [
+        {
+          "name": "Wizard",
+          "subclass": "Wizard School Of Illusion",
+          "level": 11
+        }
+      ],
+      "level": 11,
+      "alignment": "Chaotic Neutral",
+      "image": "https://www.dndbeyond.com/avatars/54009/264/1581111423-28108973.jpeg?width=150&height=150&fit=crop&quality=95&auto=webp",
+      "url": "https://dndbeyond.com/characters/28108973",
+      "description": {
+        "gender": "Male",
+        "age": 5,
+        "hair": "Dark Grey",
+        "eyes": "Green Eyes",
+        "skin": "",
+        "height": "",
+        "weight": 8,
+        "size": ""
+      },
+      "ac": 15,
+      "hp": 46,
+      "speed": 35,
+      "passives": {
+        "perception": 12,
+        "investigation": 18,
+        "insight": 12
+      },
+      "proficiencies": {
+        "armor": [],
+        "weapons": [],
+        "tools": [],
+        "languages": [
+          "Gnomish",
+          "Elvish",
+          "Dwarvish",
+          "Celestial",
+          "Goblin"
+        ]
+      }
+    }
+  },
+  {
     "slug": "wizard-of-wines-gems",
     "name": "Wizard of Wines Gems",
     "type": "story-item",
@@ -2763,6 +3362,124 @@
     ],
     "images": [],
     "fields": {}
+  },
+  {
+    "slug": "yevelda-ovak",
+    "name": "Yevelda Ovak",
+    "type": "player",
+    "pronounced": "",
+    "summary": "",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Yevelda's parents died defending Barovia.",
+        "session": "curse-of-strahd-s29-yester-hill-ritual"
+      }
+    ],
+    "relationships": [],
+    "sessions": [
+      "curse-of-strahd-s1-welcome-to-barovia",
+      "curse-of-strahd-s2-secrets-in-the-dark",
+      "curse-of-strahd-s3-the-look-of-desperation",
+      "curse-of-strahd-s4-knowing-the-road",
+      "curse-of-strahd-s5-never-trust-a-hunter",
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s9-the-mob-of-vallaki",
+      "curse-of-strahd-s10-finding-victor",
+      "curse-of-strahd-s11-deal-with-the-devil",
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves",
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s17-secrets-long-dead",
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s19-temple-of-darkness",
+      "curse-of-strahd-s20-escape-the-darkness",
+      "curse-of-strahd-s21-crossing-the-bridge",
+      "curse-of-strahd-s22-ghostly-past",
+      "curse-of-strahd-s23-thieves-in-the-bog",
+      "curse-of-strahd-s24-secret-allies",
+      "curse-of-strahd-s25-the-calm-before-the-storm",
+      "curse-of-strahd-s26-shopping-day",
+      "curse-of-strahd-s27-trip-to-the-winery",
+      "curse-of-strahd-s28-the-siege-on-the-winery",
+      "curse-of-strahd-s29-yester-hill-ritual",
+      "curse-of-strahd-s30-second-gem-found",
+      "curse-of-strahd-s31-preparing-for-the-end",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia",
+      "hunt-for-vecna-s1-the-forgotten-man-of-thornmere",
+      "hunt-for-vecna-s2-the-big-city",
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s4-into-the-kidnappers-den",
+      "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s7-the-warehouse-raid",
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s12-duskferry",
+      "hunt-for-vecna-s13-beneath-greyfen-hollow",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark",
+      "hunt-for-vecna-s15-willed-into-being"
+    ],
+    "images": [],
+    "fields": {
+      "active": true,
+      "race": "Human",
+      "classes": [
+        {
+          "name": "Barbarian",
+          "subclass": "Barbarian Path Of The Totem Warrior",
+          "level": 10
+        }
+      ],
+      "level": 10,
+      "alignment": "\"Chaotic Neutral\"",
+      "image": "https://www.dndbeyond.com/avatars/17/342/636377874944041516.jpeg?width=150&height=150&fit=crop&quality=95&auto=webp",
+      "url": "https://dndbeyond.com/characters/103814449",
+      "description": {
+        "gender": "FEMALE",
+        "age": null,
+        "hair": null,
+        "eyes": null,
+        "skin": null,
+        "height": "6’4",
+        "weight": 275,
+        "size": ""
+      },
+      "ac": 15,
+      "hp": 92,
+      "speed": 30,
+      "passives": {
+        "perception": 15,
+        "investigation": 10,
+        "insight": 11
+      },
+      "proficiencies": {
+        "armor": [
+          "Light Armor",
+          "Medium Armor",
+          "Shields"
+        ],
+        "weapons": [
+          "Simple Weapons",
+          "Martial Weapons",
+          "Improvised Weapons"
+        ],
+        "tools": [],
+        "languages": [
+          "Common",
+          "Infernal",
+          "Abyssal"
+        ]
+      }
+    }
   },
   {
     "slug": "yevgeni-krushkin",

@@ -23,6 +23,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
         "role": "visited",
         "target": "village-of-barovia"
       },
@@ -52,6 +72,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
         "role": "visited",
         "target": "village-of-barovia"
       },
@@ -72,6 +112,26 @@
     "summary": "In a dramatic showdown within the Death House, the party clashed with the vengeful ghosts of Carl and Elisabeth, the previous owners, amidst a room filled with poisonous smoke. Yevelda Ovak found herself possessed by Elisabeth, but Redgrave's divine power expelled the spirit, sending Elisabeth fleeing. Desperation set in as the walls seemed to close in, leading Yevelda to break through a bricked-up window. Amidst the chaos, Carl effectively kills Marin, but Seluvis Felo'melorn and Yevelda managed to escape with her lifeless body through the shattered window. Marin's consciousness drifting through a lightless void hears whispers, promising renewed life if she accepts the entity's power. Shortly after Marin is revived, but somehow forever changed. As the party fled, Carl's enraged screeches echoed behind them as the window mysteriously healed and sealed up. Seeking respite, they made their way to a local store where Marin purchased a dagger, then found refuge in a tavern. While Marin rested, Ismark Kolyanovich approached Redgrave and Faerah Duskrane with a plea for help in escorting his sister, Ireena Kolyana, to Vallaki. The party gathered and ventured to the Burgomaster’s mansion, where Ireena revealed her dire situation: Strahd Von Zarovich sought her and had already bitten her twice. However, she insisted on burying her adoptive father before leaving. At the church, the party met the distraught Father Donovich and heard unsettling screams from the basement, which Donovich nervously attributed to his son. Though the burial was set for sundown, the party's urgency convinced Ireena to depart early, setting the stage for their perilous journey to Vallaki.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
       {
         "role": "visited",
         "target": "village-of-barovia"
@@ -114,6 +174,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "tser-pool"
       },
@@ -139,6 +219,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "vallaki"
       },
@@ -163,6 +263,26 @@
     "summary": "Determined to restore the sanctity of St. Andral's Church, the party sought out Milivoj at his home and, through a mix of persuasion and determination, convinced him to reveal the whereabouts of the stolen bones. Their investigation led them to the Coffin Maker's Shop, where they confronted Henrik van der Voort. With a combination of intimidation and force, they compelled Henrik to confess that Strahd von Zarovich had ordered him to steal the sacred relics. Their confrontation was violently interrupted by an attack from a group of vampire spawn. A fierce battle ensued, with Yevelda Ovak demonstrating her raw strength by hurling Henrik at one of the vampires, breaking his leg in the process. In the chaos, one spawn attempted to escape with the bones, but the party swiftly thwarted the attempt. Victorious, they returned the bones to Father Lucian, restoring the church's protective power against Barovia's encroaching evil. Their success did not go unnoticed. That evening, the party received an unexpected invitation to dine with Baron Vargas and his family, offering a rare opportunity for respite and perhaps new alliances. Yet, the shadows of intrigue and danger in Vallaki suggest that this dinner may hold more than just food and conversation.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "vallaki"
@@ -197,6 +317,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "vallaki"
       },
@@ -226,6 +366,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "vallaki"
       },
@@ -254,6 +414,26 @@
     "summary": "In the aftermath of Strahd's brutal attack on Vallaki, the party emerged as crucial defenders, restoring order and aiding in the cleanup at St. Andral's Church. However, their efforts were overshadowed by the sudden disappearance of Baron Vargas Vallakovich and his family, who were found holed up in their mansion under heavy guard, sparking outrage among the villagers left vulnerable during the assault. As tensions mounted, a quiet but seething mob formed, fueled by resentment and led by the charismatic and manipulative Fiona Wachter. The mob's fury escalated overnight, culminating in a brazen attempt to execute the Baron and his wife in the town square come morning. Amidst this chaos, Yevelda Ovak's unexpected flirtation with Izek Strazni added an unpredictable element to the volatile situation. The party intervened just in time, preventing the execution and whisking the Baron and his wife to safety. However, amidst the turmoil, the whereabouts of Victor, the Baron's necromancer son, remained unknown, raising concerns about his safety and potential influence in the unfolding crisis gripping Vallaki.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "vallaki"
@@ -296,6 +476,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "vallaki"
       },
@@ -337,6 +537,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "vallaki"
       },
@@ -361,6 +581,26 @@
     "summary": "Following meticulous preparations and acquisitions, including Boots of Striding and Springing from Urwin Martikov, Assassin's Blood purchased by Marin, and generous gifts of Elven Chain and Cloak of Elvenkind from Szoldar Szoldarovich and Yevgeni Krushkin, the party stocked up on healing potions and equipment. Gadof Blinsky's enhancements to Nyxia with Docent qualities and the provision of Eyes of Minute Seeing further bolstered their resources. With a wagon and draft horses secured, the adventurers embarked on their journey to escort Ireena to Krezk. After traveling through the mist-shrouded lands of Barovia, they arrived at a foreboding tower standing solitary on a small island amidst a murky lake. The tower, enveloped in creeping vegetation and showing signs of decay, harbored a surprise—a colorful wagon filled with monster hunting gear, abandoned by its elusive owner. The tower's entrance posed a challenge with a magical lock that demanded a unique dance to unlock, a puzzle swiftly solved by Seluvis. Inside, they encountered four golems operating an ancient elevator that led to the top floor. There, amidst evidence of recent habitation, they discovered the coveted Tome of Strahd. This pivotal artifact promised crucial insights into their nemesis and the dark history of Barovia, propelling them deeper into their quest with newfound determination and purpose.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "vallaki"
@@ -410,6 +650,26 @@
     "summary": "Flipping through the Tome of Strahd, the party was unexpectedly drawn into a vivid memory set within the serene castle courtyard of Castle Ravenloft. There, they encountered a young Strahd von Zarovich engaged in wooden swordplay with Rahadin, the stern chamberlain. They learned of Strahd's familial pressures and upcoming sibling, gaining insight into the early years of the dark lord's life. Returning to the tower, they found a newly appeared magical wand and a chest containing the preserved head of Yan, a Vistani who met his end at the hands of the traveler Rictavio. Marin, guided by mysterious whispers, accepted the power to communicate with Yan, unveiling details of his tragic demise and his identity. Decoding the Tome's second chapter, the party found themselves thrust into a harrowing battle for Strahd against the village of Zmei, defended by stalwart members of the Order of the Silver Dragon. This conflict stirred buried memories in Redgrave, suggesting a possible connection to this noble order. Back in the tower, Redgrave experimented with the wand's surprising ability to manipulate and repair the structure itself. Their explorations were interrupted by Ezmerelda, a fierce monster hunter seeking her mentor, Rudolph van Richten. Tensions escalated when Kiril Stoyanovich, leader of werewolves, arrived, demanding Ezmerelda's surrender after a failed assassination attempt on Strahd. The party stood firm, refusing to yield Ezmerelda to the werewolves, setting the stage for a tense standoff at the tower, with the outcome hanging in precarious balance.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "van-richtens-tower"
@@ -464,6 +724,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "van-richtens-tower"
       },
@@ -493,6 +773,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "van-richtens-tower"
       },
@@ -521,6 +821,26 @@
     "summary": "As the rain began to pour and the party caught sight of a looming castle in the distance, they pressed onward, eventually arriving at Argynvostholt. The ancient castle stood shrouded in mist and mystery, beckoning them to explore its darkened halls. Inside, Redgrave's mind was haunted by fragmented memories of a past life—a life spent as a member of the Order of the Silver Dragon, now fleeting and elusive. Their exploration led them to Savid, a troubled soul searching for a missing Vistani girl and hiding from the relentless undead that plagued Argynvostholt's halls. Guided by the ethereal presence of Argynvost, manifesting as a spectral fire in the form of a dragon, the party received a solemn plea: to redeem the fallen knights of the Order and relight the beacon atop the high tower, restoring the Order's noble ideals to Barovia. Discovering the mournful revenants known as the Mournful Three, the party faced a tense confrontation. Through Redgrave's earnest diplomacy, they managed to convince one of the revenants that they sought peace, easing the immediate tension. Their path then led them to Vladimir Horngaard, another revenant who guarded the castle. Vladimir sternly informed them of Strahd Von Zarovich's unending suffering, implying a deeper understanding of the curse that bound Barovia. To earn passage and gain Vladimir's trust, the party agreed to undergo a trial. They boldly walked through a wall of fire, demonstrating their resolve and commitment to their mission in the land tormented by darkness.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "argynvostholt"
@@ -563,6 +883,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "argynvostholt"
       },
@@ -591,6 +931,26 @@
     "summary": "The party deliberated on whether to stay in the ruins of Berez, contemplating the possibility that it might hold an artifact Madam Eva had mentioned in her reading. Ultimately, they decided to continue to Mount Ghakis to find the Fiend's Chili, essential for curing Seluvis's lycanthropy. After crossing the Luna River, they arrived at the foot of Mount Ghakis. During the night, they heard a loud creaking of wood. Investigating the noise, they discovered a large tree that seemed to have appeared out of nowhere, with an old house nestled in its branches. They were soon visited by Baba Lysaga, an old witch. When the party informed her that Strahd was expecting them for dinner, she offered to feed them and teleport them directly to his castle. Despite their hesitance, the party accepted her hospitality—everyone except Yevelda, who insulted Baba Lysaga with her attitude. In response, Baba Lysaga transformed Yevelda into a goat. Redgrave quickly reassured Baba Lysaga with a lie, saying that Strahd would be insulted if Yevelda wasn't with them and that they needed to collect their things before going through the portal. Convinced, Baba Lysaga reverted Yevelda back to her original form. Seizing the opportunity, the party quickly retreated up Mount Ghakis. After a challenging climb, they arrived at the peak and found a Fiend's Chili. Seluvis successfully created the potion and cured his lycanthropy. In the midst of their search for the chili, they stumbled upon a massive, ominous temple carved into the side of the mountain, its presence foreboding and mysterious.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "ruins-of-berez"
@@ -621,6 +981,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "the-amber-temple"
       },
@@ -641,6 +1021,26 @@
     "summary": "The party, realizing the dire situation, decides that their best course of action is to repair the arcane prison holding the dark entity. Redgrave and Seluvis take on the task of fixing the mechanism, but as they work, the entity inside the amber prison begins to radiate harmful magic through the mechanism, attempting to hinder their progress. Meanwhile, Marin feels an inexplicable pull toward the prison. As she touches the mechanism, she is suddenly given a vision of the dark entity within, revealing that it is her patron. During this vision, she engages in a secret conversation with the entity, deepening the mystery of her connection to it. Once the prison is finally repaired, the portal above it closes. However, the party quickly realizes that Marin is in a trance, seemingly entranced by her encounter with the entity. They manage to break her out of it, but Yevelda, suspicious of Marin's immunity to the temple's malevolent effects, confronts her. Yevelda demands answers about Marin's connection to the entity inside the prison and why she seems unaffected by the temple's dark magic. Marin, however, remains tight-lipped, offering little information. The party, wary but needing to move on, sets the matter aside for the time being. Continuing their exploration of the temple, the party encounters several amber doors, each locked by an arcane riddle. They carefully solve each riddle, revealing amber stones behind the doors, each containing a dark entity or force. Exercising extreme caution, the party avoids getting too close to these ominous stones. Despite their careful approach, they are suddenly struck by another wave of intense pain as more of their life force is drained away. The sense of dread intensifies as they realize that if they don't find a way out soon, the temple will be their tomb. In one of the last rooms they explore, the party encounters a forgetful lich named Exethanter. During their conversation with him, they discover that he is a student of the dark secrets stored within the temple and that Strahd himself had once visited this place. Desperate to escape, the party asks Exethanter if he knows of a way out. To their surprise, he reveals that they've always had a means of escape. Exethanter points them to Victor's teleportation notes and the teleportation gem in their possession. Armed with this knowledge, the party quickly uses the teleportation gem, escaping the temple's clutches and reappearing at the Tsolenka Pass, breathing a collective sigh of relief.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "the-amber-temple"
@@ -675,6 +1075,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "tsolenka-pass"
       },
@@ -700,6 +1120,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "ruins-of-berez"
       },
@@ -724,6 +1164,26 @@
     "summary": "Under the cover of night, the party executed their daring plan to infiltrate Baba Lysaga’s creeping hut, its twisted branches looming like a dark sentinel in the murky swamps of Berez. With Redgrave’s silence spell masking their approach, they disarmed the magical alarms guarding the treehouse, slipping inside undetected. As they scoured the mystical hut, they discovered a strange crystal, pulsing with dark energy, appearing to be the very heart of the magical tree. Yet another mystery lay in the ethereal chest, unreachable by their mortal hands. Seizing what they could, they fled north, eager to return to the safety of their home base in the wizard’s tower. However, when they arrived, a scene of devastation awaited them. The tower, once a sanctuary, now lay in smoking ruin, its stones scattered like the aftermath of some great force. Among the debris, an envelope, once ornate, pinned to a fallen stone, contained a chilling message—an invitation to Strahd’s wedding. The groom: Strahd von Zarovich. The bride: Tatiana. In the party’s absence, Strahd had taken Tatiana, and now, with the looming wedding, the stakes were higher than ever. The final battle with the vampire lord felt closer than ever, his sinister hand already in motion.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "ruins-of-berez"
@@ -758,6 +1218,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "vallaki"
       },
@@ -786,6 +1266,26 @@
     "summary": "The party discusses their next move. They have a long discussion on how to handle Strahd. Some want reconciliation for him and others want to find a way to reunite Strahd and Sergei together. They decide to use the teleportation gem to teleport them to Krezk and travel south to the Wizard of Wines to find the other gems, hoping that they'd give them an edge. When they arrive at Krezk they arrive at the Abbey of Saint Markovia and meet the Abbot who has a plan to placate Strahd by providing him the \"perfect\" bride. In the Abbey they also meet several Mongelfolk along with Clovin who live there.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "abbey-of-saint-markovia"
@@ -824,6 +1324,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "krezk"
       },
@@ -844,6 +1364,26 @@
     "summary": "The party goes to the Wizard of Wines and finds the Martikov family hold up in a small cottage away from the winery beaten and bruised. They agree to clear out the dark druids that have taken over the winery. When they arrive tons of twig blights and needle blights come out of the ground surrounding the winery. There are also several dark druids that fight against the party. As the party fights a flickering portal appears in the field and a wizard appears and immediately joins the fight. After a short scuffle the party clears out the winery and barricades the winery doors.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "krezk"
@@ -890,6 +1430,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "the-wizard-of-wines"
       }
@@ -906,6 +1466,26 @@
     "summary": "With the captured druid broken by Seluvis's interrogation, the party stormed the crown of Yester Hill and shattered the dark druids' ritual before it could be completed. In the fighting the druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down among the standing stones. As Faerah approached the Gulthias Tree its vines seized her and began dragging her in — but she called on Eilistraee, and a shaft of moonlight lanced down, driving the vines back. At the tree's base they recovered the second of the Wizard of Wines' stolen gems, along with the Blood Rage Axe and the Gulthias Staff.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "the-wizard-of-wines"
@@ -936,6 +1516,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "yester-hill"
       },
@@ -956,6 +1556,26 @@
     "summary": "With Strahd holding Ireena captive and intent on making her his bride, the party spent their remaining time preparing for the wedding that would become their battlefield. They armed themselves with enchanted broaches that shift color to pass silent signals, and counted their hidden allies — Rictavio, Ezmerelda Davenir, and the Abbot — each expected to turn on Strahd once the ceremony began. Seluvis, Marin, and Faerah visited Blinsky's toy shop, coming away with a Music Box of Mind Shielding, a Cackling Skull Bomb, and a Jack-in-the-Dark. In prayer, Faerah received a cryptic charge from Eilistraee: to seek out \"the heart that could grant a boon for the final battle\" — a mystery that would not be answered until they walked the halls of Castle Ravenloft.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "vallaki"
@@ -994,6 +1614,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "castle-ravenloft"
       },
@@ -1026,6 +1666,26 @@
     "summary": "Invited as guests, the Midnight Covenant took their places among the wedding party as Strahd von Zarovich prepared to wed Ireena. During the ceremony they struck. After a brief and vicious clash the vampire dissolved into mist and fled into the crypts below Castle Ravenloft. The party gave chase, running him to ground in the tomb of his own brother. There Redgrave raised the Amulet of Ravenkind — its light froze Strahd in place, and Redgrave drove a wooden stake through his heart. Even then the vampire would not die; he became mist once more and streamed back to his coffin to heal. Fighting through the horrors that guarded his resting place, the party tore open the coffin and struck the final blow. As Strahd died, a tiny portal bloomed before his chest and drew his soul into the dark. The castle began to collapse, and the Covenant fled through crumbling halls — Rictavio fighting at their side to the end, and Emil, the werewolf they had freed, carrying Ezmerelda to safety. As they escaped into the light, a great beam of purple energy erupted from distant Mount Ghakis, where the Amber Temple lies. A booming voice thanked them: they had delivered the final piece it needed to break free of its prison. It promised ruin and destruction upon the world, and gave its name — Vecna. With Ravenloft in ruin behind them and Strahd destroyed, the party turned to Vallaki, arresting Fiona Wachter and her sons Nikolai and Karl for turning the town to Strahd's cause, and raised a council of elders to guide Vallaki toward peace.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "vallaki"
@@ -1092,6 +1752,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "marin"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "seluvis-felomelorn"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "vallaki"
       },
@@ -1125,6 +1805,18 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "thornmere"
       },
@@ -1150,6 +1842,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "bruokdon"
       },
@@ -1174,6 +1886,26 @@
     "summary": "Professor Gousse had sensed a great pulse of energy released from Barovia — to him, a strange new land — and pressed the party with questions. They answered every one, telling him of Vecna, and in return Gousse granted them access to the Umbral Athenaeum. Led to the section that might hold what they sought, they found only a blank wall where the shelves should be. Wisp dispelled the illusion, revealing a cloaked old man poring over the books — the same old man Roark had heard might know the whereabouts of his father. Before they could speak with him, guards arrived and hauled the man away. Moments later a second group of guards appeared, and the party realized the first had been imposters. Giving chase, they followed the kidnappers into a teleportation circle within the Academy — but the corrupted circle flung them instead into the kidnappers' own headquarters.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "bruokdon"
@@ -1204,6 +1936,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "bruokdon"
       },
@@ -1224,6 +1976,26 @@
     "summary": "In the kidnappers' headquarters the party finished off their foes, taking several prisoner and freeing the captive old man at last — Martin Thricefold, who revealed himself a follower of the god who is Roark's father. Within the hideout they also came upon an alchemist's lab, abandoned by its owner. They brought Martin back to the safety of Redgrave's house and delivered the prisoners to the Umbral Athenaeum. Returning to their research, the party scoured the library for any reference to Vecna — but each time they drew near, the words would vanish from the page before their eyes.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "bruokdon"
@@ -1249,6 +2021,26 @@
     "summary": "Deep in research at the Umbral Athenaeum, the party combed the library for anything tied to Vecna. The pages fought them — words slipping away as they read — but two names surfaced again and again before vanishing: the Silent Ascendency and the Eternal Watch. Little more than the names would reveal itself. Professor Gousse agreed to let the party use the Well of Many Worlds for their coming journey into the planes of existence. Among their finds were several spell scrolls and a few curious magic items: the Jaded Necklace, an Amulet of Dragonkin, and a Necklace of Adaptation.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "bruokdon"
@@ -1283,6 +2075,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "bruokdon"
       },
@@ -1316,6 +2128,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "bruokdon"
       },
@@ -1348,6 +2180,26 @@
     "summary": "In the hidden basement of Velmont's house, Faerah, Wisp, and Roark battled the stone golem, shattering the four gems projecting the anti-magic field. Wisp got word to Redgrave: they had found a second Lord Caldris Velmont, chained beneath his own home. At the Athenaeum, Redgrave and Professor Gousse put their Velmont to the test, asking him to enchant a ring — he made excuse after excuse, and when Redgrave attempted a Geas, the spell slid off him entirely. The impostor stormed out: a doppelganger. Professor Gousse opened a portal, and Redgrave joined the fight just as the golem's blows broke the real Velmont's chains. The councilman tried to teleport away — Wisp counterspelled — then fled on foot, only for Wisp to Dimension Door himself and Faerah into his path and take him captive. After several more foiled escapes, Velmont relented, but he couldn't say much. He directed the party to papers and reagents that could reverse the Feeblemind trap branded on him; alongside them, they found a dagger of unknown power. He told the party that the Silent Ascendency had captured him and set up the magical-item smuggling operation, and just days ago the cult had grown excited, sharply increasing the flow of smuggled items — why, he couldn't say. Faerah returned to the institute to fetch Professor Gousse — and found the doppelganger wearing his face. Nyxia's detect magic exposed the impostor, but it slipped away into a crowd wearing a new form. That afternoon at the Boar's Head tavern, the party gathered with the real Professor Gousse, Mistress Lyssandra Veil, and a squad of guards, and laid their plan: every member of the Umbral Athenaeum would be required to cast magic, to flush the doppelganger out.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "bruokdon"
@@ -1385,6 +2237,26 @@
     "summary": "Professor Gousse gathered the Umbral Athenaeum and the party worked through them one at a time in a side room — cast something, answer a few questions, next. A nervous dwarf broke under the pressure and confessed to running the Silent Ascendency's cell in Bruokdon. Before that could go anywhere, a guard pushed in with word for Lord Velmont: Corwin Vantor had been found dead. Roark heard it and stormed out to find Lyssandra, with Faerah after him. Velmont left to see the scene for himself, and Wisp followed him unseen, sending a spider familiar ahead — Corwin's body, and the real detection device crushed beneath it. In the street, guards stopped Roark and Faerah and demanded they come along. When they refused, steel came out — and then Roark turned on Faerah. By the end of it the guards were dead, and so was Roark, cut down by Faerah in single combat. The corpse at her feet wasn't Roark: it was the doppelganger that had worn Lord Velmont's face and then Gousse's, with an amber gem lodged at the base of its neck. The party left the body where it fell to come back to, and Redgrave later examined it and took the gem. Wisp searched the dwarf's room and turned up papers on a shipment leaving Bruokdon that same day. Behind an elaborate screen of Wisp's illusions, the party turned the wagon off its route and broke it open — a load of smuggled magic items, and, alive, Mistress Lyssandra Veil and the real Roark Battleborn. A cultist taken at the wagon gave them a name for the thing Faerah had killed: Marrow.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "bruokdon"
@@ -1435,6 +2307,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "bruokdon"
       },
@@ -1484,6 +2376,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "duskferry"
       },
@@ -1529,6 +2441,26 @@
     "publicBody": "",
     "entities": [
       {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
         "role": "visited",
         "target": "greyfen-hollow"
       },
@@ -1549,6 +2481,26 @@
     "summary": "The party fought their way deeper into the caves beneath Greyfen Hollow. They found the devices the cult uses to melt down stolen magic items and followed the pipes leading away from them to a glowing green pool crackling with arcane energy. Standing in front of the pool was Izek Strazni. The session ended there.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "greyfen-hollow"
@@ -1578,6 +2530,26 @@
     "summary": "Izek fought the party across the glowing green pool, and they fought back hard. Redgrave smashed the feed pipes that ran into the pool while the battle raged. When Izek finally fell, the fiendish hand on his arm began a spell to carry him away, and Redgrave brought the Sunsword down and sheared the arm off. The severed arm rose into the air and seized Izek; Redgrave and Yevelda grabbed hold, and all four vanished. They came to in a place with no shape, which they later learned was Limbo, where nothing held together except by force of will. As their very selves began to drift apart, Redgrave prayed to Gond, and Gond answered: anything was possible here, if Redgrave would only exert his will. Redgrave built a road leading to a door, drew Yevelda and Izek to himself, and remade Izek's body, stripping away everything demonic until he was fully human again. The arm was gone. Then Redgrave willed a portal open and brought the three of them home. Back in the caves, Wisp, Faerah, and Roark had no way to follow. Roark smashed the dormant Wardens, then used the pendant Mistress Lyssandra Veil had given him to reach the Umbral Athenaeum. Redgrave, Yevelda, and Izek returned as members of the Athenaeum's Council arrived. The party told them everything, and Professor Gousse agreed to investigate the green pool.",
     "publicBody": "",
     "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
+      },
+      {
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
       {
         "role": "visited",
         "target": "greyfen-hollow"
