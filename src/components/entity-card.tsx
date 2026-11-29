@@ -7,6 +7,7 @@ import { stripLinks } from "../lib/entity-text";
 import { cn } from "../lib/utils";
 
 export interface EntityCardData {
+  party: string;
   name: string;
   slug: string;
   entityType: string;
@@ -25,7 +26,7 @@ interface EntityCardProps {
 export function EntityCard({ entity, icon, eyebrow, imageAspect }: EntityCardProps) {
   return (
     <Link
-      to={entityPath(entity.entityType, entity.slug) ?? "/"}
+      to={entityPath(entity.party, entity.entityType, entity.slug) ?? "/"}
       className="group flex flex-col overflow-hidden rounded-lg border border-border/50 bg-card transition-colors hover:border-primary/30"
     >
       {imageAspect && (

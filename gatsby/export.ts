@@ -1,6 +1,6 @@
 // Pure mapping from the vault exporter's JSON contract to Gatsby node data.
 // Contract: data/<site_slug>/{entities,sessions,meta}.json + images/, written by the vault's export.js.
-import { ENTITY_KINDS, entityPath } from "../src/lib/entity-types";
+import { ENTITY_KINDS, RESERVED_SEGMENTS, entityPath } from "../src/lib/entity-types";
 import { rewriteEntityLinks } from "../src/lib/entity-text";
 
 export interface ExportEntity {
@@ -49,6 +49,10 @@ export interface ExportMeta {
   campaign: string;
   slug: string;
   party: string;
+  /** The party's site_slug: names data/<dir>/ and the site section /<partySlug>/. Null in older exports. */
+  partySlug?: string | null;
+  /** The party's player-safe summary; may be empty. */
+  partySummary?: string;
   summary: string;
   /** Slug of the party's most recent published session. */
   latestSession: string | null;
@@ -59,8 +63,9 @@ export interface ExportMeta {
 
 export type PathForSlug = (slug: string) => string | null;
 
-export function routeMap(entities: ExportEntity[]): PathForSlug {
-  const paths = new Map(entities.map((e) => [e.slug, entityPath(e.type, e.slug)]));
+/** Routes for one party's export: a slug from any other export is unknown here. */
+export function routeMap(entities: ExportEntity[], party: string): PathForSlug {
+  const paths = new Map(entities.map((e) => [e.slug, entityPath(party, e.type, e.slug)]));
   return (slug) => paths.get(slug) ?? null;
 }
 
@@ -178,12 +183,20 @@ export function sessionNodeData(s: ExportSession, pathForSlug: PathForSlug, onUn
   };
 }
 
-export function campaignNodeData(m: ExportMeta) {
+/** The build refuses an export whose party slug does not name its data/ folder (null when it does). */
+export function partySlugError(meta: Pick<ExportMeta, "partySlug">, folder: string): string | null {
+  if (meta.partySlug !== folder) return `data/${folder}: meta.partySlug "${meta.partySlug ?? null}" must equal the folder name`;
+  // A reserved slug would collide with the old-URL redirects in vercel.json or Gatsby's own root paths.
+  return RESERVED_SEGMENTS.includes(folder) ? `data/${folder}: party slug "${folder}" is a reserved root segment` : null;
+}
+
+/** One Party node per export. The summary falls back to the home campaign's when the party has none. */
+export function partyNodeData(m: ExportMeta) {
   return {
-    name: m.campaign,
-    slug: m.slug,
-    party: orNull(m.party),
-    summary: orNull(m.summary),
+    slug: m.partySlug ?? m.slug,
+    name: m.party,
+    summary: orNull(m.partySummary) ?? orNull(m.summary),
+    homeCampaign: m.campaign,
     latestSession: m.latestSession ?? null,
     exportedAt: m.exportedAt ?? null,
   };

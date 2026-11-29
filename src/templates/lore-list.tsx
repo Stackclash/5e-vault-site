@@ -6,7 +6,7 @@ import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
 import { EntityCard } from "../components/entity-card";
-import { LORE_TYPE_ORDER } from "../lib/entity-types";
+import { LORE_TYPE_ORDER, partyPath } from "../lib/entity-types";
 
 const GROUPS: Record<string, { title: string; icon: LucideIcon }> = {
   faction: { title: "Factions", icon: Shield },
@@ -15,6 +15,7 @@ const GROUPS: Record<string, { title: string; icon: LucideIcon }> = {
 };
 
 export default function LorePage({ data }: PageProps<Queries.LoreListQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const entries = data.entries.nodes;
   const groups = LORE_TYPE_ORDER.map((type) => ({
     type,
@@ -23,9 +24,9 @@ export default function LorePage({ data }: PageProps<Queries.LoreListQuery>) {
   })).filter((g) => g.nodes.length > 0);
 
   return (
-    <Layout title="Lore">
+    <Layout title="Lore" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "Lore", href: "/lore" }]}
+        breadcrumbs={[{ label: "Lore", href: partyPath(party, "lore") }]}
         subtitle="Things Learned"
         title="Lore"
         icon={BookMarked}
@@ -60,9 +61,13 @@ export function Head() {
 }
 
 export const query = graphql`
-  query LoreList {
+  query LoreList($party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
     entries: allEntity(
-      filter: { entityType: { in: ["faction", "story-item", "story-deity"] } }
+      filter: { party: { eq: $party }, entityType: { in: ["faction", "story-item", "story-deity"] } }
       sort: { name: ASC }
     ) {
       nodes {

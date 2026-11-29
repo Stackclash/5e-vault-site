@@ -3,6 +3,7 @@ import { ENTITY_KINDS } from "../../src/lib/entity-types";
 
 const ENTITY_FIELDS = `
   id: ID!
+  party: String!
   name: String!
   slug: String!
   entityType: String!
@@ -41,16 +42,17 @@ const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ ac
     .join("\n");
 
   actions.createTypes(`
-    type Campaign implements Node @dontInfer {
-      name: String!
+    type Party implements Node @dontInfer {
       slug: String!
-      party: String
+      name: String!
       summary: String
+      homeCampaign: String!
       latestSession: String
       exportedAt: Date @dateformat
     }
 
     type CampaignPart implements Node @dontInfer {
+      party: String!
       name: String!
       slug: String!
       order: Int!
@@ -62,6 +64,7 @@ const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ ac
     }
 
     type Fact {
+      party: String!
       text: String!
       sessionSlug: String
       session: Session
@@ -83,6 +86,7 @@ const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ ac
     }
 
     type Session implements Node @dontInfer {
+      party: String!
       number: Int!
       order: Int!
       slug: String!

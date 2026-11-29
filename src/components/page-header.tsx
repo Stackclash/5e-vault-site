@@ -2,6 +2,8 @@ import { Link } from "gatsby";
 import { ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { LinkedText } from "./linked-text";
+import { partyPath } from "../lib/entity-types";
+import { useParty } from "../lib/party";
 
 interface Breadcrumb {
   label: string;
@@ -27,6 +29,7 @@ export function PageHeader({
   image,
   imageAlt,
 }: PageHeaderProps) {
+  const party = useParty();
   return (
     <section className="relative overflow-hidden">
       {/* Background image (if provided) */}
@@ -48,10 +51,10 @@ export function PageHeader({
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
             <li>
               <Link
-                to="/"
+                to={party ? partyPath(party.slug) : "/"}
                 className="transition-colors hover:text-primary"
               >
-                Home
+                {party ? party.name : "Home"}
               </Link>
             </li>
             {breadcrumbs.map((crumb) => (

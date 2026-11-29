@@ -2,9 +2,10 @@ import fs from "fs";
 import path from "path";
 import type { GatsbyNode, Node } from "gatsby";
 import {
-  campaignNodeData,
   campaignPartNodeData,
   entityNodeData,
+  partyNodeData,
+  partySlugError,
   routeMap,
   sessionNodeData,
   sessionOrder,
@@ -27,11 +28,22 @@ const onCreateNode: GatsbyNode["onCreateNode"] = async ({
   if (!["entities.json", "sessions.json", "meta.json"].includes(file.base)) return;
 
   const { createNode, createParentChildLink } = actions;
+  // Every node belongs to one party: the export's meta.partySlug, which must name its data/ folder.
+  const meta = JSON.parse(fs.readFileSync(path.join(file.dir, "meta.json"), "utf8")) as ExportMeta;
+  const slugError = partySlugError(meta, file.relativeDirectory);
+  if (slugError) {
+    reporter.panicOnBuild(slugError);
+    return;
+  }
+  const party = file.relativeDirectory;
   const content = JSON.parse(await loadNodeContent(node));
   const warnUnresolved = (slug: string) =>
     reporter.warn(`${file.relativeDirectory}/${file.base}: link to unknown entity "${slug}" rendered as plain text`);
 
-  const emit = (key: string, type: string, data: Record<string, unknown>) => {
+  const emit = (key: string, type: string, nodeData: Record<string, unknown>) => {
+    // Facts are nested objects: they carry the party too, for the Fact.session resolver.
+    const facts = Array.isArray(nodeData.facts) ? { facts: nodeData.facts.map((f) => ({ ...f, party })) } : {};
+    const data = { ...nodeData, ...facts, party };
     const child = {
       ...data,
       id: createNodeId(`${file.relativeDirectory}/${key}`),
@@ -50,7 +62,7 @@ const onCreateNode: GatsbyNode["onCreateNode"] = async ({
 
   if (file.base === "entities.json") {
     const entities = content as ExportEntity[];
-    const pathForSlug = routeMap(entities);
+    const pathForSlug = routeMap(entities, party);
     const order = fs.existsSync(sessionsFile) ? sessionOrder(JSON.parse(fs.readFileSync(sessionsFile, "utf8")) as ExportSession[]) : new Map();
     for (const e of entities) {
       const mapped = entityNodeData(e, pathForSlug, file.relativeDirectory, warnUnresolved, order);
@@ -61,11 +73,10 @@ const onCreateNode: GatsbyNode["onCreateNode"] = async ({
       emit(`entity/${e.slug}`, mapped.typeName, mapped.data);
     }
   } else if (file.base === "sessions.json") {
-    const pathForSlug = routeMap(JSON.parse(fs.readFileSync(entitiesFile, "utf8")) as ExportEntity[]);
+    const pathForSlug = routeMap(JSON.parse(fs.readFileSync(entitiesFile, "utf8")) as ExportEntity[], party);
     (content as ExportSession[]).forEach((s, i) => emit(`session/${s.slug}`, "Session", sessionNodeData(s, pathForSlug, warnUnresolved, i)));
   } else {
-    const meta = content as ExportMeta;
-    emit("campaign", "Campaign", campaignNodeData(meta));
+    emit("party", "Party", partyNodeData(content as ExportMeta));
     (meta.campaigns ?? []).forEach((c, i) => emit(`campaign-part/${c.slug}`, "CampaignPart", campaignPartNodeData(c, i)));
   }
 };

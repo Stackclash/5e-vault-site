@@ -6,20 +6,21 @@ import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
 import { EntityImage } from "../components/entity-image";
 import { Details, EntitySections, Section, type EntitySectionsData } from "../components/entity-sections";
-import { entityLabel } from "../lib/entity-types";
+import { entityLabel, partyPath } from "../lib/entity-types";
 import { stripLinks } from "../lib/entity-text";
 
 export default function LocationDetail({ data }: PageProps<Queries.LocationDetailQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const location = data.location;
   if (!location) return null;
 
   const children = location.childrenLocations;
   const parent = location.parentLocation;
-  const breadcrumbs = [{ label: "Locations", href: "/locations" }];
-  if (parent) breadcrumbs.push({ label: parent.name, href: `/locations/${parent.slug}` });
+  const breadcrumbs = [{ label: "Locations", href: partyPath(party, "locations") }];
+  if (parent) breadcrumbs.push({ label: parent.name, href: partyPath(party, "locations", parent.slug) });
 
   return (
-    <Layout title="Locations">
+    <Layout title="Locations" party={data.partyNode ?? null}>
       <PageHeader
         breadcrumbs={breadcrumbs}
         subtitle={entityLabel(location.entityType)}
@@ -39,7 +40,7 @@ export default function LocationDetail({ data }: PageProps<Queries.LocationDetai
                   {children.map((child) => (
                     <Link
                       key={child.slug}
-                      to={`/locations/${child.slug}`}
+                      to={partyPath(party, "locations", child.slug)}
                       className="group rounded-lg border border-border/50 bg-card p-5 transition-colors hover:border-primary/30"
                     >
                       <p className="mb-1 text-xs tracking-wider uppercase text-muted-foreground">
@@ -79,7 +80,11 @@ export function Head({ data }: PageProps<Queries.LocationDetailQuery>) {
 }
 
 export const query = graphql`
-  query LocationDetail($id: String!) {
+  query LocationDetail($id: String!, $party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
     location(id: { eq: $id }) {
       name
       entityType

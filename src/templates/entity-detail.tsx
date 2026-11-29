@@ -7,7 +7,7 @@ import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
 import { EntityImage } from "../components/entity-image";
 import { Details, EntitySections, type EntitySectionsData } from "../components/entity-sections";
-import { ENTITY_KINDS, entityLabel } from "../lib/entity-types";
+import { ENTITY_KINDS, entityLabel, partyPath } from "../lib/entity-types";
 import { stripLinks } from "../lib/entity-text";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -19,15 +19,16 @@ const ICONS: Record<string, LucideIcon> = {
 
 // Quests and lore entries (factions, items, deities): the shared entity layout.
 export default function EntityDetail({ data }: PageProps<Queries.EntityDetailQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const entity = data.entity;
   if (!entity) return null;
 
   const isQuest = ENTITY_KINDS[entity.entityType]?.base === "quests";
-  const section = isQuest ? { label: "Quests", href: "/quests" } : { label: "Lore", href: "/lore" };
+  const section = isQuest ? { label: "Quests", href: partyPath(party, "quests") } : { label: "Lore", href: partyPath(party, "lore") };
   const Icon = ICONS[entity.entityType] ?? BookMarked;
 
   return (
-    <Layout title={section.label}>
+    <Layout title={section.label} party={data.partyNode ?? null}>
       <PageHeader
         breadcrumbs={[section]}
         subtitle={entityLabel(entity.entityType)}
@@ -67,7 +68,11 @@ export function Head({ data }: PageProps<Queries.EntityDetailQuery>) {
 }
 
 export const query = graphql`
-  query EntityDetail($id: String!) {
+  query EntityDetail($id: String!, $party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
     entity(id: { eq: $id }) {
       name
       entityType

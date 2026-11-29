@@ -1,8 +1,10 @@
 import type { GatsbyNode } from "gatsby";
 import { ENTITY_KINDS } from "../../src/lib/entity-types";
+import { indexByParty, inParty } from "./party-index";
 
 interface Ref { type: string; target: string }
 interface EntityNode {
+  party: string;
   slug: string;
   entityType: string;
   name: string;
@@ -10,20 +12,17 @@ interface EntityNode {
   sessionSlugs: string[];
   imagePaths: string[];
 }
+interface SessionNode { party: string; slug: string }
+interface CampaignPartNode { party: string; slug: string }
 
 async function all<T>(context: any, type: string): Promise<T[]> {
   const { entries } = await context.nodeModel.findAll({ type });
   return Array.from(entries) as T[];
 }
 
-async function entitiesBySlug(context: any): Promise<Map<string, EntityNode>> {
-  return new Map((await all<EntityNode>(context, "Entity")).map((e) => [e.slug, e]));
-}
-
-// Session numbers restart per campaign; the slug is the session's key.
-async function sessionsBySlug(context: any): Promise<Map<string, any>> {
-  return new Map((await all<any>(context, "Session")).map((s) => [s.slug, s]));
-}
+// Every lookup is by (party, slug): slugs are unique only within one party's export.
+const findEntity = async (context: any) => indexByParty(await all<EntityNode>(context, "Entity"));
+const findSession = async (context: any) => indexByParty(await all<SessionNode>(context, "Session"));
 
 const isLocation = (e: EntityNode | undefined) => !!e && !!ENTITY_KINDS[e.entityType]?.isLocation;
 const byName = (a: EntityNode, b: EntityNode) => a.name.localeCompare(b.name);
@@ -31,15 +30,15 @@ const byName = (a: EntityNode, b: EntityNode) => a.name.localeCompare(b.name);
 const entityResolvers = {
   relationships: {
     resolve: async (source: EntityNode, _args: unknown, context: any) => {
-      const bySlug = await entitiesBySlug(context);
+      const find = await findEntity(context);
       return (source.relationshipRefs ?? [])
-        .map((r) => ({ type: r.type, entity: bySlug.get(r.target) ?? null }))
+        .map((r) => ({ type: r.type, entity: find(source.party, r.target) ?? null }))
         .filter((r) => r.entity);
     },
   },
   inboundRelationships: {
     resolve: async (source: EntityNode, _args: unknown, context: any) => {
-      const entities = await all<EntityNode>(context, "Entity");
+      const entities = inParty(await all<EntityNode>(context, "Entity"), source.party);
       return entities
         .flatMap((e) => (e.relationshipRefs ?? []).filter((r) => r.target === source.slug).map((r) => ({ type: r.type, entity: e })))
         .sort((a, b) => a.type.localeCompare(b.type) || byName(a.entity, b.entity));
@@ -47,10 +46,11 @@ const entityResolvers = {
   },
   appearances: {
     resolve: async (source: EntityNode, _args: unknown, context: any) => {
-      const sessions = await sessionsBySlug(context);
-      return (source.sessionSlugs ?? []).map((s) => sessions.get(s)).filter(Boolean);
+      const find = await findSession(context);
+      return (source.sessionSlugs ?? []).map((s) => find(source.party, s)).filter(Boolean);
     },
   },
+  // imagePaths already start with the party's data/ folder, so this lookup cannot cross parties.
   image: {
     resolve: async (source: EntityNode, _args: unknown, context: any) => {
       const [first] = source.imagePaths ?? [];
@@ -68,13 +68,13 @@ const locationResolvers = {
     resolve: async (source: EntityNode, _args: unknown, context: any) => {
       const ref = (source.relationshipRefs ?? []).find((r) => r.type === "location");
       if (!ref) return null;
-      const parent = (await entitiesBySlug(context)).get(ref.target);
+      const parent = (await findEntity(context))(source.party, ref.target);
       return isLocation(parent) ? parent : null;
     },
   },
   childrenLocations: {
     resolve: async (source: EntityNode, _args: unknown, context: any) => {
-      const entities = await all<EntityNode>(context, "Entity");
+      const entities = inParty(await all<EntityNode>(context, "Entity"), source.party);
       return entities
         .filter((e) => isLocation(e) && (e.relationshipRefs ?? []).some((r) => r.type === "location" && r.target === source.slug))
         .sort(byName);
@@ -86,22 +86,22 @@ const createResolvers: GatsbyNode["createResolvers"] = ({ createResolvers }) => 
   const resolvers: Record<string, any> = {
     Fact: {
       session: {
-        resolve: async (source: { sessionSlug: string | null }, _args: unknown, context: any) =>
-          source.sessionSlug == null ? null : (await sessionsBySlug(context)).get(source.sessionSlug) ?? null,
+        resolve: async (source: { party: string; sessionSlug: string | null }, _args: unknown, context: any) =>
+          source.sessionSlug == null ? null : (await findSession(context))(source.party, source.sessionSlug) ?? null,
       },
     },
     Session: {
       campaignPart: {
-        resolve: async (source: { campaignSlug: string | null }, _args: unknown, context: any) =>
+        resolve: async (source: { party: string; campaignSlug: string | null }, _args: unknown, context: any) =>
           source.campaignSlug == null
             ? null
-            : (await all<any>(context, "CampaignPart")).find((c) => c.slug === source.campaignSlug) ?? null,
+            : indexByParty(await all<CampaignPartNode>(context, "CampaignPart"))(source.party, source.campaignSlug) ?? null,
       },
       entities: {
-        resolve: async (source: { entityRefs: { role: string; target: string }[] }, _args: unknown, context: any) => {
-          const bySlug = await entitiesBySlug(context);
+        resolve: async (source: { party: string; entityRefs: { role: string; target: string }[] }, _args: unknown, context: any) => {
+          const find = await findEntity(context);
           return (source.entityRefs ?? [])
-            .map((r) => ({ role: r.role, entity: bySlug.get(r.target) ?? null }))
+            .map((r) => ({ role: r.role, entity: find(source.party, r.target) ?? null }))
             .filter((r) => r.entity);
         },
       },

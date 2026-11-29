@@ -54,6 +54,8 @@ jobs:
         id: export
         env:
           VAULT_DIR: ${{ github.workspace }}/.vault
+          # Parties to export (party note names, comma-separated); each lands in data/<party site_slug>/.
+          PARTIES: ${{ vars.PARTIES || 'Midnight Covenant' }}
         run: |
           result=$(node scripts/export-vault.mjs | tail -n 1)
           echo "result=$result" >> "$GITHUB_OUTPUT"

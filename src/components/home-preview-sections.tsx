@@ -3,7 +3,8 @@ import { Link } from "gatsby";
 import { MapPin, Users, User, Scroll, Swords, ArrowRight } from "lucide-react";
 import { SectionHeader } from "./section-header";
 import { EntityCard, type EntityCardData } from "./entity-card";
-import { entityLabel } from "../lib/entity-types";
+import { entityLabel, partyPath } from "../lib/entity-types";
+import { useParty } from "../lib/party";
 import { stripLinks } from "../lib/entity-text";
 import { sessionLabel } from "../lib/sessions";
 
@@ -78,6 +79,7 @@ function EntityPreview({
 }
 
 function SessionsPreview({ data }: { data: readonly SessionNode[] }) {
+  const party = useParty()?.slug ?? "";
   if (data.length === 0) return null;
   return (
     <section className="py-24">
@@ -85,7 +87,7 @@ function SessionsPreview({ data }: { data: readonly SessionNode[] }) {
         <SectionHeader subtitle="Adventure Log" title="Recent Sessions" icon={Scroll} />
         <div className="grid gap-6 md:grid-cols-3">
           {data.slice(0, 3).map((session) => (
-            <Link key={session.slug} to={`/sessions/${session.slug}`} className="group flex flex-col rounded-lg border border-border/50 bg-card p-6 transition-colors hover:border-primary/30">
+            <Link key={session.slug} to={partyPath(party, "sessions", session.slug)} className="group flex flex-col rounded-lg border border-border/50 bg-card p-6 transition-colors hover:border-primary/30">
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <span className="flex items-center gap-1.5 rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-serif text-xs tracking-wider uppercase text-primary">
                   {sessionLabel(session)}
@@ -99,22 +101,23 @@ function SessionsPreview({ data }: { data: readonly SessionNode[] }) {
             </Link>
           ))}
         </div>
-        <ViewAllLink href="/sessions" label="View All Sessions" />
+        <ViewAllLink href={partyPath(party, "sessions")} label="View All Sessions" />
       </div>
     </section>
   );
 }
 
 export function HomePreviewSections({ locations, npcs, sessions, quests }: HomePreviewSectionsProps) {
+  const party = useParty()?.slug ?? "";
   return (
     <>
-      <EntityPreview subtitle="Recently Explored" title="Locations" icon={MapPin} cardIcon={MapPin} items={locations} count={3} href="/locations" showType />
+      <EntityPreview subtitle="Recently Explored" title="Locations" icon={MapPin} cardIcon={MapPin} items={locations} count={3} href={partyPath(party, "locations")} showType />
       <SectionDivider />
-      <EntityPreview subtitle="Recently Met" title="Notable NPCs" icon={Users} cardIcon={User} items={npcs} count={4} href="/npcs" />
+      <EntityPreview subtitle="Recently Met" title="Notable NPCs" icon={Users} cardIcon={User} items={npcs} count={4} href={partyPath(party, "npcs")} />
       <SectionDivider />
       <SessionsPreview data={sessions} />
       <SectionDivider />
-      <EntityPreview subtitle="Party Objectives" title="Quests" icon={Swords} cardIcon={Swords} items={quests} count={3} href="/quests" />
+      <EntityPreview subtitle="Party Objectives" title="Quests" icon={Swords} cardIcon={Swords} items={quests} count={3} href={partyPath(party, "quests")} />
     </>
   );
 }

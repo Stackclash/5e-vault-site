@@ -1,5 +1,127 @@
 {
   "installCommand": "yarn install --frozen-lockfile",
   "buildCommand": "yarn build",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/players/",
+      "destination": "/midnight-covenant/players/",
+      "statusCode": 301
+    },
+    {
+      "source": "/players/:path+/",
+      "destination": "/midnight-covenant/players/:path+/",
+      "statusCode": 301
+    },
+    {
+      "source": "/players",
+      "destination": "/midnight-covenant/players",
+      "statusCode": 301
+    },
+    {
+      "source": "/players/:path*",
+      "destination": "/midnight-covenant/players/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/npcs/",
+      "destination": "/midnight-covenant/npcs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/npcs/:path+/",
+      "destination": "/midnight-covenant/npcs/:path+/",
+      "statusCode": 301
+    },
+    {
+      "source": "/npcs",
+      "destination": "/midnight-covenant/npcs",
+      "statusCode": 301
+    },
+    {
+      "source": "/npcs/:path*",
+      "destination": "/midnight-covenant/npcs/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/",
+      "destination": "/midnight-covenant/locations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:path+/",
+      "destination": "/midnight-covenant/locations/:path+/",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations",
+      "destination": "/midnight-covenant/locations",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:path*",
+      "destination": "/midnight-covenant/locations/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/quests/",
+      "destination": "/midnight-covenant/quests/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quests/:path+/",
+      "destination": "/midnight-covenant/quests/:path+/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quests",
+      "destination": "/midnight-covenant/quests",
+      "statusCode": 301
+    },
+    {
+      "source": "/quests/:path*",
+      "destination": "/midnight-covenant/quests/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/lore/",
+      "destination": "/midnight-covenant/lore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lore/:path+/",
+      "destination": "/midnight-covenant/lore/:path+/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lore",
+      "destination": "/midnight-covenant/lore",
+      "statusCode": 301
+    },
+    {
+      "source": "/lore/:path*",
+      "destination": "/midnight-covenant/lore/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/sessions/",
+      "destination": "/midnight-covenant/sessions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sessions/:path+/",
+      "destination": "/midnight-covenant/sessions/:path+/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sessions",
+      "destination": "/midnight-covenant/sessions",
+      "statusCode": 301
+    },
+    {
+      "source": "/sessions/:path*",
+      "destination": "/midnight-covenant/sessions/:path*",
+      "statusCode": 301
+    }
+  ]
 }

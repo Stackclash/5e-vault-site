@@ -2,21 +2,17 @@ import React, { useState, useEffect } from "react";
 import { Link } from "gatsby";
 import { globalHistory } from "@reach/router";
 import { Menu, X, Shield } from "lucide-react";
+import { partyPath } from "../lib/entity-types";
+import { sectionLinks, useParty } from "../lib/party";
 
 interface CampaignNavProps {
   title: string;
 }
 
-const navLinks = [
-  { label: "The Party", href: "/players" },
-  { label: "Locations", href: "/locations" },
-  { label: "NPCs", href: "/npcs" },
-  { label: "Sessions", href: "/sessions" },
-  { label: "Quests", href: "/quests" },
-  { label: "Lore", href: "/lore" },
-];
 
 export function CampaignNav({ title }: CampaignNavProps) {
+  const party = useParty();
+  const navLinks = party ? [...sectionLinks(party.slug), { label: "All Parties", href: "/" }] : [];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [pathname, setPathname] = useState("");
   useEffect(() => {
@@ -35,7 +31,7 @@ export function CampaignNav({ title }: CampaignNavProps) {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link
-          to="/"
+          to={party ? partyPath(party.slug) : "/"}
           className="flex items-center gap-2 text-primary transition-colors hover:text-primary/80"
         >
           <Shield className="h-5 w-5" />

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { campaignPartNodeData, entityNodeData, routeMap, sessionNodeData, sessionOrder, type ExportEntity, type ExportSession } from "./export";
+import { campaignPartNodeData, entityNodeData, partyNodeData, partySlugError, routeMap, sessionNodeData, sessionOrder, type ExportEntity, type ExportMeta, type ExportSession } from "./export";
 import { byLatestSession, sessionLabel, sessionRange } from "../src/lib/sessions";
 import { paragraphs, parseLinkedText, rewriteEntityLinks, stripLinks } from "../src/lib/entity-text";
-import { entityPath, inboundRelationshipLabel, relationshipLabel } from "../src/lib/entity-types";
+import { entityPath, partyPath, inboundRelationshipLabel, relationshipLabel } from "../src/lib/entity-types";
 
 const entity = (over: Partial<ExportEntity>): ExportEntity => ({
   slug: "x",
@@ -33,12 +33,12 @@ const vallaki = entity({
 
 describe("entityPath", () => {
   it("routes each kind", () => {
-    expect(entityPath("npc", "a")).toBe("/npcs/a");
-    expect(entityPath("place-of-interest", "a")).toBe("/locations/a");
-    expect(entityPath("plane", "a")).toBe("/locations/a");
-    expect(entityPath("quest", "a")).toBe("/quests/a");
-    expect(entityPath("story-item", "a")).toBe("/lore/a");
-    expect(entityPath("mystery", "a")).toBeNull();
+    expect(entityPath("mc", "npc", "a")).toBe("/mc/npcs/a");
+    expect(entityPath("mc", "place-of-interest", "a")).toBe("/mc/locations/a");
+    expect(entityPath("mc", "plane", "a")).toBe("/mc/locations/a");
+    expect(entityPath("mc", "quest", "a")).toBe("/mc/quests/a");
+    expect(entityPath("mc", "story-item", "a")).toBe("/mc/lore/a");
+    expect(entityPath("mc", "mystery", "a")).toBeNull();
   });
 });
 
@@ -51,10 +51,10 @@ describe("relationship labels", () => {
 });
 
 describe("rewriteEntityLinks", () => {
-  const paths = routeMap([urwin, vallaki]);
+  const paths = routeMap([urwin, vallaki], "mc");
 
   it("turns entity links into site paths", () => {
-    expect(rewriteEntityLinks("See [Urwin](entity:urwin-martikov).", paths)).toBe("See [Urwin](/npcs/urwin-martikov).");
+    expect(rewriteEntityLinks("See [Urwin](entity:urwin-martikov).", paths)).toBe("See [Urwin](/mc/npcs/urwin-martikov).");
   });
 
   it("reduces unknown slugs to plain text and reports them", () => {
@@ -86,7 +86,7 @@ describe("parseLinkedText", () => {
 });
 
 describe("entityNodeData", () => {
-  const paths = routeMap([urwin, vallaki]);
+  const paths = routeMap([urwin, vallaki], "mc");
 
   it("maps an export record to a typed node", () => {
     const mapped = entityNodeData(vallaki, paths, "hunt-for-vecna")!;
@@ -95,13 +95,13 @@ describe("entityNodeData", () => {
       slug: "vallaki",
       entityType: "settlement",
       pronounced: null,
-      summary: "Governed by [Urwin Martikov](/npcs/urwin-martikov).",
+      summary: "Governed by [Urwin Martikov](/mc/npcs/urwin-martikov).",
       publicBody: null,
       facts: [{ text: "A fact.", sessionSlug: null }],
       relationshipRefs: [{ type: "location", target: "barovia" }],
       imagePaths: ["hunt-for-vecna/images/vallaki-1.webp"],
       details: [
-        { label: "Rulers", values: ["[Urwin Martikov](/npcs/urwin-martikov)"] },
+        { label: "Rulers", values: ["[Urwin Martikov](/mc/npcs/urwin-martikov)"] },
         { label: "Population", values: ["1200"] },
       ],
     });
@@ -145,7 +145,7 @@ describe("sessionNodeData", () => {
       publicBody: "",
       entities: [{ role: "met", target: "urwin-martikov" }],
     };
-    expect(sessionNodeData(s, routeMap([urwin]), undefined, 49)).toEqual({
+    expect(sessionNodeData(s, routeMap([urwin], "mc"), undefined, 49)).toEqual({
       number: 15,
       order: 49,
       slug: "hunt-for-vecna-s15-willed-into-being",
@@ -154,7 +154,7 @@ describe("sessionNodeData", () => {
       date: "2026-11-14",
       fcDate: "973-2-31",
       fcEnd: null,
-      summary: "[Urwin](/npcs/urwin-martikov) waved.",
+      summary: "[Urwin](/mc/npcs/urwin-martikov) waved.",
       publicBody: null,
       entityRefs: [{ role: "met", target: "urwin-martikov" }],
     });
@@ -162,7 +162,7 @@ describe("sessionNodeData", () => {
 
   it("carries the session's campaign when the export has one", () => {
     const s = { number: 12, slug: "curse-of-strahd-s12-sanctuary", campaign: "curse-of-strahd", title: "Sanctuary", date: "", fcDate: "", fcEnd: "", summary: "", publicBody: "", entities: [] };
-    expect(sessionNodeData(s, routeMap([])).campaignSlug).toBe("curse-of-strahd");
+    expect(sessionNodeData(s, routeMap([], "mc")).campaignSlug).toBe("curse-of-strahd");
   });
 });
 
@@ -221,11 +221,11 @@ describe("player characters", () => {
   });
 
   it("routes PCs under /players", () => {
-    expect(entityPath("player", "a")).toBe("/players/a");
+    expect(entityPath("mc", "player", "a")).toBe("/mc/players/a");
   });
 
   it("flattens the sheet fields into labelled details", () => {
-    const mapped = entityNodeData(faerah, routeMap([faerah]), "d")!;
+    const mapped = entityNodeData(faerah, routeMap([faerah], "mc"), "d")!;
     expect(mapped.typeName).toBe("Player");
     expect(mapped.data).toMatchObject({ portraitUrl: "https://www.dndbeyond.com/avatars/1.jpeg", sheetUrl: "https://dndbeyond.com/characters/1", active: false });
     expect(mapped.data.details).toEqual([
@@ -242,6 +242,52 @@ describe("player characters", () => {
 
   it("drops a non-https portrait or sheet link", () => {
     const pc = entity({ type: "player", fields: { image: "javascript:alert(1)", url: "http://x" } });
-    expect(entityNodeData(pc, routeMap([pc]), "d")!.data).toMatchObject({ portraitUrl: null, sheetUrl: null, active: null });
+    expect(entityNodeData(pc, routeMap([pc], "mc"), "d")!.data).toMatchObject({ portraitUrl: null, sheetUrl: null, active: null });
+  });
+});
+
+describe("party scoping", () => {
+  const meta: ExportMeta = {
+    campaign: "Camp A",
+    slug: "alpha",
+    party: "Alpha",
+    summary: "The campaign.",
+    latestSession: "camp-a-s1-start",
+    exportedAt: "2026-11-29T00:00:00.000Z",
+  };
+
+  it("builds party paths", () => {
+    expect(partyPath("alpha")).toBe("/alpha/");
+    expect(partyPath("alpha", "sessions", "camp-a-s1-start")).toBe("/alpha/sessions/camp-a-s1-start");
+    expect(entityPath("alpha", "npc", "yor")).toBe("/alpha/npcs/yor");
+  });
+
+  it("leaves a link to another party's entity as plain text", () => {
+    const alphaPaths = routeMap([entity({ slug: "yor" })], "alpha");
+    expect(rewriteEntityLinks("[Ann](entity:ann) met [Yor](entity:yor)", alphaPaths)).toBe("Ann met [Yor](/alpha/npcs/yor)");
+  });
+
+  it("maps meta to a Party node, falling back to the campaign summary", () => {
+    expect(partyNodeData({ ...meta, partySlug: "alpha", partySummary: "" }).summary).toBe(meta.summary);
+    expect(partyNodeData({ ...meta, partySlug: "alpha", partySummary: "P." })).toMatchObject({
+      slug: "alpha",
+      name: "Alpha",
+      summary: "P.",
+      homeCampaign: meta.campaign,
+      latestSession: "camp-a-s1-start",
+    });
+  });
+});
+
+describe("partySlugError", () => {
+  it("accepts an export whose party slug names its folder", () => {
+    expect(partySlugError({ partySlug: "alpha" }, "alpha")).toBeNull();
+  });
+  it("rejects a missing or mismatched party slug", () => {
+    expect(partySlugError({ partySlug: null }, "alpha")).toBe('data/alpha: meta.partySlug "null" must equal the folder name');
+    expect(partySlugError({ partySlug: "beta" }, "alpha")).toBe('data/alpha: meta.partySlug "beta" must equal the folder name');
+  });
+  it("rejects a party slug that takes a reserved root segment", () => {
+    expect(partySlugError({ partySlug: "sessions" }, "sessions")).toBe('data/sessions: party slug "sessions" is a reserved root segment');
   });
 });

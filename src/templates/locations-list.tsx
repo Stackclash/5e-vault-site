@@ -5,9 +5,10 @@ import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
 import { EntityCard } from "../components/entity-card";
-import { entityLabel, LOCATION_TYPE_ORDER } from "../lib/entity-types";
+import { entityLabel, LOCATION_TYPE_ORDER, partyPath } from "../lib/entity-types";
 
 export default function LocationsPage({ data }: PageProps<Queries.LocationsListQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const locations = data.locations.nodes;
 
   const groups = LOCATION_TYPE_ORDER.map((type) => ({
@@ -16,9 +17,9 @@ export default function LocationsPage({ data }: PageProps<Queries.LocationsListQ
   })).filter((g) => g.nodes.length > 0);
 
   return (
-    <Layout title="Locations">
+    <Layout title="Locations" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "Locations", href: "/locations" }]}
+        breadcrumbs={[{ label: "Locations", href: partyPath(party, "locations") }]}
         subtitle="The Known World"
         title="Locations"
         icon={MapPin}
@@ -59,8 +60,12 @@ export function Head() {
 }
 
 export const query = graphql`
-  query LocationsList {
-    locations: allLocation(sort: { name: ASC }) {
+  query LocationsList($party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
+    locations: allLocation(filter: { party: { eq: $party } }, sort: { name: ASC }) {
       nodes {
         ...EntityRefFields
         summary

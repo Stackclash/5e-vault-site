@@ -1,42 +1,23 @@
 import React from "react";
-import { graphql, Link, PageProps } from "gatsby";
+import { graphql, PageProps } from "gatsby";
 import { Users } from "lucide-react";
 import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
-import { PlayerPortrait } from "../components/player-portrait";
-import { entityPath } from "../lib/entity-types";
+import { PlayerCard } from "../components/player-card";
+import { partyPath } from "../lib/entity-types";
 
-type Pc = Queries.PlayersListQuery["players"]["nodes"][number];
-
-function PlayerCard({ pc }: { pc: Pc }) {
-  const classLine = pc.details.find((d) => d.label === "Class" || d.label === "Classes")?.values.join(" / ");
-  const race = pc.details.find((d) => d.label === "Race")?.values[0];
-  return (
-    <Link
-      to={entityPath(pc.entityType, pc.slug) ?? "/"}
-      className="group flex flex-col overflow-hidden rounded-lg border border-border/50 bg-card transition-colors hover:border-primary/30"
-    >
-      <div className="aspect-square overflow-hidden">
-        <PlayerPortrait url={pc.portraitUrl} name={pc.name} className="transition-transform duration-500 group-hover:scale-105" />
-      </div>
-      <div className="flex flex-col gap-1 p-5">
-        <h3 className="font-serif text-xl text-foreground group-hover:text-primary">{pc.name}</h3>
-        {(race || classLine) && <p className="text-sm text-muted-foreground">{[race, classLine].filter(Boolean).join(" · ")}</p>}
-      </div>
-    </Link>
-  );
-}
 
 export default function PlayersPage({ data }: PageProps<Queries.PlayersListQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const pcs = data.players.nodes;
   const current = pcs.filter((p) => p.active !== false);
   const former = pcs.filter((p) => p.active === false);
 
   return (
-    <Layout title="The Party">
+    <Layout title="The Party" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "The Party", href: "/players" }]}
+        breadcrumbs={[{ label: "The Party", href: partyPath(party, "players") }]}
         subtitle="Player Characters"
         title="The Party"
         icon={Users}
@@ -75,9 +56,14 @@ export function Head() {
 }
 
 export const query = graphql`
-  query PlayersList {
-    players: allPlayer(sort: { name: ASC }) {
+  query PlayersList($party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
+    players: allPlayer(filter: { party: { eq: $party } }, sort: { name: ASC }) {
       nodes {
+        party
         name
         slug
         entityType

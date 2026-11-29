@@ -1,4 +1,5 @@
 import React from "react";
+import { partyPath } from "../lib/entity-types";
 import { graphql, Link, PageProps } from "gatsby";
 import { Scroll } from "lucide-react";
 import { Layout } from "../components/layout";
@@ -12,7 +13,7 @@ type SessionNode = Queries.SessionsListQuery["sessions"]["nodes"][number];
 function SessionCard({ session }: { session: SessionNode }) {
   return (
     <Link
-      to={`/sessions/${session.slug}`}
+      to={partyPath(session.party, "sessions", session.slug)}
       className="group flex flex-col rounded-lg border border-border/50 bg-card p-6 transition-colors hover:border-primary/30"
     >
       <div className="mb-2 flex flex-wrap items-center gap-3">
@@ -30,15 +31,16 @@ function SessionCard({ session }: { session: SessionNode }) {
 }
 
 export default function SessionsPage({ data }: PageProps<Queries.SessionsListQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const sessions = data.sessions.nodes;
   // Newest campaign first, matching the newest-first session order inside each group.
   const campaigns = [...data.campaigns.nodes].sort((a, b) => b.order - a.order);
   const grouped = campaigns.length > 0;
 
   return (
-    <Layout title="Sessions">
+    <Layout title="Sessions" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "Sessions", href: "/sessions" }]}
+        breadcrumbs={[{ label: "Sessions", href: partyPath(party, "sessions") }]}
         subtitle="Adventure Log"
         title="Session Recaps"
         icon={Scroll}
@@ -96,9 +98,14 @@ export function Head() {
 }
 
 export const query = graphql`
-  query SessionsList {
-    sessions: allSession(sort: { order: DESC }) {
+  query SessionsList($party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
+    sessions: allSession(filter: { party: { eq: $party } }, sort: { order: DESC }) {
       nodes {
+        party
         name
         slug
         number
@@ -107,7 +114,7 @@ export const query = graphql`
         date(formatString: "MMMM D, YYYY")
       }
     }
-    campaigns: allCampaignPart(sort: { order: ASC }) {
+    campaigns: allCampaignPart(filter: { party: { eq: $party } }, sort: { order: ASC }) {
       nodes {
         name
         slug

@@ -1,4 +1,5 @@
 import React from "react";
+import { partyPath } from "../lib/entity-types";
 import { graphql, PageProps } from "gatsby";
 import { ExternalLink, UserRound } from "lucide-react";
 import { Layout } from "../components/layout";
@@ -9,6 +10,7 @@ import { Details, EntitySections, type EntitySectionsData } from "../components/
 import { stripLinks } from "../lib/entity-text";
 
 export default function PlayerDetail({ data }: PageProps<Queries.PlayerDetailQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const pc = data.player;
   if (!pc) return null;
 
@@ -16,9 +18,9 @@ export default function PlayerDetail({ data }: PageProps<Queries.PlayerDetailQue
   const race = pc.details.find((d) => d.label === "Race")?.values[0];
 
   return (
-    <Layout title="The Party">
+    <Layout title="The Party" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "The Party", href: "/players" }]}
+        breadcrumbs={[{ label: "The Party", href: partyPath(party, "players") }]}
         subtitle={[race, classLine].filter(Boolean).join(" · ") || "Player Character"}
         title={pc.name}
         icon={UserRound}
@@ -63,7 +65,11 @@ export function Head({ data }: PageProps<Queries.PlayerDetailQuery>) {
 }
 
 export const query = graphql`
-  query PlayerDetail($id: String!) {
+  query PlayerDetail($id: String!, $party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
     player(id: { eq: $id }) {
       name
       summary
