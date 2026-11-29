@@ -183,6 +183,11 @@ export function sessionNodeData(s: ExportSession, pathForSlug: PathForSlug, onUn
   };
 }
 
+/** The build refuses an export whose party slug does not name its data/ folder (null when it does). */
+export function partySlugError(meta: Pick<ExportMeta, "partySlug">, folder: string): string | null {
+  return meta.partySlug === folder ? null : `data/${folder}: meta.partySlug "${meta.partySlug ?? null}" must equal the folder name`;
+}
+
 /** One Party node per export. The summary falls back to the home campaign's when the party has none. */
 export function partyNodeData(m: ExportMeta) {
   return {

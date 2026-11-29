@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { campaignPartNodeData, entityNodeData, partyNodeData, routeMap, sessionNodeData, sessionOrder, type ExportEntity, type ExportMeta, type ExportSession } from "./export";
+import { campaignPartNodeData, entityNodeData, partyNodeData, partySlugError, routeMap, sessionNodeData, sessionOrder, type ExportEntity, type ExportMeta, type ExportSession } from "./export";
 import { byLatestSession, sessionLabel, sessionRange } from "../src/lib/sessions";
 import { paragraphs, parseLinkedText, rewriteEntityLinks, stripLinks } from "../src/lib/entity-text";
 import { entityPath, partyPath, inboundRelationshipLabel, relationshipLabel } from "../src/lib/entity-types";
@@ -276,5 +276,15 @@ describe("party scoping", () => {
       homeCampaign: meta.campaign,
       latestSession: "camp-a-s1-start",
     });
+  });
+});
+
+describe("partySlugError", () => {
+  it("accepts an export whose party slug names its folder", () => {
+    expect(partySlugError({ partySlug: "alpha" }, "alpha")).toBeNull();
+  });
+  it("rejects a missing or mismatched party slug", () => {
+    expect(partySlugError({ partySlug: null }, "alpha")).toBe('data/alpha: meta.partySlug "null" must equal the folder name');
+    expect(partySlugError({ partySlug: "beta" }, "alpha")).toBe('data/alpha: meta.partySlug "beta" must equal the folder name');
   });
 });
