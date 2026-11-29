@@ -10,13 +10,17 @@ export interface ExportEntity {
   pronounced: string;
   summary: string;
   publicBody: string;
-  facts: { text: string; session: number | null }[];
+  /** `session` is the slug of the session where the party learned the fact. */
+  facts: { text: string; session: string | null }[];
   relationships: { type: string; target: string }[];
-  sessions: number[];
+  /** Slugs of the published sessions the entity appears in, in play order. */
+  sessions: string[];
   images: string[];
   fields: Record<string, unknown>;
 }
 
+// Session numbers restart per campaign (vault 2026-11-29), so a number alone is not unique; the slug is
+// (<campaign site_slug>-s<n>-<title>). sessions.json is in play order.
 export interface ExportSession {
   number: number;
   slug: string;
@@ -46,9 +50,10 @@ export interface ExportMeta {
   slug: string;
   party: string;
   summary: string;
-  latestSession: number;
+  /** Slug of the party's most recent published session. */
+  latestSession: string | null;
   exportedAt: string;
-  /** The party's campaigns, in order of first session; absent in exports before the campaign split. */
+  /** The party's campaigns, in play order of first session; absent in exports before the campaign split. */
   campaigns?: ExportCampaign[];
 }
 
@@ -74,11 +79,19 @@ function detailLabel(key: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/** Session slug → its index in sessions.json (play order). */
+export type SessionOrder = Map<string, number>;
+
+export function sessionOrder(sessions: ExportSession[]): SessionOrder {
+  return new Map(sessions.map((s, i) => [s.slug, i]));
+}
+
 export function entityNodeData(
   e: ExportEntity,
   pathForSlug: PathForSlug,
   imageDir: string,
   onUnresolved?: (slug: string) => void,
+  order: SessionOrder = new Map(),
 ) {
   const kind = ENTITY_KINDS[e.type];
   if (!kind) return null;
@@ -92,9 +105,10 @@ export function entityNodeData(
       pronounced: orNull(e.pronounced),
       summary: orNull(link(e.summary ?? "")),
       publicBody: orNull(link(e.publicBody ?? "")),
-      facts: (e.facts ?? []).map((f) => ({ text: link(f.text), sessionNumber: f.session ?? null })),
+      facts: (e.facts ?? []).map((f) => ({ text: link(f.text), sessionSlug: f.session ?? null })),
       relationshipRefs: (e.relationships ?? []).map((r) => ({ type: r.type, target: r.target })),
-      sessionNumbers: e.sessions ?? [],
+      sessionSlugs: e.sessions ?? [],
+      sessionOrders: (e.sessions ?? []).map((s) => order.get(s)).filter((n): n is number => n != null),
       imagePaths: (e.images ?? []).map((p) => `${imageDir}/${p}`),
       details: Object.entries(e.fields ?? {})
         .map(([key, value]) => ({ label: detailLabel(key), values: toValues(value, link) }))
@@ -103,10 +117,12 @@ export function entityNodeData(
   };
 }
 
-export function sessionNodeData(s: ExportSession, pathForSlug: PathForSlug, onUnresolved?: (slug: string) => void) {
+/** `order` is the session's index in sessions.json: play order across campaigns. */
+export function sessionNodeData(s: ExportSession, pathForSlug: PathForSlug, onUnresolved?: (slug: string) => void, order = 0) {
   const link = (t: string) => rewriteEntityLinks(t, pathForSlug, onUnresolved);
   return {
     number: s.number,
+    order,
     slug: s.slug,
     campaignSlug: orNull(s.campaign),
     name: s.title,

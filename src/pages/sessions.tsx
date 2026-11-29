@@ -97,7 +97,7 @@ export function Head() {
 
 export const query = graphql`
   query SessionsList {
-    sessions: allSession(sort: { number: DESC }) {
+    sessions: allSession(sort: { order: DESC }) {
       nodes {
         name
         slug

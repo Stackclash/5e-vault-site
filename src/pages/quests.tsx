@@ -5,7 +5,7 @@ import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 import { PageHeader } from "../components/page-header";
 import { EntityCard } from "../components/entity-card";
-import { byLatestSession, latestSession } from "../lib/sessions";
+import { byLatestSession, sessionLabel } from "../lib/sessions";
 
 export default function QuestsPage({ data }: PageProps<Queries.QuestsListQuery>) {
   const quests = byLatestSession(data.quests.nodes);
@@ -26,13 +26,13 @@ export default function QuestsPage({ data }: PageProps<Queries.QuestsListQuery>)
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
             {quests.map((quest) => {
-              const last = latestSession(quest);
+              const last = quest.appearances[quest.appearances.length - 1];
               return (
                 <EntityCard
                   key={quest.slug}
                   entity={quest}
                   icon={Swords}
-                  eyebrow={last != null ? `Last pursued in Session ${last}` : "Quest"}
+                  eyebrow={last ? `Last pursued in ${sessionLabel(last)}` : "Quest"}
                 />
               );
             })}
@@ -53,7 +53,13 @@ export const query = graphql`
       nodes {
         ...EntityRefFields
         summary
-        sessionNumbers
+        sessionOrders
+        appearances {
+          number
+          campaignPart {
+            name
+          }
+        }
       }
     }
   }

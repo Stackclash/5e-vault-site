@@ -32,7 +32,8 @@ describe("vault export in data/", () => {
     const sessions = read<ExportSession[]>("sessions.json");
     const meta = read<ExportMeta>("meta.json");
     const slugs = new Set(entities.map((e) => e.slug));
-    const sessionNumbers = new Set(sessions.map((s) => s.number));
+    // Session numbers restart per campaign (vault 2026-11-29): sessions are referenced by slug.
+    const sessionSlugs = new Set(sessions.map((s) => s.slug));
 
     describe(slug, () => {
       it("meta matches its folder", () => {
@@ -46,19 +47,24 @@ describe("vault export in data/", () => {
         it("every session belongs to a listed campaign", () => {
           const known = new Set(campaigns.map((c) => c.slug));
           expect(campaigns.length).toBe(known.size);
-          expect(sessions.filter((s) => !s.campaign || !known.has(s.campaign)).map((s) => `S${s.number}: ${s.campaign}`)).toEqual([]);
+          expect(sessions.filter((s) => !s.campaign || !known.has(s.campaign)).map((s) => `${s.slug}: ${s.campaign}`)).toEqual([]);
         });
 
-        it("each campaign's session range matches its sessions and ranges do not overlap", () => {
+        it("each campaign's session range matches its sessions, and numbers are unique within a campaign", () => {
           const bad: string[] = [];
           for (const c of campaigns) {
             const nums = sessions.filter((s) => s.campaign === c.slug).map((s) => s.number);
             const first = nums.length ? Math.min(...nums) : null, last = nums.length ? Math.max(...nums) : null;
             if (first !== c.firstSession || last !== c.lastSession) bad.push(`${c.slug}: says ${c.firstSession}–${c.lastSession}, has ${first}–${last}`);
+            if (new Set(nums).size !== nums.length) bad.push(`${c.slug}: repeats a session number`);
           }
-          const ranged = campaigns.filter((c) => c.firstSession != null).sort((a, b) => a.firstSession! - b.firstSession!);
-          for (let i = 1; i < ranged.length; i++) if (ranged[i].firstSession! <= ranged[i - 1].lastSession!) bad.push(`${ranged[i - 1].slug} overlaps ${ranged[i].slug}`);
           expect(bad).toEqual([]);
+        });
+
+        it("campaigns are listed in play order", () => {
+          const firstIndex = (c: { slug: string }) => sessions.findIndex((s) => s.campaign === c.slug);
+          const played = campaigns.filter((c) => firstIndex(c) >= 0).map(firstIndex);
+          expect(played).toEqual([...played].sort((a, b) => a - b));
         });
       }
 
@@ -67,15 +73,20 @@ describe("vault export in data/", () => {
         expect(slugs.size).toBe(entities.length);
       });
 
-      it("every session has a unique number and slug", () => {
-        expect(sessionNumbers.size).toBe(sessions.length);
-        expect(new Set(sessions.map((s) => s.slug)).size).toBe(sessions.length);
+      it("every session has a unique slug", () => {
+        expect(sessionSlugs.size).toBe(sessions.length);
+      });
+
+      it("sessions are in play order and meta names the latest", () => {
+        const dates = sessions.map((s) => s.date).filter(Boolean);
+        expect(dates).toEqual([...dates].sort());
+        expect(meta.latestSession).toBe(sessions.length ? sessions[sessions.length - 1].slug : null);
       });
 
       it("every relationship and session entity points at an exported entity", () => {
         const dangling = [
           ...entities.flatMap((e) => e.relationships.filter((r) => !slugs.has(r.target)).map((r) => `${e.slug} → ${r.target}`)),
-          ...sessions.flatMap((s) => s.entities.filter((r) => !slugs.has(r.target)).map((r) => `S${s.number} → ${r.target}`)),
+          ...sessions.flatMap((s) => s.entities.filter((r) => !slugs.has(r.target)).map((r) => `${s.slug} → ${r.target}`)),
         ];
         expect(dangling).toEqual([]);
       });
@@ -87,8 +98,8 @@ describe("vault export in data/", () => {
 
       it("every session reference points at an exported session", () => {
         const bad = entities.flatMap((e) => [
-          ...e.sessions.filter((n) => !sessionNumbers.has(n)).map((n) => `${e.slug}: S${n}`),
-          ...e.facts.filter((f) => f.session != null && !sessionNumbers.has(f.session)).map((f) => `${e.slug} fact: S${f.session}`),
+          ...e.sessions.filter((s) => !sessionSlugs.has(s)).map((s) => `${e.slug}: ${s}`),
+          ...e.facts.filter((f) => f.session != null && !sessionSlugs.has(f.session)).map((f) => `${e.slug} fact: ${f.session}`),
         ]);
         expect(bad).toEqual([]);
       });

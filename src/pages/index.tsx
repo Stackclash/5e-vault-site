@@ -67,21 +67,24 @@ export const query = graphql`
       nodes {
         ...EntityRefFields
         summary
-        sessionNumbers
+        sessionOrders
       }
     }
     npcs: allNpc {
       nodes {
         ...EntityRefFields
         summary
-        sessionNumbers
+        sessionOrders
       }
     }
-    sessions: allSession(sort: { number: DESC }) {
+    sessions: allSession(sort: { order: DESC }) {
       nodes {
         name
         slug
         number
+        campaignPart {
+          name
+        }
         summary
         date(formatString: "MMMM D, YYYY")
       }
@@ -90,7 +93,7 @@ export const query = graphql`
       nodes {
         ...EntityRefFields
         summary
-        sessionNumbers
+        sessionOrders
       }
     }
   }

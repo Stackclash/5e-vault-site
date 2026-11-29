@@ -14,7 +14,7 @@
       }
     ],
     "sessions": [
-      25
+      "curse-of-strahd-s25-the-calm-before-the-storm"
     ],
     "images": [],
     "fields": {}
@@ -34,7 +34,7 @@
       }
     ],
     "sessions": [
-      27
+      "curse-of-strahd-s27-trip-to-the-winery"
     ],
     "images": [],
     "fields": {}
@@ -49,11 +49,11 @@
     "facts": [
       {
         "text": "The town of Zmei lies right next to Argynvostholt.",
-        "session": 16
+        "session": "curse-of-strahd-s16-dark-castle-in-the-storm"
       },
       {
         "text": "Argynvost's spirit asked the party to redeem his fallen knights and relight the beacon of Argynvostholt's high tower.",
-        "session": 16
+        "session": "curse-of-strahd-s16-dark-castle-in-the-storm"
       }
     ],
     "relationships": [
@@ -63,8 +63,8 @@
       }
     ],
     "sessions": [
-      16,
-      17
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s17-secrets-long-dead"
     ],
     "images": [],
     "fields": {}
@@ -79,8 +79,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      18,
-      23
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s23-thieves-in-the-bog"
     ],
     "images": [
       "images/baba-lysaga-1.webp"
@@ -97,17 +97,17 @@
     "facts": [
       {
         "text": "A crystal pulsing with dark energy was the heart of the hut.",
-        "session": 23
+        "session": "curse-of-strahd-s23-thieves-in-the-bog"
       },
       {
         "text": "An ethereal chest inside could not be reached by mortal hands.",
-        "session": 23
+        "session": "curse-of-strahd-s23-thieves-in-the-bog"
       }
     ],
     "relationships": [],
     "sessions": [
-      18,
-      23
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s23-thieves-in-the-bog"
     ],
     "images": [
       "images/baba-lysagas-creeping-hut-1.webp"
@@ -124,15 +124,15 @@
     "facts": [
       {
         "text": "Baron Vargas believes his festivals' enforced happiness will free Vallaki from Strahd.",
-        "session": 7
+        "session": "curse-of-strahd-s7-making-friends-with-the-necromancer"
       },
       {
         "text": "Baron Vargas proposed that Ireena marry his son Victor.",
-        "session": 7
+        "session": "curse-of-strahd-s7-making-friends-with-the-necromancer"
       },
       {
         "text": "Baron Vargas hid in his mansion under guard during Strahd's attack, which enraged Vallaki's villagers.",
-        "session": 9
+        "session": "curse-of-strahd-s9-the-mob-of-vallaki"
       }
     ],
     "relationships": [
@@ -146,9 +146,9 @@
       }
     ],
     "sessions": [
-      7,
-      8,
-      9
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s9-the-mob-of-vallaki"
     ],
     "images": [
       "images/baron-vargas-vallakovich-1.webp"
@@ -165,11 +165,11 @@
     "facts": [
       {
         "text": "Many Barovians have no souls; souls in Barovia are reborn into new bodies.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "With Strahd destroyed, the fog that had bound Barovia for centuries lifted.",
-        "session": 34
+        "session": "curse-of-strahd-s34-farewell-to-barovia"
       }
     ],
     "relationships": [],
@@ -189,7 +189,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      25
+      "curse-of-strahd-s25-the-calm-before-the-storm"
     ],
     "images": [],
     "fields": {}
@@ -209,7 +209,7 @@
       }
     ],
     "sessions": [
-      3
+      "curse-of-strahd-s3-the-look-of-desperation"
     ],
     "images": [],
     "fields": {}
@@ -229,7 +229,7 @@
       }
     ],
     "sessions": [
-      31
+      "curse-of-strahd-s31-preparing-for-the-end"
     ],
     "images": [],
     "fields": {}
@@ -249,7 +249,7 @@
       }
     ],
     "sessions": [
-      3
+      "curse-of-strahd-s3-the-look-of-desperation"
     ],
     "images": [],
     "fields": {}
@@ -259,12 +259,12 @@
     "name": "Book of Epic Boredom",
     "type": "story-item",
     "pronounced": "",
-    "summary": "A book of epic boredom the party kept from the smugglers' haul in the Bruokdon warehouse (S41).",
+    "summary": "A book of epic boredom the party kept from the smugglers' haul in the Bruokdon warehouse (HfV S7).",
     "publicBody": "",
     "facts": [],
     "relationships": [],
     "sessions": [
-      41
+      "hunt-for-vecna-s7-the-warehouse-raid"
     ],
     "images": [],
     "fields": {}
@@ -279,7 +279,7 @@
     "facts": [
       {
         "text": "Bruokdon lies a couple of days' travel northeast of Thornmere.",
-        "session": 35
+        "session": "hunt-for-vecna-s1-the-forgotten-man-of-thornmere"
       }
     ],
     "relationships": [
@@ -289,16 +289,16 @@
       }
     ],
     "sessions": [
-      36,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42,
-      43,
-      44,
-      45
+      "hunt-for-vecna-s2-the-big-city",
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s4-into-the-kidnappers-den",
+      "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s7-the-warehouse-raid",
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job"
     ],
     "images": [
       "images/bruokdon-1.png"
@@ -315,7 +315,7 @@
     "facts": [
       {
         "text": "Victor's teleportation circle links to a network that can send travellers to Castle Ravenloft.",
-        "session": 10
+        "session": "curse-of-strahd-s10-finding-victor"
       }
     ],
     "relationships": [
@@ -325,9 +325,9 @@
       }
     ],
     "sessions": [
-      10,
-      32,
-      33
+      "curse-of-strahd-s10-finding-victor",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [],
     "fields": {}
@@ -347,7 +347,7 @@
       }
     ],
     "sessions": [
-      25
+      "curse-of-strahd-s25-the-calm-before-the-storm"
     ],
     "images": [
       "images/clovin-belview-1.webp"
@@ -364,7 +364,7 @@
     "facts": [
       {
         "text": "Vampire spawn lurk at the Coffin Maker's Shop.",
-        "session": 6
+        "session": "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men"
       }
     ],
     "relationships": [
@@ -374,8 +374,8 @@
       }
     ],
     "sessions": [
-      6,
-      10
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
+      "curse-of-strahd-s10-finding-victor"
     ],
     "images": [],
     "fields": {}
@@ -395,7 +395,7 @@
       }
     ],
     "sessions": [
-      44
+      "hunt-for-vecna-s10-the-other-roark"
     ],
     "images": [],
     "fields": {}
@@ -415,7 +415,7 @@
       }
     ],
     "sessions": [
-      27
+      "curse-of-strahd-s27-trip-to-the-winery"
     ],
     "images": [],
     "fields": {}
@@ -430,7 +430,7 @@
     "facts": [
       {
         "text": "Marin accepted power from the Dark Powers to bring Yan's head to life permanently.",
-        "session": 14
+        "session": "curse-of-strahd-s14-secrets-of-the-tower"
       }
     ],
     "relationships": [],
@@ -453,7 +453,7 @@
       }
     ],
     "sessions": [
-      27
+      "curse-of-strahd-s27-trip-to-the-winery"
     ],
     "images": [
       "images/davian-martikov-1.webp"
@@ -470,15 +470,15 @@
     "facts": [
       {
         "text": "The cultists who lived in Death House revered Strahd.",
-        "session": 1
+        "session": "curse-of-strahd-s1-welcome-to-barovia"
       },
       {
         "text": "Rose and Thorn were locked in the attic of Death House, and their remains were found there.",
-        "session": 1
+        "session": "curse-of-strahd-s1-welcome-to-barovia"
       },
       {
         "text": "The ghosts of Carl and Elisabeth, the house's previous owners, haunt Death House.",
-        "session": 3
+        "session": "curse-of-strahd-s3-the-look-of-desperation"
       }
     ],
     "relationships": [
@@ -488,9 +488,9 @@
       }
     ],
     "sessions": [
-      1,
-      2,
-      3
+      "curse-of-strahd-s1-welcome-to-barovia",
+      "curse-of-strahd-s2-secrets-in-the-dark",
+      "curse-of-strahd-s3-the-look-of-desperation"
     ],
     "images": [],
     "fields": {}
@@ -505,12 +505,12 @@
     "facts": [
       {
         "text": "Donavich's son is a vampire spawn, and the screams beneath the church are his.",
-        "session": 3
+        "session": "curse-of-strahd-s3-the-look-of-desperation"
       }
     ],
     "relationships": [],
     "sessions": [
-      3
+      "curse-of-strahd-s3-the-look-of-desperation"
     ],
     "images": [
       "images/donavich-1.webp"
@@ -527,7 +527,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      46
+      "hunt-for-vecna-s12-duskferry"
     ],
     "images": [],
     "fields": {}
@@ -547,7 +547,7 @@
       }
     ],
     "sessions": [
-      46
+      "hunt-for-vecna-s12-duskferry"
     ],
     "images": [],
     "fields": {}
@@ -562,7 +562,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      35
+      "hunt-for-vecna-s1-the-forgotten-man-of-thornmere"
     ],
     "images": [],
     "fields": {}
@@ -582,7 +582,7 @@
       }
     ],
     "sessions": [
-      27
+      "curse-of-strahd-s27-trip-to-the-winery"
     ],
     "images": [],
     "fields": {}
@@ -597,13 +597,13 @@
     "facts": [
       {
         "text": "Once freed, Emil returned to the werewolf pack and took control of it.",
-        "session": 34
+        "session": "curse-of-strahd-s34-farewell-to-barovia"
       }
     ],
     "relationships": [],
     "sessions": [
-      33,
-      34
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia"
     ],
     "images": [
       "images/emil-toranescu-1.webp"
@@ -620,7 +620,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      40
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency"
     ],
     "images": [],
     "fields": {}
@@ -635,7 +635,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      20
+      "curse-of-strahd-s20-escape-the-darkness"
     ],
     "images": [],
     "fields": {}
@@ -650,19 +650,19 @@
     "facts": [
       {
         "text": "Ezmerelda is searching for her mentor, Rudolph van Richten.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "Ezmerelda tried to assassinate Strahd and failed.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "Ezmerelda knows the cure for lycanthropy: wolfsbane, the ground heart of the werewolf that bit the victim, and fiend's chilli from the slopes of Mt. Ghakis.",
-        "session": 15
+        "session": "curse-of-strahd-s15-the-seige-of-the-werewolves"
       },
       {
         "text": "Ezmerelda left the tower heading east to find van Richten.",
-        "session": 16
+        "session": "curse-of-strahd-s16-dark-castle-in-the-storm"
       }
     ],
     "relationships": [
@@ -672,13 +672,13 @@
       }
     ],
     "sessions": [
-      13,
-      15,
-      16,
-      31,
-      32,
-      33,
-      34
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves",
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s31-preparing-for-the-end",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia"
     ],
     "images": [
       "images/ezmerelda-davenir-1.webp"
@@ -695,8 +695,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      45,
-      46
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s12-duskferry"
     ],
     "images": [],
     "fields": {}
@@ -711,8 +711,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      12,
-      31
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s31-preparing-for-the-end"
     ],
     "images": [
       "images/gadof-blinsky-1.webp"
@@ -729,11 +729,11 @@
     "facts": [
       {
         "text": "Gertruda and Victor Vallakovich were secret lovers.",
-        "session": 10
+        "session": "curse-of-strahd-s10-finding-victor"
       },
       {
         "text": "Gertruda used Victor's teleportation circle and ended up at Castle Ravenloft.",
-        "session": 10
+        "session": "curse-of-strahd-s10-finding-victor"
       }
     ],
     "relationships": [
@@ -763,7 +763,7 @@
       }
     ],
     "sessions": [
-      36
+      "hunt-for-vecna-s2-the-big-city"
     ],
     "images": [],
     "fields": {}
@@ -791,7 +791,7 @@
     "facts": [
       {
         "text": "In the caves beneath Greyfen Hollow, the cult melts stolen magic items down in machines and pipes the result to a glowing green pool crackling with arcane energy.",
-        "session": 48
+        "session": "hunt-for-vecna-s14-an-old-face-in-the-dark"
       }
     ],
     "relationships": [
@@ -801,10 +801,10 @@
       }
     ],
     "sessions": [
-      46,
-      47,
-      48,
-      49
+      "hunt-for-vecna-s12-duskferry",
+      "hunt-for-vecna-s13-beneath-greyfen-hollow",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark",
+      "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [],
     "fields": {}
@@ -819,7 +819,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      29
+      "curse-of-strahd-s29-yester-hill-ritual"
     ],
     "images": [],
     "fields": {}
@@ -834,11 +834,11 @@
     "facts": [
       {
         "text": "Strahd ordered Henrik to steal St. Andral's bones.",
-        "session": 6
+        "session": "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men"
       },
       {
         "text": "Henrik knew his patron only as the nobleman Vasili von Holtz, and later learned he was Strahd.",
-        "session": 6
+        "session": "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men"
       }
     ],
     "relationships": [
@@ -848,7 +848,7 @@
       }
     ],
     "sessions": [
-      6
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men"
     ],
     "images": [
       "images/henrik-van-der-voort-1.webp"
@@ -865,7 +865,7 @@
     "facts": [
       {
         "text": "Hesper Crane's ledger named the network's next contact in Duskferry, known only as 'the Tallyman.'",
-        "session": 45
+        "session": "hunt-for-vecna-s11-the-cinderworks-job"
       }
     ],
     "relationships": [
@@ -879,7 +879,7 @@
       }
     ],
     "sessions": [
-      45
+      "hunt-for-vecna-s11-the-cinderworks-job"
     ],
     "images": [],
     "fields": {}
@@ -894,12 +894,12 @@
     "facts": [
       {
         "text": "Its light froze Strahd in place.",
-        "session": 33
+        "session": "curse-of-strahd-s33-the-fall-of-strahd"
       }
     ],
     "relationships": [],
     "sessions": [
-      33
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [],
     "fields": {}
@@ -914,8 +914,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      7,
-      9
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s9-the-mob-of-vallaki"
     ],
     "images": [],
     "fields": {}
@@ -930,19 +930,19 @@
     "facts": [
       {
         "text": "Strahd wants Ireena and has bitten her twice.",
-        "session": 3
+        "session": "curse-of-strahd-s3-the-look-of-desperation"
       },
       {
         "text": "Ireena's adoptive father had just died, and she wanted him buried before she left.",
-        "session": 3
+        "session": "curse-of-strahd-s3-the-look-of-desperation"
       },
       {
         "text": "Tatyana is an early reincarnation of Ireena.",
-        "session": 22
+        "session": "curse-of-strahd-s22-ghostly-past"
       },
       {
         "text": "While the party was away, Strahd took Ireena from Van Richten's Tower and meant to marry her as Tatiana.",
-        "session": 23
+        "session": "curse-of-strahd-s23-thieves-in-the-bog"
       }
     ],
     "relationships": [
@@ -956,13 +956,13 @@
       }
     ],
     "sessions": [
-      3,
-      5,
-      12,
-      13,
-      14,
-      16,
-      33
+      "curse-of-strahd-s3-the-look-of-desperation",
+      "curse-of-strahd-s5-never-trust-a-hunter",
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower",
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [
       "images/ireena-kolyana-1.webp"
@@ -979,8 +979,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      3,
-      10
+      "curse-of-strahd-s3-the-look-of-desperation",
+      "curse-of-strahd-s10-finding-victor"
     ],
     "images": [
       "images/ismark-kolyanovich-1.webp"
@@ -996,28 +996,28 @@
     "publicBody": "",
     "facts": [
       {
-        "text": "Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (S49).",
-        "session": 49
+        "text": "Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (HfV S15).",
+        "session": "hunt-for-vecna-s15-willed-into-being"
       },
       {
         "text": "Redgrave cut Izek's fiendish arm off with the Sunsword, and the severed arm carried Izek, Redgrave, and Yevelda into Limbo.",
-        "session": 49
+        "session": "hunt-for-vecna-s15-willed-into-being"
       },
       {
         "text": "In Limbo, Redgrave remade Izek's body and stripped away everything demonic; Izek is fully human.",
-        "session": 49
+        "session": "hunt-for-vecna-s15-willed-into-being"
       }
     ],
     "relationships": [],
     "sessions": [
-      9,
-      12,
-      13,
-      14,
-      15,
-      16,
-      48,
-      49
+      "curse-of-strahd-s9-the-mob-of-vallaki",
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves",
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark",
+      "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [
       "images/izek-strazni-1.webp"
@@ -1043,7 +1043,7 @@
       }
     ],
     "sessions": [
-      33
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [],
     "fields": {}
@@ -1058,7 +1058,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      24
+      "curse-of-strahd-s24-secret-allies"
     ],
     "images": [],
     "fields": {}
@@ -1073,17 +1073,17 @@
     "facts": [
       {
         "text": "The wand can manipulate and repair the structure of the tower.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "Used at growing strength, the wand revealed a hidden door in the tower.",
-        "session": 14
+        "session": "curse-of-strahd-s14-secrets-of-the-tower"
       }
     ],
     "relationships": [],
     "sessions": [
-      13,
-      14
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower"
     ],
     "images": [],
     "fields": {}
@@ -1098,8 +1098,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      13,
-      15
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves"
     ],
     "images": [
       "images/kiril-stoyanovich-1.webp"
@@ -1121,9 +1121,9 @@
       }
     ],
     "sessions": [
-      25,
-      26,
-      27
+      "curse-of-strahd-s25-the-calm-before-the-storm",
+      "curse-of-strahd-s26-shopping-day",
+      "curse-of-strahd-s27-trip-to-the-winery"
     ],
     "images": [],
     "fields": {}
@@ -1138,11 +1138,11 @@
     "facts": [
       {
         "text": "Fiona Wachter openly admitted her allegiance to Strahd.",
-        "session": 11
+        "session": "curse-of-strahd-s11-deal-with-the-devil"
       },
       {
         "text": "Fiona Wachter wanted to rule Vallaki, saying the town needed a new direction away from the Vallakovichs.",
-        "session": 11
+        "session": "curse-of-strahd-s11-deal-with-the-devil"
       }
     ],
     "relationships": [
@@ -1152,9 +1152,9 @@
       }
     ],
     "sessions": [
-      9,
-      11,
-      33
+      "curse-of-strahd-s9-the-mob-of-vallaki",
+      "curse-of-strahd-s11-deal-with-the-devil",
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [
       "images/lady-fiona-wachter-1.webp"
@@ -1166,17 +1166,17 @@
     "name": "Limbo",
     "type": "plane",
     "pronounced": "",
-    "summary": "A plane of raw, unformed matter where reality holds only by force of will. Redgrave, Yevelda, and Izek were carried there by Izek's severed arm (S49).",
+    "summary": "A plane of raw, unformed matter where reality holds only by force of will. Redgrave, Yevelda, and Izek were carried there by Izek's severed arm (HfV S15).",
     "publicBody": "",
     "facts": [
       {
         "text": "In Limbo, reality exists only through force of will.",
-        "session": 49
+        "session": "hunt-for-vecna-s15-willed-into-being"
       }
     ],
     "relationships": [],
     "sessions": [
-      49
+      "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [],
     "fields": {}
@@ -1191,7 +1191,7 @@
     "facts": [
       {
         "text": "The Silent Ascendency captured Velmont and took over his magic-item smuggling operation.",
-        "session": 43
+        "session": "hunt-for-vecna-s9-the-two-lord-velmonts"
       }
     ],
     "relationships": [
@@ -1209,10 +1209,10 @@
       }
     ],
     "sessions": [
-      42,
-      43,
-      44,
-      45
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job"
     ],
     "images": [
       "images/lord-caldris-velmont-1.png"
@@ -1229,7 +1229,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      9
+      "curse-of-strahd-s9-the-mob-of-vallaki"
     ],
     "images": [],
     "fields": {}
@@ -1239,17 +1239,17 @@
     "name": "Lyssandra's Pendant",
     "type": "story-item",
     "pronounced": "",
-    "summary": "A pendant Mistress Lyssandra Veil gave Roark. Through it he can send word to the Umbral Athenaeum, as he did from Greyfen Hollow (S49).",
+    "summary": "A pendant Mistress Lyssandra Veil gave Roark. Through it he can send word to the Umbral Athenaeum, as he did from Greyfen Hollow (HfV S15).",
     "publicBody": "",
     "facts": [
       {
         "text": "Mistress Lyssandra Veil gave Roark the pendant while the two of them went to collect Corwin Vantor's device.",
-        "session": 44
+        "session": "hunt-for-vecna-s10-the-other-roark"
       }
     ],
     "relationships": [],
     "sessions": [
-      49
+      "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [],
     "fields": {}
@@ -1264,7 +1264,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      10
+      "curse-of-strahd-s10-finding-victor"
     ],
     "images": [
       "images/mad-mary-1.webp"
@@ -1281,12 +1281,12 @@
     "facts": [
       {
         "text": "Madam Eva knows things about the party's pasts that she has no ordinary way of knowing.",
-        "session": 4
+        "session": "curse-of-strahd-s4-knowing-the-road"
       }
     ],
     "relationships": [],
     "sessions": [
-      4
+      "curse-of-strahd-s4-knowing-the-road"
     ],
     "images": [],
     "fields": {
@@ -1305,19 +1305,19 @@
     "facts": [
       {
         "text": "Marrow was the Silent Ascendency's cell leader in Bruokdon.",
-        "session": 44
+        "session": "hunt-for-vecna-s10-the-other-roark"
       },
       {
         "text": "Marrow captured and impersonated Lord Caldris Velmont, then Professor Gousse Windcaller, and escaped into a crowd when Faerah saw through it.",
-        "session": 43
+        "session": "hunt-for-vecna-s9-the-two-lord-velmonts"
       },
       {
         "text": "Marrow took Roark Battleborn's identity; Faerah saw through it and killed Marrow in single combat.",
-        "session": 44
+        "session": "hunt-for-vecna-s10-the-other-roark"
       },
       {
         "text": "The dwarf's confession to leading the Bruokdon cell was a lie.",
-        "session": 44
+        "session": "hunt-for-vecna-s10-the-other-roark"
       }
     ],
     "relationships": [
@@ -1327,8 +1327,8 @@
       }
     ],
     "sessions": [
-      43,
-      44
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark"
     ],
     "images": [],
     "fields": {}
@@ -1338,17 +1338,17 @@
     "name": "Marrow's Amber Gem",
     "type": "story-item",
     "pronounced": "",
-    "summary": "An amber gem that was lodged at the base of Marrow's neck. Redgrave took it from the body after Faerah killed Marrow in Bruokdon (S44).",
+    "summary": "An amber gem that was lodged at the base of Marrow's neck. Redgrave took it from the body after Faerah killed Marrow in Bruokdon (HfV S10).",
     "publicBody": "",
     "facts": [
       {
         "text": "The gem can hold a creature's essence, and it held Roark Battleborn's.",
-        "session": 44
+        "session": "hunt-for-vecna-s10-the-other-roark"
       }
     ],
     "relationships": [],
     "sessions": [
-      44
+      "hunt-for-vecna-s10-the-other-roark"
     ],
     "images": [],
     "fields": {}
@@ -1363,7 +1363,7 @@
     "facts": [
       {
         "text": "Martin Thricefold is a follower of the god who is Roark's father.",
-        "session": 39
+        "session": "hunt-for-vecna-s5-the-freeing-of-martin-thricefold"
       }
     ],
     "relationships": [
@@ -1373,9 +1373,9 @@
       }
     ],
     "sessions": [
-      37,
-      38,
-      39
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s4-into-the-kidnappers-den",
+      "hunt-for-vecna-s5-the-freeing-of-martin-thricefold"
     ],
     "images": [],
     "fields": {}
@@ -1390,12 +1390,12 @@
     "facts": [
       {
         "text": "Milivoj knew that St. Andral's stolen bones had been taken to Henrik van der Voort's coffin shop.",
-        "session": 6
+        "session": "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men"
       }
     ],
     "relationships": [],
     "sessions": [
-      6
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men"
     ],
     "images": [
       "images/milivoj-1.webp"
@@ -1407,7 +1407,7 @@
     "name": "Mistress Lyssandra Veil",
     "type": "npc",
     "pronounced": "liss-AN-drah VAYL",
-    "summary": "A mistress of the Umbral Athenaeum who planned with the party and Professor Gousse to flush out the doppelganger hiding among its members. Ascendency agents later held her captive until the party freed her from a smuggling wagon (S44).",
+    "summary": "A mistress of the Umbral Athenaeum who planned with the party and Professor Gousse to flush out the doppelganger hiding among its members. Ascendency agents later held her captive until the party freed her from a smuggling wagon (HfV S10).",
     "publicBody": "",
     "facts": [],
     "relationships": [
@@ -1417,8 +1417,8 @@
       }
     ],
     "sessions": [
-      43,
-      44
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark"
     ],
     "images": [
       "images/mistress-lyssandra-veil-1.png"
@@ -1435,11 +1435,11 @@
     "facts": [
       {
         "text": "Naerissa does not know whether Faerah's sister survived; she knows only that the sister did not leave with them.",
-        "session": 46
+        "session": "hunt-for-vecna-s12-duskferry"
       },
       {
         "text": "The larger Unbroken Circle congregation lives in the Greenfall wilds.",
-        "session": 46
+        "session": "hunt-for-vecna-s12-duskferry"
       }
     ],
     "relationships": [
@@ -1453,7 +1453,7 @@
       }
     ],
     "sessions": [
-      46
+      "hunt-for-vecna-s12-duskferry"
     ],
     "images": [],
     "fields": {}
@@ -1473,7 +1473,7 @@
       }
     ],
     "sessions": [
-      33
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [],
     "fields": {}
@@ -1488,7 +1488,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      46
+      "hunt-for-vecna-s12-duskferry"
     ],
     "images": [],
     "fields": {}
@@ -1503,13 +1503,13 @@
     "facts": [
       {
         "text": "Argynvost was a silver dragon and the leader of the Order of the Silver Dragon.",
-        "session": 16
+        "session": "curse-of-strahd-s16-dark-castle-in-the-storm"
       }
     ],
     "relationships": [],
     "sessions": [
-      13,
-      16
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s16-dark-castle-in-the-storm"
     ],
     "images": [],
     "fields": {}
@@ -1524,16 +1524,16 @@
     "facts": [
       {
         "text": "Reyes knows the shipments' onward route toward Greyfen Hollow, but not what happens there.",
-        "session": 46
+        "session": "hunt-for-vecna-s12-duskferry"
       },
       {
         "text": "Ostwin Reyes is the Tallyman, the Silent Ascendency's contact in Duskferry.",
-        "session": 46
+        "session": "hunt-for-vecna-s12-duskferry"
       }
     ],
     "relationships": [],
     "sessions": [
-      46
+      "hunt-for-vecna-s12-duskferry"
     ],
     "images": [],
     "fields": {}
@@ -1543,12 +1543,12 @@
     "name": "Penguin Token",
     "type": "story-item",
     "pronounced": "",
-    "summary": "A penguin token the party kept from the smugglers' haul in the Bruokdon warehouse (S41).",
+    "summary": "A penguin token the party kept from the smugglers' haul in the Bruokdon warehouse (HfV S7).",
     "publicBody": "",
     "facts": [],
     "relationships": [],
     "sessions": [
-      41
+      "hunt-for-vecna-s7-the-warehouse-raid"
     ],
     "images": [],
     "fields": {}
@@ -1563,7 +1563,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      45
+      "hunt-for-vecna-s11-the-cinderworks-job"
     ],
     "images": [
       "images/professor-alindra-quicksilver-1.png"
@@ -1580,7 +1580,7 @@
     "facts": [
       {
         "text": "Professor Gousse agreed to investigate the green pool beneath Greyfen Hollow.",
-        "session": 49
+        "session": "hunt-for-vecna-s15-willed-into-being"
       }
     ],
     "relationships": [
@@ -1590,13 +1590,13 @@
       }
     ],
     "sessions": [
-      36,
-      37,
-      40,
-      42,
-      43,
-      44,
-      49
+      "hunt-for-vecna-s2-the-big-city",
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [
       "images/professor-gousse-windcaller-1.png"
@@ -1618,8 +1618,8 @@
       }
     ],
     "sessions": [
-      13,
-      32
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s32-into-the-lions-den"
     ],
     "images": [
       "images/rahadin-1.webp"
@@ -1636,15 +1636,15 @@
     "facts": [
       {
         "text": "Rictavio killed Yan, a Vistani whose preserved head was kept in the tower.",
-        "session": 14
+        "session": "curse-of-strahd-s14-secrets-of-the-tower"
       }
     ],
     "relationships": [],
     "sessions": [
-      31,
-      32,
-      33,
-      34
+      "curse-of-strahd-s31-preparing-for-the-end",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia"
     ],
     "images": [
       "images/rictavio-1.webp"
@@ -1670,7 +1670,7 @@
       }
     ],
     "sessions": [
-      1
+      "curse-of-strahd-s1-welcome-to-barovia"
     ],
     "images": [
       "images/rose-1.webp"
@@ -1687,15 +1687,15 @@
     "facts": [
       {
         "text": "A witch lives in Berez.",
-        "session": 17
+        "session": "curse-of-strahd-s17-secrets-long-dead"
       },
       {
         "text": "The burgomaster and priest of Berez killed Marina to save her from Strahd's thrall, and in his fury Strahd sent a tidal wave that ruined the town into a swamp.",
-        "session": 22
+        "session": "curse-of-strahd-s22-ghostly-past"
       },
       {
         "text": "The ghosts of Berez relive Marina's fate at night.",
-        "session": 22
+        "session": "curse-of-strahd-s22-ghostly-past"
       }
     ],
     "relationships": [
@@ -1705,10 +1705,10 @@
       }
     ],
     "sessions": [
-      17,
-      18,
-      22,
-      23
+      "curse-of-strahd-s17-secrets-long-dead",
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s22-ghostly-past",
+      "curse-of-strahd-s23-thieves-in-the-bog"
     ],
     "images": [],
     "fields": {}
@@ -1723,14 +1723,14 @@
     "facts": [
       {
         "text": "A ghost killed Savid while he searched for a lost Vistani girl.",
-        "session": 17
+        "session": "curse-of-strahd-s17-secrets-long-dead"
       }
     ],
     "relationships": [],
     "sessions": [
-      16,
-      17,
-      21
+      "curse-of-strahd-s16-dark-castle-in-the-storm",
+      "curse-of-strahd-s17-secrets-long-dead",
+      "curse-of-strahd-s21-crossing-the-bridge"
     ],
     "images": [],
     "fields": {}
@@ -1745,25 +1745,25 @@
     "facts": [
       {
         "text": "The Silent Ascendency has been draining stolen magic items to fuel a ritual.",
-        "session": 42
+        "session": "hunt-for-vecna-s8-unmasking-lord-velmont"
       },
       {
         "text": "The Silent Ascendency's name surfaced again and again in the Athenaeum's records on Vecna.",
-        "session": 40
+        "session": "hunt-for-vecna-s6-secrets-of-the-silent-ascendency"
       },
       {
         "text": "Days before Velmont's rescue, the Silent Ascendency grew excited and sharply increased the flow of smuggled magic items.",
-        "session": 43
+        "session": "hunt-for-vecna-s9-the-two-lord-velmonts"
       }
     ],
     "relationships": [],
     "sessions": [
-      40,
-      42,
-      43,
-      44,
-      45,
-      48
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s8-unmasking-lord-velmont",
+      "hunt-for-vecna-s9-the-two-lord-velmonts",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark"
     ],
     "images": [],
     "fields": {}
@@ -1778,11 +1778,11 @@
     "facts": [
       {
         "text": "Redgrave was once Godfrey Gwilym, a knight of the Order of the Silver Dragon.",
-        "session": 17
+        "session": "curse-of-strahd-s17-secrets-long-dead"
       },
       {
         "text": "Godfrey's close friend Emeric left to investigate a danger, Eludrax; Godfrey followed him and fought Eludrax.",
-        "session": 17
+        "session": "curse-of-strahd-s17-secrets-long-dead"
       }
     ],
     "relationships": [
@@ -1807,12 +1807,12 @@
     "facts": [
       {
         "text": "The party returned the skull to Argynvostholt.",
-        "session": 34
+        "session": "curse-of-strahd-s34-farewell-to-barovia"
       }
     ],
     "relationships": [],
     "sessions": [
-      33
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [],
     "fields": {}
@@ -1827,11 +1827,11 @@
     "facts": [
       {
         "text": "The bones of St. Andral protected the church from Barovia's evil until they were stolen from its crypt.",
-        "session": 5
+        "session": "curse-of-strahd-s5-never-trust-a-hunter"
       },
       {
         "text": "St. Andral's bones were stolen again during Father Lucian's sermon; once they were returned, their power drove Strahd and his spawn from the church.",
-        "session": 8
+        "session": "curse-of-strahd-s8-meeting-strahd"
       }
     ],
     "relationships": [
@@ -1841,10 +1841,10 @@
       }
     ],
     "sessions": [
-      5,
-      6,
-      8,
-      9
+      "curse-of-strahd-s5-never-trust-a-hunter",
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s9-the-mob-of-vallaki"
     ],
     "images": [],
     "fields": {}
@@ -1864,7 +1864,7 @@
       }
     ],
     "sessions": [
-      27
+      "curse-of-strahd-s27-trip-to-the-winery"
     ],
     "images": [],
     "fields": {}
@@ -1879,73 +1879,73 @@
     "facts": [
       {
         "text": "Strahd poses as the nobleman Vasili von Holtz.",
-        "session": 6
+        "session": "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men"
       },
       {
         "text": "Strahd led a horde of vampire spawn against St. Andral's Church during the Festival of the Blazing Sun.",
-        "session": 8
+        "session": "curse-of-strahd-s8-meeting-strahd"
       },
       {
         "text": "Strahd's homeland was the kingdom of Mauristatia.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "Strahd's childhood was in the year 473.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "As a boy, Strahd felt his family's pressure, and a younger sibling was on the way.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "Strahd's army fought the Order of the Silver Dragon at the village of Zmei.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "Delus was a commander in Strahd's army.",
-        "session": 13
+        "session": "curse-of-strahd-s13-the-history-of-strahd"
       },
       {
         "text": "Legend says a dark power keeps Strahd imprisoned in Barovia.",
-        "session": 17
+        "session": "curse-of-strahd-s17-secrets-long-dead"
       },
       {
         "text": "Strahd is hunting for Ireena and questioned the party about where she was.",
-        "session": 17
+        "session": "curse-of-strahd-s17-secrets-long-dead"
       },
       {
         "text": "In his tome, Strahd dedicates himself to Barovia, the land he conquered.",
-        "session": 21
+        "session": "curse-of-strahd-s21-crossing-the-bridge"
       },
       {
         "text": "Strahd journeyed to the Amber Temple and made a pact with a malevolent entity there.",
-        "session": 22
+        "session": "curse-of-strahd-s22-ghostly-past"
       },
       {
         "text": "Strahd was jealous of his brother Sergei and fell in love with Sergei's bride, Tatyana.",
-        "session": 22
+        "session": "curse-of-strahd-s22-ghostly-past"
       },
       {
         "text": "At Sergei's wedding, Strahd killed his brother and offered himself to Tatyana; in terror she fled and fell to her death from Castle Ravenloft.",
-        "session": 22
+        "session": "curse-of-strahd-s22-ghostly-past"
       },
       {
         "text": "Strahd invited the party to his wedding to Tatiana, leaving the invitation in the ruins of their tower.",
-        "session": 23
+        "session": "curse-of-strahd-s23-thieves-in-the-bog"
       },
       {
         "text": "A divination told Redgrave: 'When the heart no longer beats, the lord's reign will end, but only where he was born will he find rest.'",
-        "session": 25
+        "session": "curse-of-strahd-s25-the-calm-before-the-storm"
       }
     ],
     "relationships": [],
     "sessions": [
-      8,
-      13,
-      17,
-      22,
-      32,
-      33
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s17-secrets-long-dead",
+      "curse-of-strahd-s22-ghostly-past",
+      "curse-of-strahd-s32-into-the-lions-den",
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [
       "images/strahd-von-zarovich-1.webp"
@@ -1957,12 +1957,12 @@
     "name": "Sunsword",
     "type": "story-item",
     "pronounced": "",
-    "summary": "The radiant blade of the Fortunes of Ravenloft, carried by Redgrave. With it he cut the fiendish arm from Izek Strazni (S49).",
+    "summary": "The radiant blade of the Fortunes of Ravenloft, carried by Redgrave. With it he cut the fiendish arm from Izek Strazni (HfV S15).",
     "publicBody": "",
     "facts": [],
     "relationships": [],
     "sessions": [
-      49
+      "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [],
     "fields": {}
@@ -1982,7 +1982,7 @@
       }
     ],
     "sessions": [
-      12
+      "curse-of-strahd-s12-sanctuary"
     ],
     "images": [
       "images/szoldar-szoldarovich-1.webp"
@@ -1999,8 +1999,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      41,
-      42
+      "hunt-for-vecna-s7-the-warehouse-raid",
+      "hunt-for-vecna-s8-unmasking-lord-velmont"
     ],
     "images": [],
     "fields": {}
@@ -2015,8 +2015,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      20,
-      25
+      "curse-of-strahd-s20-escape-the-darkness",
+      "curse-of-strahd-s25-the-calm-before-the-storm"
     ],
     "images": [],
     "fields": {}
@@ -2031,17 +2031,17 @@
     "facts": [
       {
         "text": "The Abbot plans to placate Strahd by giving him a 'perfect' bride.",
-        "session": 25
+        "session": "curse-of-strahd-s25-the-calm-before-the-storm"
       },
       {
         "text": "The Abbot was one of the allies expected to turn on Strahd once the wedding began.",
-        "session": 31
+        "session": "curse-of-strahd-s31-preparing-for-the-end"
       }
     ],
     "relationships": [],
     "sessions": [
-      25,
-      31
+      "curse-of-strahd-s25-the-calm-before-the-storm",
+      "curse-of-strahd-s31-preparing-for-the-end"
     ],
     "images": [],
     "fields": {}
@@ -2056,19 +2056,19 @@
     "facts": [
       {
         "text": "A wave of evil overcomes those who approach the Amber Temple, and the temple drains the life force of those inside.",
-        "session": 19
+        "session": "curse-of-strahd-s19-temple-of-darkness"
       },
       {
         "text": "A lich is imprisoned in amber deep in the temple, above a damaged arcane mechanism whose portal draws in souls for it to consume.",
-        "session": 19
+        "session": "curse-of-strahd-s19-temple-of-darkness"
       },
       {
         "text": "Strahd once visited the Amber Temple.",
-        "session": 20
+        "session": "curse-of-strahd-s20-escape-the-darkness"
       },
       {
         "text": "The amber stones behind the temple's riddle-locked doors each hold a dark entity or force.",
-        "session": 20
+        "session": "curse-of-strahd-s20-escape-the-darkness"
       }
     ],
     "relationships": [
@@ -2078,9 +2078,9 @@
       }
     ],
     "sessions": [
-      18,
-      19,
-      20
+      "curse-of-strahd-s18-straight-to-the-tip",
+      "curse-of-strahd-s19-temple-of-darkness",
+      "curse-of-strahd-s20-escape-the-darkness"
     ],
     "images": [
       "images/the-amber-temple-1.png"
@@ -2102,7 +2102,7 @@
       }
     ],
     "sessions": [
-      45
+      "hunt-for-vecna-s11-the-cinderworks-job"
     ],
     "images": [],
     "fields": {}
@@ -2130,7 +2130,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      35
+      "hunt-for-vecna-s1-the-forgotten-man-of-thornmere"
     ],
     "images": [],
     "fields": {}
@@ -2145,7 +2145,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      27
+      "curse-of-strahd-s27-trip-to-the-winery"
     ],
     "images": [],
     "fields": {}
@@ -2160,11 +2160,11 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      45,
-      46,
-      47,
-      48,
-      49
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s12-duskferry",
+      "hunt-for-vecna-s13-beneath-greyfen-hollow",
+      "hunt-for-vecna-s14-an-old-face-in-the-dark",
+      "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [],
     "fields": {}
@@ -2179,7 +2179,7 @@
     "facts": [
       {
         "text": "The Trickster God is Roark Battleborn's father.",
-        "session": 40
+        "session": "hunt-for-vecna-s6-secrets-of-the-silent-ascendency"
       }
     ],
     "relationships": [],
@@ -2197,11 +2197,11 @@
     "facts": [
       {
         "text": "A corrupted teleportation circle inside the Athenaeum threw the party into the kidnappers' headquarters instead of after them.",
-        "session": 37
+        "session": "hunt-for-vecna-s3-the-vanishing-scholar"
       },
       {
         "text": "Enchanted objects stolen from the Umbral Athenaeum were being smuggled across Bruokdon.",
-        "session": 38
+        "session": "hunt-for-vecna-s4-into-the-kidnappers-den"
       }
     ],
     "relationships": [
@@ -2211,11 +2211,11 @@
       }
     ],
     "sessions": [
-      37,
-      39,
-      40,
-      44,
-      45
+      "hunt-for-vecna-s3-the-vanishing-scholar",
+      "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
+      "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s11-the-cinderworks-job"
     ],
     "images": [],
     "fields": {}
@@ -2243,7 +2243,7 @@
     "facts": [
       {
         "text": "Dark druids took over the winery, and blights rose from the ground around it.",
-        "session": 27
+        "session": "curse-of-strahd-s27-trip-to-the-winery"
       }
     ],
     "relationships": [
@@ -2253,9 +2253,9 @@
       }
     ],
     "sessions": [
-      27,
-      28,
-      29
+      "curse-of-strahd-s27-trip-to-the-winery",
+      "curse-of-strahd-s28-the-siege-on-the-winery",
+      "curse-of-strahd-s29-yester-hill-ritual"
     ],
     "images": [],
     "fields": {}
@@ -2275,7 +2275,7 @@
       }
     ],
     "sessions": [
-      1
+      "curse-of-strahd-s1-welcome-to-barovia"
     ],
     "images": [
       "images/thorn-1.webp"
@@ -2292,11 +2292,11 @@
     "facts": [
       {
         "text": "Thornmere's children knew of the party's exploits in Barovia, and intimate details about each of them.",
-        "session": 35
+        "session": "hunt-for-vecna-s1-the-forgotten-man-of-thornmere"
       },
       {
         "text": "Breaking the rune beneath Eamon Morcant's home restored the villagers' memories.",
-        "session": 35
+        "session": "hunt-for-vecna-s1-the-forgotten-man-of-thornmere"
       }
     ],
     "relationships": [
@@ -2306,7 +2306,7 @@
       }
     ],
     "sessions": [
-      35
+      "hunt-for-vecna-s1-the-forgotten-man-of-thornmere"
     ],
     "images": [
       "images/thornmere-1.png"
@@ -2323,11 +2323,11 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      12,
-      13,
-      21,
-      22,
-      24
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s21-crossing-the-bridge",
+      "curse-of-strahd-s22-ghostly-past",
+      "curse-of-strahd-s24-secret-allies"
     ],
     "images": [],
     "fields": {}
@@ -2337,12 +2337,12 @@
     "name": "Trollwax",
     "type": "story-item",
     "pronounced": "",
-    "summary": "A pot of trollwax the party kept from the smugglers' haul in the Bruokdon warehouse (S41).",
+    "summary": "A pot of trollwax the party kept from the smugglers' haul in the Bruokdon warehouse (HfV S7).",
     "publicBody": "",
     "facts": [],
     "relationships": [],
     "sessions": [
-      41
+      "hunt-for-vecna-s7-the-warehouse-raid"
     ],
     "images": [],
     "fields": {}
@@ -2362,7 +2362,7 @@
       }
     ],
     "sessions": [
-      4
+      "curse-of-strahd-s4-knowing-the-road"
     ],
     "images": [],
     "fields": {}
@@ -2377,7 +2377,7 @@
     "facts": [
       {
         "text": "A ruined fortress stands at Tsolenka Pass, where a bridge spans a great chasm high above the Luna River.",
-        "session": 21
+        "session": "curse-of-strahd-s21-crossing-the-bridge"
       }
     ],
     "relationships": [
@@ -2387,8 +2387,8 @@
       }
     ],
     "sessions": [
-      20,
-      21
+      "curse-of-strahd-s20-escape-the-darkness",
+      "curse-of-strahd-s21-crossing-the-bridge"
     ],
     "images": [],
     "fields": {}
@@ -2403,7 +2403,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      49
+      "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [],
     "fields": {}
@@ -2418,7 +2418,7 @@
     "facts": [
       {
         "text": "Urwin is a wereraven.",
-        "session": 24
+        "session": "curse-of-strahd-s24-secret-allies"
       }
     ],
     "relationships": [
@@ -2428,9 +2428,9 @@
       }
     ],
     "sessions": [
-      12,
-      24,
-      34
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s24-secret-allies",
+      "curse-of-strahd-s34-farewell-to-barovia"
     ],
     "images": [],
     "fields": {}
@@ -2445,11 +2445,11 @@
     "facts": [
       {
         "text": "Fiona Wachter took power in Vallaki with the party's reluctant consent.",
-        "session": 11
+        "session": "curse-of-strahd-s11-deal-with-the-devil"
       },
       {
         "text": "After the party's return, Vallaki no longer welcomed them.",
-        "session": 24
+        "session": "curse-of-strahd-s24-secret-allies"
       }
     ],
     "relationships": [
@@ -2463,19 +2463,19 @@
       }
     ],
     "sessions": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      24,
-      30,
-      31,
-      33,
-      34
+      "curse-of-strahd-s5-never-trust-a-hunter",
+      "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s8-meeting-strahd",
+      "curse-of-strahd-s9-the-mob-of-vallaki",
+      "curse-of-strahd-s10-finding-victor",
+      "curse-of-strahd-s11-deal-with-the-devil",
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s24-secret-allies",
+      "curse-of-strahd-s30-second-gem-found",
+      "curse-of-strahd-s31-preparing-for-the-end",
+      "curse-of-strahd-s33-the-fall-of-strahd",
+      "curse-of-strahd-s34-farewell-to-barovia"
     ],
     "images": [],
     "fields": {
@@ -2494,15 +2494,15 @@
     "facts": [
       {
         "text": "An abandoned, colourful wagon full of monster-hunting gear stood outside the tower.",
-        "session": 12
+        "session": "curse-of-strahd-s12-sanctuary"
       },
       {
         "text": "The tower's former owner, Khazan, was trapped and driven mad in a grim dimension behind a hidden door until the party defeated him.",
-        "session": 14
+        "session": "curse-of-strahd-s14-secrets-of-the-tower"
       },
       {
         "text": "While the party was away, the tower was left in smoking ruin.",
-        "session": 23
+        "session": "curse-of-strahd-s23-thieves-in-the-bog"
       }
     ],
     "relationships": [
@@ -2512,11 +2512,11 @@
       }
     ],
     "sessions": [
-      12,
-      13,
-      14,
-      15,
-      23
+      "curse-of-strahd-s12-sanctuary",
+      "curse-of-strahd-s13-the-history-of-strahd",
+      "curse-of-strahd-s14-secrets-of-the-tower",
+      "curse-of-strahd-s15-the-seige-of-the-werewolves",
+      "curse-of-strahd-s23-thieves-in-the-bog"
     ],
     "images": [],
     "fields": {}
@@ -2531,26 +2531,26 @@
     "facts": [
       {
         "text": "Redgrave's killing blow on Strahd drew out Strahd's soul, and that was the final piece that freed Vecna from the Amber Temple.",
-        "session": 33
+        "session": "curse-of-strahd-s33-the-fall-of-strahd"
       },
       {
         "text": "The entity imprisoned in amber in the Amber Temple is Marin's patron.",
-        "session": 20
+        "session": "curse-of-strahd-s20-escape-the-darkness"
       },
       {
         "text": "As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.",
-        "session": 33
+        "session": "curse-of-strahd-s33-the-fall-of-strahd"
       },
       {
         "text": "References to Vecna vanish from the page as soon as a reader draws near them.",
-        "session": 39
+        "session": "hunt-for-vecna-s5-the-freeing-of-martin-thricefold"
       }
     ],
     "relationships": [],
     "sessions": [
-      19,
-      20,
-      33
+      "curse-of-strahd-s19-temple-of-darkness",
+      "curse-of-strahd-s20-escape-the-darkness",
+      "curse-of-strahd-s33-the-fall-of-strahd"
     ],
     "images": [],
     "fields": {}
@@ -2565,11 +2565,11 @@
     "facts": [
       {
         "text": "Victor is a self-taught necromancer who practises in his attic room.",
-        "session": 7
+        "session": "curse-of-strahd-s7-making-friends-with-the-necromancer"
       },
       {
         "text": "Victor used a teleportation sigil to visit Gertruda.",
-        "session": 10
+        "session": "curse-of-strahd-s10-finding-victor"
       }
     ],
     "relationships": [
@@ -2583,8 +2583,8 @@
       }
     ],
     "sessions": [
-      7,
-      10
+      "curse-of-strahd-s7-making-friends-with-the-necromancer",
+      "curse-of-strahd-s10-finding-victor"
     ],
     "images": [
       "images/victor-vallakovich-1.webp"
@@ -2601,7 +2601,7 @@
     "facts": [
       {
         "text": "A wizard once gathered the townsfolk to rise against Strahd.",
-        "session": 3
+        "session": "curse-of-strahd-s3-the-look-of-desperation"
       }
     ],
     "relationships": [
@@ -2611,10 +2611,10 @@
       }
     ],
     "sessions": [
-      1,
-      2,
-      3,
-      10
+      "curse-of-strahd-s1-welcome-to-barovia",
+      "curse-of-strahd-s2-secrets-in-the-dark",
+      "curse-of-strahd-s3-the-look-of-desperation",
+      "curse-of-strahd-s10-finding-victor"
     ],
     "images": [],
     "fields": {}
@@ -2629,12 +2629,12 @@
     "facts": [
       {
         "text": "The Vistani can leave Barovia, an ability Strahd gave them.",
-        "session": 17
+        "session": "curse-of-strahd-s17-secrets-long-dead"
       }
     ],
     "relationships": [],
     "sessions": [
-      4
+      "curse-of-strahd-s4-knowing-the-road"
     ],
     "images": [],
     "fields": {}
@@ -2649,7 +2649,7 @@
     "facts": [
       {
         "text": "Vladimir Horngaard believes Strahd's suffering must never end.",
-        "session": 16
+        "session": "curse-of-strahd-s16-dark-castle-in-the-storm"
       }
     ],
     "relationships": [
@@ -2659,7 +2659,7 @@
       }
     ],
     "sessions": [
-      16
+      "curse-of-strahd-s16-dark-castle-in-the-storm"
     ],
     "images": [
       "images/vladimir-horngaard-1.webp"
@@ -2681,7 +2681,7 @@
       }
     ],
     "sessions": [
-      11
+      "curse-of-strahd-s11-deal-with-the-devil"
     ],
     "images": [],
     "fields": {}
@@ -2696,13 +2696,13 @@
     "facts": [
       {
         "text": "The second of the Wizard of Wines' stolen gems lay at the base of the Gulthias Tree on Yester Hill.",
-        "session": 29
+        "session": "curse-of-strahd-s29-yester-hill-ritual"
       }
     ],
     "relationships": [],
     "sessions": [
-      23,
-      29
+      "curse-of-strahd-s23-thieves-in-the-bog",
+      "curse-of-strahd-s29-yester-hill-ritual"
     ],
     "images": [],
     "fields": {}
@@ -2717,23 +2717,23 @@
     "facts": [
       {
         "text": "More wildlings like Karina are at Yester Hill.",
-        "session": 19
+        "session": "curse-of-strahd-s19-temple-of-darkness"
       },
       {
         "text": "The dark druids planned a ritual on top of Yester Hill.",
-        "session": 28
+        "session": "curse-of-strahd-s28-the-siege-on-the-winery"
       },
       {
         "text": "The Gulthias Tree stands among standing stones at the crown of Yester Hill.",
-        "session": 29
+        "session": "curse-of-strahd-s29-yester-hill-ritual"
       },
       {
         "text": "The dark druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down.",
-        "session": 29
+        "session": "curse-of-strahd-s29-yester-hill-ritual"
       },
       {
         "text": "The vines of the Gulthias Tree seize those who come near and drag them in.",
-        "session": 29
+        "session": "curse-of-strahd-s29-yester-hill-ritual"
       }
     ],
     "relationships": [
@@ -2743,8 +2743,8 @@
       }
     ],
     "sessions": [
-      29,
-      30
+      "curse-of-strahd-s29-yester-hill-ritual",
+      "curse-of-strahd-s30-second-gem-found"
     ],
     "images": [],
     "fields": {}
@@ -2759,7 +2759,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      26
+      "curse-of-strahd-s26-shopping-day"
     ],
     "images": [],
     "fields": {}
@@ -2774,7 +2774,7 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      12
+      "curse-of-strahd-s12-sanctuary"
     ],
     "images": [
       "images/yevgeni-krushkin-1.webp"

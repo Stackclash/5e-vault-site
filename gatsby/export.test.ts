@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { campaignPartNodeData, entityNodeData, routeMap, sessionNodeData, type ExportEntity, type ExportSession } from "./export";
-import { sessionRange } from "../src/lib/sessions";
+import { campaignPartNodeData, entityNodeData, routeMap, sessionNodeData, sessionOrder, type ExportEntity, type ExportSession } from "./export";
+import { byLatestSession, sessionLabel, sessionRange } from "../src/lib/sessions";
 import { paragraphs, parseLinkedText, rewriteEntityLinks, stripLinks } from "../src/lib/entity-text";
 import { entityPath, inboundRelationshipLabel, relationshipLabel } from "../src/lib/entity-types";
 
@@ -97,7 +97,7 @@ describe("entityNodeData", () => {
       pronounced: null,
       summary: "Governed by [Urwin Martikov](/npcs/urwin-martikov).",
       publicBody: null,
-      facts: [{ text: "A fact.", sessionNumber: null }],
+      facts: [{ text: "A fact.", sessionSlug: null }],
       relationshipRefs: [{ type: "location", target: "barovia" }],
       imagePaths: ["hunt-for-vecna/images/vallaki-1.webp"],
       details: [
@@ -111,6 +111,22 @@ describe("entityNodeData", () => {
     expect(entityNodeData(vallaki, paths, "d")!.data).not.toHaveProperty("fields");
   });
 
+  it("references sessions by slug and records their play order", () => {
+    const order = sessionOrder([
+      { slug: "curse-of-strahd-s12-sanctuary" },
+      { slug: "hunt-for-vecna-s12-duskferry" },
+    ] as ExportSession[]);
+    const e = entity({
+      sessions: ["curse-of-strahd-s12-sanctuary", "hunt-for-vecna-s12-duskferry"],
+      facts: [{ text: "A fact.", session: "hunt-for-vecna-s12-duskferry" }],
+    });
+    expect(entityNodeData(e, paths, "d", undefined, order)!.data).toMatchObject({
+      sessionSlugs: ["curse-of-strahd-s12-sanctuary", "hunt-for-vecna-s12-duskferry"],
+      sessionOrders: [0, 1],
+      facts: [{ text: "A fact.", sessionSlug: "hunt-for-vecna-s12-duskferry" }],
+    });
+  });
+
   it("skips unknown types", () => {
     expect(entityNodeData(entity({ type: "mystery" }), paths, "d")).toBeNull();
   });
@@ -119,8 +135,8 @@ describe("entityNodeData", () => {
 describe("sessionNodeData", () => {
   it("maps a session", () => {
     const s: ExportSession = {
-      number: 49,
-      slug: "s49-willed-into-being",
+      number: 15,
+      slug: "hunt-for-vecna-s15-willed-into-being",
       title: "Willed Into Being",
       date: "2026-11-14",
       fcDate: "973-2-31",
@@ -129,9 +145,10 @@ describe("sessionNodeData", () => {
       publicBody: "",
       entities: [{ role: "met", target: "urwin-martikov" }],
     };
-    expect(sessionNodeData(s, routeMap([urwin]))).toEqual({
-      number: 49,
-      slug: "s49-willed-into-being",
+    expect(sessionNodeData(s, routeMap([urwin]), undefined, 49)).toEqual({
+      number: 15,
+      order: 49,
+      slug: "hunt-for-vecna-s15-willed-into-being",
       campaignSlug: null,
       name: "Willed Into Being",
       date: "2026-11-14",
@@ -144,7 +161,7 @@ describe("sessionNodeData", () => {
   });
 
   it("carries the session's campaign when the export has one", () => {
-    const s = { number: 12, slug: "s12-sanctuary", campaign: "curse-of-strahd", title: "Sanctuary", date: "", fcDate: "", fcEnd: "", summary: "", publicBody: "", entities: [] };
+    const s = { number: 12, slug: "curse-of-strahd-s12-sanctuary", campaign: "curse-of-strahd", title: "Sanctuary", date: "", fcDate: "", fcEnd: "", summary: "", publicBody: "", entities: [] };
     expect(sessionNodeData(s, routeMap([])).campaignSlug).toBe("curse-of-strahd");
   });
 });
@@ -162,7 +179,23 @@ describe("campaignPartNodeData", () => {
 describe("sessionRange", () => {
   it("labels a range, a single session, or nothing", () => {
     expect(sessionRange(0, 34)).toBe("Sessions 0–34");
-    expect(sessionRange(35, 35)).toBe("Session 35");
+    expect(sessionRange(15, 15)).toBe("Session 15");
     expect(sessionRange(null, null)).toBeNull();
+  });
+});
+
+describe("session order and labels", () => {
+  it("orders by play order, not by session number", () => {
+    const items = [
+      { name: "Strahd", sessionOrders: [33] },
+      { name: "Izek", sessionOrders: [10, 49] },
+      { name: "Nobody", sessionOrders: [] },
+    ];
+    expect(byLatestSession(items).map((i) => i.name)).toEqual(["Izek", "Strahd", "Nobody"]);
+  });
+
+  it("names a session with its campaign", () => {
+    expect(sessionLabel({ number: 7, campaignPart: { name: "The Hunt for Vecna" } })).toBe("The Hunt for Vecna, Session 7");
+    expect(sessionLabel({ number: 7, campaignPart: null })).toBe("Session 7");
   });
 });

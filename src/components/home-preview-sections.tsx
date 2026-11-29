@@ -5,6 +5,7 @@ import { SectionHeader } from "./section-header";
 import { EntityCard, type EntityCardData } from "./entity-card";
 import { entityLabel } from "../lib/entity-types";
 import { stripLinks } from "../lib/entity-text";
+import { sessionLabel } from "../lib/sessions";
 
 function ViewAllLink({ href, label }: { href: string; label: string }) {
   return (
@@ -21,6 +22,7 @@ interface SessionNode {
   name: string;
   slug: string;
   number: number;
+  campaignPart?: { name: string } | null;
   summary: string | null;
   date: string | null;
 }
@@ -86,7 +88,7 @@ function SessionsPreview({ data }: { data: readonly SessionNode[] }) {
             <Link key={session.slug} to={`/sessions/${session.slug}`} className="group flex flex-col rounded-lg border border-border/50 bg-card p-6 transition-colors hover:border-primary/30">
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <span className="flex items-center gap-1.5 rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-serif text-xs tracking-wider uppercase text-primary">
-                  Session {session.number}
+                  {sessionLabel(session)}
                 </span>
               </div>
               <h3 className="mb-2 font-serif text-lg font-bold tracking-wide text-foreground">{session.name}</h3>

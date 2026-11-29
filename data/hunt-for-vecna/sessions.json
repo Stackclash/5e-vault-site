@@ -1,7 +1,7 @@
 [
   {
     "number": 0,
-    "slug": "s0-campaign-preparation",
+    "slug": "curse-of-strahd-s0-campaign-preparation",
     "campaign": "curse-of-strahd",
     "title": "Campaign Preparation",
     "date": "2023-06-24",
@@ -13,7 +13,7 @@
   },
   {
     "number": 1,
-    "slug": "s1-welcome-to-barovia",
+    "slug": "curse-of-strahd-s1-welcome-to-barovia",
     "campaign": "curse-of-strahd",
     "title": "Welcome to Barovia",
     "date": "2023-07-08",
@@ -42,7 +42,7 @@
   },
   {
     "number": 2,
-    "slug": "s2-secrets-in-the-dark",
+    "slug": "curse-of-strahd-s2-secrets-in-the-dark",
     "campaign": "curse-of-strahd",
     "title": "Secrets in the Dark",
     "date": "2023-07-22",
@@ -63,7 +63,7 @@
   },
   {
     "number": 3,
-    "slug": "s3-the-look-of-desperation",
+    "slug": "curse-of-strahd-s3-the-look-of-desperation",
     "campaign": "curse-of-strahd",
     "title": "The Look of Desperation",
     "date": "2023-08-05",
@@ -104,7 +104,7 @@
   },
   {
     "number": 4,
-    "slug": "s4-knowing-the-road",
+    "slug": "curse-of-strahd-s4-knowing-the-road",
     "campaign": "curse-of-strahd",
     "title": "Knowing the Road",
     "date": "2023-08-26",
@@ -129,7 +129,7 @@
   },
   {
     "number": 5,
-    "slug": "s5-never-trust-a-hunter",
+    "slug": "curse-of-strahd-s5-never-trust-a-hunter",
     "campaign": "curse-of-strahd",
     "title": "Never Trust a Hunter",
     "date": "2023-09-17",
@@ -154,7 +154,7 @@
   },
   {
     "number": 6,
-    "slug": "s6-best-weapon-against-vampires-are-old-men",
+    "slug": "curse-of-strahd-s6-best-weapon-against-vampires-are-old-men",
     "campaign": "curse-of-strahd",
     "title": "Best Weapon against Vampires are Old Men",
     "date": "2023-11-04",
@@ -187,7 +187,7 @@
   },
   {
     "number": 7,
-    "slug": "s7-making-friends-with-the-necromancer",
+    "slug": "curse-of-strahd-s7-making-friends-with-the-necromancer",
     "campaign": "curse-of-strahd",
     "title": "Making Friends with the Necromancer",
     "date": "2023-11-10",
@@ -216,7 +216,7 @@
   },
   {
     "number": 8,
-    "slug": "s8-meeting-strahd",
+    "slug": "curse-of-strahd-s8-meeting-strahd",
     "campaign": "curse-of-strahd",
     "title": "Meeting Strahd",
     "date": "2023-11-25",
@@ -245,7 +245,7 @@
   },
   {
     "number": 9,
-    "slug": "s9-the-mob-of-vallaki",
+    "slug": "curse-of-strahd-s9-the-mob-of-vallaki",
     "campaign": "curse-of-strahd",
     "title": "The Mob of Vallaki",
     "date": "2023-12-16",
@@ -286,7 +286,7 @@
   },
   {
     "number": 10,
-    "slug": "s10-finding-victor",
+    "slug": "curse-of-strahd-s10-finding-victor",
     "campaign": "curse-of-strahd",
     "title": "Finding Victor",
     "date": "2023-12-30",
@@ -327,7 +327,7 @@
   },
   {
     "number": 11,
-    "slug": "s11-deal-with-the-devil",
+    "slug": "curse-of-strahd-s11-deal-with-the-devil",
     "campaign": "curse-of-strahd",
     "title": "Deal with the Devil",
     "date": "2023-12-31",
@@ -352,7 +352,7 @@
   },
   {
     "number": 12,
-    "slug": "s12-sanctuary",
+    "slug": "curse-of-strahd-s12-sanctuary",
     "campaign": "curse-of-strahd",
     "title": "Sanctuary",
     "date": "2024-01-21",
@@ -401,7 +401,7 @@
   },
   {
     "number": 13,
-    "slug": "s13-the-history-of-strahd",
+    "slug": "curse-of-strahd-s13-the-history-of-strahd",
     "campaign": "curse-of-strahd",
     "title": "The History of Strahd",
     "date": "2024-02-24",
@@ -454,7 +454,7 @@
   },
   {
     "number": 14,
-    "slug": "s14-secrets-of-the-tower",
+    "slug": "curse-of-strahd-s14-secrets-of-the-tower",
     "campaign": "curse-of-strahd",
     "title": "Secrets of the Tower",
     "date": "2024-03-09",
@@ -483,7 +483,7 @@
   },
   {
     "number": 15,
-    "slug": "s15-the-seige-of-the-werewolves",
+    "slug": "curse-of-strahd-s15-the-seige-of-the-werewolves",
     "campaign": "curse-of-strahd",
     "title": "The Seige of the Werewolves",
     "date": "2024-03-30",
@@ -512,7 +512,7 @@
   },
   {
     "number": 16,
-    "slug": "s16-dark-castle-in-the-storm",
+    "slug": "curse-of-strahd-s16-dark-castle-in-the-storm",
     "campaign": "curse-of-strahd",
     "title": "Dark Castle in the Storm",
     "date": "2024-04-13",
@@ -553,7 +553,7 @@
   },
   {
     "number": 17,
-    "slug": "s17-secrets-long-dead",
+    "slug": "curse-of-strahd-s17-secrets-long-dead",
     "campaign": "curse-of-strahd",
     "title": "Secrets long Dead",
     "date": "2024-05-11",
@@ -582,7 +582,7 @@
   },
   {
     "number": 18,
-    "slug": "s18-straight-to-the-tip",
+    "slug": "curse-of-strahd-s18-straight-to-the-tip",
     "campaign": "curse-of-strahd",
     "title": "Straight to the Tip",
     "date": "2024-05-26",
@@ -611,7 +611,7 @@
   },
   {
     "number": 19,
-    "slug": "s19-temple-of-darkness",
+    "slug": "curse-of-strahd-s19-temple-of-darkness",
     "campaign": "curse-of-strahd",
     "title": "Temple of Darkness",
     "date": "2024-06-29",
@@ -632,7 +632,7 @@
   },
   {
     "number": 20,
-    "slug": "s20-escape-the-darkness",
+    "slug": "curse-of-strahd-s20-escape-the-darkness",
     "campaign": "curse-of-strahd",
     "title": "Escape the Darkness",
     "date": "2024-07-13",
@@ -665,7 +665,7 @@
   },
   {
     "number": 21,
-    "slug": "s21-crossing-the-bridge",
+    "slug": "curse-of-strahd-s21-crossing-the-bridge",
     "campaign": "curse-of-strahd",
     "title": "Crossing the Bridge",
     "date": "2024-07-27",
@@ -690,7 +690,7 @@
   },
   {
     "number": 22,
-    "slug": "s22-ghostly-past",
+    "slug": "curse-of-strahd-s22-ghostly-past",
     "campaign": "curse-of-strahd",
     "title": "Ghostly Past",
     "date": "2024-08-17",
@@ -715,7 +715,7 @@
   },
   {
     "number": 23,
-    "slug": "s23-thieves-in-the-bog",
+    "slug": "curse-of-strahd-s23-thieves-in-the-bog",
     "campaign": "curse-of-strahd",
     "title": "Thieves in the Bog",
     "date": "2024-09-14",
@@ -748,7 +748,7 @@
   },
   {
     "number": 24,
-    "slug": "s24-secret-allies",
+    "slug": "curse-of-strahd-s24-secret-allies",
     "campaign": "curse-of-strahd",
     "title": "Secret Allies",
     "date": "2024-10-05",
@@ -777,7 +777,7 @@
   },
   {
     "number": 25,
-    "slug": "s25-the-calm-before-the-storm",
+    "slug": "curse-of-strahd-s25-the-calm-before-the-storm",
     "campaign": "curse-of-strahd",
     "title": "The Calm before the Storm",
     "date": "2024-10-19",
@@ -814,7 +814,7 @@
   },
   {
     "number": 26,
-    "slug": "s26-shopping-day",
+    "slug": "curse-of-strahd-s26-shopping-day",
     "campaign": "curse-of-strahd",
     "title": "Shopping Day",
     "date": "2024-10-26",
@@ -835,7 +835,7 @@
   },
   {
     "number": 27,
-    "slug": "s27-trip-to-the-winery",
+    "slug": "curse-of-strahd-s27-trip-to-the-winery",
     "campaign": "curse-of-strahd",
     "title": "Trip to the Winery",
     "date": "2024-12-06",
@@ -880,7 +880,7 @@
   },
   {
     "number": 28,
-    "slug": "s28-the-siege-on-the-winery",
+    "slug": "curse-of-strahd-s28-the-siege-on-the-winery",
     "campaign": "curse-of-strahd",
     "title": "The Siege on the Winery",
     "date": "2025-01-11",
@@ -897,7 +897,7 @@
   },
   {
     "number": 29,
-    "slug": "s29-yester-hill-ritual",
+    "slug": "curse-of-strahd-s29-yester-hill-ritual",
     "campaign": "curse-of-strahd",
     "title": "Yester Hill Ritual",
     "date": "2025-01-19",
@@ -926,7 +926,7 @@
   },
   {
     "number": 30,
-    "slug": "s30-second-gem-found",
+    "slug": "curse-of-strahd-s30-second-gem-found",
     "campaign": "curse-of-strahd",
     "title": "Second Gem Found",
     "date": "2025-02-21",
@@ -947,7 +947,7 @@
   },
   {
     "number": 31,
-    "slug": "s31-preparing-for-the-end",
+    "slug": "curse-of-strahd-s31-preparing-for-the-end",
     "campaign": "curse-of-strahd",
     "title": "Preparing for the End",
     "date": "2025-02-28",
@@ -984,7 +984,7 @@
   },
   {
     "number": 32,
-    "slug": "s32-into-the-lions-den",
+    "slug": "curse-of-strahd-s32-into-the-lions-den",
     "campaign": "curse-of-strahd",
     "title": "Into the Lion's Den",
     "date": "2025-03-15",
@@ -1017,7 +1017,7 @@
   },
   {
     "number": 33,
-    "slug": "s33-the-fall-of-strahd",
+    "slug": "curse-of-strahd-s33-the-fall-of-strahd",
     "campaign": "curse-of-strahd",
     "title": "The Fall of Strahd",
     "date": "2025-04-19",
@@ -1082,7 +1082,7 @@
   },
   {
     "number": 34,
-    "slug": "s34-farewell-to-barovia",
+    "slug": "curse-of-strahd-s34-farewell-to-barovia",
     "campaign": "curse-of-strahd",
     "title": "Farewell to Barovia",
     "date": "2025-12-21",
@@ -1114,8 +1114,8 @@
     ]
   },
   {
-    "number": 35,
-    "slug": "s35-the-forgotten-man-of-thornmere",
+    "number": 1,
+    "slug": "hunt-for-vecna-s1-the-forgotten-man-of-thornmere",
     "campaign": "hunt-for-vecna",
     "title": "The Forgotten Man of Thornmere",
     "date": "2026-01-11",
@@ -1139,8 +1139,8 @@
     ]
   },
   {
-    "number": 36,
-    "slug": "s36-the-big-city",
+    "number": 2,
+    "slug": "hunt-for-vecna-s2-the-big-city",
     "campaign": "hunt-for-vecna",
     "title": "The Big City",
     "date": "2026-02-28",
@@ -1164,8 +1164,8 @@
     ]
   },
   {
-    "number": 37,
-    "slug": "s37-the-vanishing-scholar",
+    "number": 3,
+    "slug": "hunt-for-vecna-s3-the-vanishing-scholar",
     "campaign": "hunt-for-vecna",
     "title": "The Vanishing Scholar",
     "date": "2026-03-22",
@@ -1193,8 +1193,8 @@
     ]
   },
   {
-    "number": 38,
-    "slug": "s38-into-the-kidnappers-den",
+    "number": 4,
+    "slug": "hunt-for-vecna-s4-into-the-kidnappers-den",
     "campaign": "hunt-for-vecna",
     "title": "Into the Kidnappers' Den",
     "date": "2026-04-11",
@@ -1214,8 +1214,8 @@
     ]
   },
   {
-    "number": 39,
-    "slug": "s39-the-freeing-of-martin-thricefold",
+    "number": 5,
+    "slug": "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
     "campaign": "hunt-for-vecna",
     "title": "The Freeing of Martin Thricefold",
     "date": "2026-05-02",
@@ -1239,8 +1239,8 @@
     ]
   },
   {
-    "number": 40,
-    "slug": "s40-secrets-of-the-silent-ascendency",
+    "number": 6,
+    "slug": "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
     "campaign": "hunt-for-vecna",
     "title": "Secrets of the Silent Ascendency",
     "date": "2026-05-16",
@@ -1272,8 +1272,8 @@
     ]
   },
   {
-    "number": 41,
-    "slug": "s41-the-warehouse-raid",
+    "number": 7,
+    "slug": "hunt-for-vecna-s7-the-warehouse-raid",
     "campaign": "hunt-for-vecna",
     "title": "The Warehouse Raid",
     "date": "2026-05-30",
@@ -1305,8 +1305,8 @@
     ]
   },
   {
-    "number": 42,
-    "slug": "s42-unmasking-lord-velmont",
+    "number": 8,
+    "slug": "hunt-for-vecna-s8-unmasking-lord-velmont",
     "campaign": "hunt-for-vecna",
     "title": "Unmasking Lord Velmont",
     "date": "2026-06-28",
@@ -1338,8 +1338,8 @@
     ]
   },
   {
-    "number": 43,
-    "slug": "s43-the-two-lord-velmonts",
+    "number": 9,
+    "slug": "hunt-for-vecna-s9-the-two-lord-velmonts",
     "campaign": "hunt-for-vecna",
     "title": "The Two Lord Velmonts",
     "date": "2026-07-11",
@@ -1375,8 +1375,8 @@
     ]
   },
   {
-    "number": 44,
-    "slug": "s44-the-other-roark",
+    "number": 10,
+    "slug": "hunt-for-vecna-s10-the-other-roark",
     "campaign": "hunt-for-vecna",
     "title": "The Other Roark",
     "date": "2026-08-01",
@@ -1424,8 +1424,8 @@
     ]
   },
   {
-    "number": 45,
-    "slug": "s45-the-cinderworks-job",
+    "number": 11,
+    "slug": "hunt-for-vecna-s11-the-cinderworks-job",
     "campaign": "hunt-for-vecna",
     "title": "The Cinderworks Job",
     "date": "2026-08-22",
@@ -1473,8 +1473,8 @@
     ]
   },
   {
-    "number": 46,
-    "slug": "s46-duskferry",
+    "number": 12,
+    "slug": "hunt-for-vecna-s12-duskferry",
     "campaign": "hunt-for-vecna",
     "title": "Duskferry",
     "date": "2026-09-05",
@@ -1518,8 +1518,8 @@
     ]
   },
   {
-    "number": 47,
-    "slug": "s47-beneath-greyfen-hollow",
+    "number": 13,
+    "slug": "hunt-for-vecna-s13-beneath-greyfen-hollow",
     "campaign": "hunt-for-vecna",
     "title": "Beneath Greyfen Hollow",
     "date": "2026-09-26",
@@ -1539,8 +1539,8 @@
     ]
   },
   {
-    "number": 48,
-    "slug": "s48-an-old-face-in-the-dark",
+    "number": 14,
+    "slug": "hunt-for-vecna-s14-an-old-face-in-the-dark",
     "campaign": "hunt-for-vecna",
     "title": "An Old Face in the Dark",
     "date": "2026-10-17",
@@ -1568,8 +1568,8 @@
     ]
   },
   {
-    "number": 49,
-    "slug": "s49-willed-into-being",
+    "number": 15,
+    "slug": "hunt-for-vecna-s15-willed-into-being",
     "campaign": "hunt-for-vecna",
     "title": "Willed Into Being",
     "date": "2026-11-14",

@@ -4,7 +4,7 @@ import { ENTITY_KINDS, entityPath } from "../../src/lib/entity-types";
 
 interface SiteQueryResult {
   entities: { nodes: { id: string; slug: string; entityType: string }[] };
-  sessions: { nodes: { id: string; slug: string; name: string; number: number }[] };
+  sessions: { nodes: { id: string; slug: string; name: string; number: number; campaignPart: { name: string } | null }[] };
 }
 
 function templateFor(entityType: string): string {
@@ -26,12 +26,15 @@ const createPages: GatsbyNode["createPages"] = async ({ graphql, actions, report
           entityType
         }
       }
-      sessions: allSession(sort: { number: ASC }) {
+      sessions: allSession(sort: { order: ASC }) {
         nodes {
           id
           slug
           name
           number
+          campaignPart {
+            name
+          }
         }
       }
     }
@@ -55,7 +58,7 @@ const createPages: GatsbyNode["createPages"] = async ({ graphql, actions, report
   const sessions = result.data?.sessions.nodes ?? [];
   sessions.forEach((session, index) => {
     const nav = (s: (typeof sessions)[number] | undefined) =>
-      s ? { slug: s.slug, name: s.name, number: s.number } : null;
+      s ? { slug: s.slug, name: s.name, number: s.number, campaign: s.campaignPart?.name ?? null } : null;
     createPage({
       path: `/sessions/${session.slug}`,
       component: path.resolve(`./src/templates/session-detail.tsx`),

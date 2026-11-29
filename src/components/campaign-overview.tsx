@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "gatsby";
 import { BookOpen, Scroll, Target } from "lucide-react";
 import { LinkedProse } from "./linked-text";
+import { sessionLabel } from "../lib/sessions";
 
 interface LatestSession {
   name: string;
@@ -9,6 +10,7 @@ interface LatestSession {
   summary: string | null;
   date: string | null;
   number: number;
+  campaignPart?: { name: string } | null;
 }
 
 interface QuestRef {
@@ -54,7 +56,7 @@ export function CampaignOverview({ latestSession, quests = [] }: CampaignOvervie
               <Scroll className="mb-4 h-6 w-6 text-accent" />
               <h3 className="mb-2 font-serif text-lg font-semibold tracking-wide text-foreground">Latest Session</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Session {latestSession.number}: {latestSession.name}
+                {sessionLabel(latestSession)}: {latestSession.name}
                 {latestSession.date && ` — ${latestSession.date}`}
               </p>
             </Link>
