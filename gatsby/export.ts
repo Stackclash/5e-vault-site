@@ -63,8 +63,9 @@ export interface ExportMeta {
 
 export type PathForSlug = (slug: string) => string | null;
 
-export function routeMap(entities: ExportEntity[]): PathForSlug {
-  const paths = new Map(entities.map((e) => [e.slug, entityPath(e.type, e.slug)]));
+/** Routes for one party's export: a slug from any other export is unknown here. */
+export function routeMap(entities: ExportEntity[], party: string): PathForSlug {
+  const paths = new Map(entities.map((e) => [e.slug, entityPath(party, e.type, e.slug)]));
   return (slug) => paths.get(slug) ?? null;
 }
 
@@ -182,12 +183,13 @@ export function sessionNodeData(s: ExportSession, pathForSlug: PathForSlug, onUn
   };
 }
 
-export function campaignNodeData(m: ExportMeta) {
+/** One Party node per export. The summary falls back to the home campaign's when the party has none. */
+export function partyNodeData(m: ExportMeta) {
   return {
-    name: m.campaign,
-    slug: m.slug,
-    party: orNull(m.party),
-    summary: orNull(m.summary),
+    slug: m.partySlug ?? m.slug,
+    name: m.party,
+    summary: orNull(m.partySummary) ?? orNull(m.summary),
+    homeCampaign: m.campaign,
     latestSession: m.latestSession ?? null,
     exportedAt: m.exportedAt ?? null,
   };

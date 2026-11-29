@@ -31,9 +31,14 @@ export const RESERVED_SEGMENTS: readonly string[] = [
 export const LOCATION_TYPE_ORDER = ["plane", "region", "settlement", "place-of-interest", "shop"];
 export const LORE_TYPE_ORDER = ["faction", "story-item", "story-deity"];
 
-export function entityPath(entityType: string, slug: string): string | null {
+/** "/alpha/" for a party's home; "/alpha/sessions/x" with segments. Every site URL inside a party comes from here. */
+export function partyPath(party: string, ...segments: string[]): string {
+  return segments.length ? `/${[party, ...segments].join("/")}` : `/${party}/`;
+}
+
+export function entityPath(party: string, entityType: string, slug: string): string | null {
   const kind = ENTITY_KINDS[entityType];
-  return kind ? `/${kind.base}/${slug}` : null;
+  return kind ? partyPath(party, kind.base, slug) : null;
 }
 
 export function entityLabel(entityType: string): string {
