@@ -17,6 +17,13 @@ describe("redirects from the old root URLs", () => {
       expect(redirects).toContainEqual({ source: `/${base}`, destination: `/midnight-covenant/${base}`, statusCode: 301 });
       expect(redirects).toContainEqual({ source: `/${base}/:path*`, destination: `/midnight-covenant/${base}/:path*`, statusCode: 301 });
     });
+
+    // Gatsby links with a trailing slash, and Vercel's `:path*` does not match one (seen on the PR #7 preview:
+    // /npcs/ireena-kolyana/ was a 404 while /npcs/ireena-kolyana redirected).
+    it(`sends /${base}/ and trailing-slash URLs under it to /midnight-covenant/${base}/`, () => {
+      expect(redirects).toContainEqual({ source: `/${base}/`, destination: `/midnight-covenant/${base}/`, statusCode: 301 });
+      expect(redirects).toContainEqual({ source: `/${base}/:path+/`, destination: `/midnight-covenant/${base}/:path+/`, statusCode: 301 });
+    });
   }
 
   it("never redirects the party picker or a party section", () => {
