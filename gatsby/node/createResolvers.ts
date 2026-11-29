@@ -7,7 +7,7 @@ interface EntityNode {
   entityType: string;
   name: string;
   relationshipRefs: Ref[];
-  sessionNumbers: number[];
+  sessionSlugs: string[];
   imagePaths: string[];
 }
 
@@ -20,8 +20,9 @@ async function entitiesBySlug(context: any): Promise<Map<string, EntityNode>> {
   return new Map((await all<EntityNode>(context, "Entity")).map((e) => [e.slug, e]));
 }
 
-async function sessionsByNumber(context: any): Promise<Map<number, any>> {
-  return new Map((await all<any>(context, "Session")).map((s) => [s.number, s]));
+// Session numbers restart per campaign; the slug is the session's key.
+async function sessionsBySlug(context: any): Promise<Map<string, any>> {
+  return new Map((await all<any>(context, "Session")).map((s) => [s.slug, s]));
 }
 
 const isLocation = (e: EntityNode | undefined) => !!e && !!ENTITY_KINDS[e.entityType]?.isLocation;
@@ -46,8 +47,8 @@ const entityResolvers = {
   },
   appearances: {
     resolve: async (source: EntityNode, _args: unknown, context: any) => {
-      const sessions = await sessionsByNumber(context);
-      return (source.sessionNumbers ?? []).map((n) => sessions.get(n)).filter(Boolean);
+      const sessions = await sessionsBySlug(context);
+      return (source.sessionSlugs ?? []).map((s) => sessions.get(s)).filter(Boolean);
     },
   },
   image: {
@@ -85,8 +86,8 @@ const createResolvers: GatsbyNode["createResolvers"] = ({ createResolvers }) => 
   const resolvers: Record<string, any> = {
     Fact: {
       session: {
-        resolve: async (source: { sessionNumber: number | null }, _args: unknown, context: any) =>
-          source.sessionNumber == null ? null : (await sessionsByNumber(context)).get(source.sessionNumber) ?? null,
+        resolve: async (source: { sessionSlug: string | null }, _args: unknown, context: any) =>
+          source.sessionSlug == null ? null : (await sessionsBySlug(context)).get(source.sessionSlug) ?? null,
       },
     },
     Session: {

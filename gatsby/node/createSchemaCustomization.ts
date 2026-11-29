@@ -12,7 +12,8 @@ const ENTITY_FIELDS = `
   facts: [Fact!]!
   details: [Detail!]!
   imagePaths: [String!]!
-  sessionNumbers: [Int!]!
+  sessionSlugs: [String!]!
+  sessionOrders: [Int!]!
   image: File
   relationships: [Relationship!]!
   inboundRelationships: [Relationship!]!
@@ -39,7 +40,7 @@ const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ ac
       slug: String!
       party: String
       summary: String
-      latestSession: Int
+      latestSession: String
       exportedAt: Date @dateformat
     }
 
@@ -56,7 +57,7 @@ const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ ac
 
     type Fact {
       text: String!
-      sessionNumber: Int
+      sessionSlug: String
       session: Session
     }
 
@@ -77,6 +78,7 @@ const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ ac
 
     type Session implements Node @dontInfer {
       number: Int!
+      order: Int!
       slug: String!
       campaignSlug: String
       campaignPart: CampaignPart

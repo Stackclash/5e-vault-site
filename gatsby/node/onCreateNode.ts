@@ -7,6 +7,7 @@ import {
   entityNodeData,
   routeMap,
   sessionNodeData,
+  sessionOrder,
   type ExportEntity,
   type ExportMeta,
   type ExportSession,
@@ -42,14 +43,17 @@ const onCreateNode: GatsbyNode["onCreateNode"] = async ({
     createParentChildLink({ parent: node, child: child as unknown as Node });
   };
 
-  // Links in sessions.json need every entity's route, so both files read entities.json.
+  // Links in sessions.json need every entity's route, so both files read entities.json; entities read
+  // sessions.json for play order (numbers restart per campaign, so they cannot order sessions).
   const entitiesFile = path.join(file.dir, "entities.json");
+  const sessionsFile = path.join(file.dir, "sessions.json");
 
   if (file.base === "entities.json") {
     const entities = content as ExportEntity[];
     const pathForSlug = routeMap(entities);
+    const order = fs.existsSync(sessionsFile) ? sessionOrder(JSON.parse(fs.readFileSync(sessionsFile, "utf8")) as ExportSession[]) : new Map();
     for (const e of entities) {
-      const mapped = entityNodeData(e, pathForSlug, file.relativeDirectory, warnUnresolved);
+      const mapped = entityNodeData(e, pathForSlug, file.relativeDirectory, warnUnresolved, order);
       if (!mapped) {
         reporter.warn(`entities.json: unknown entity type "${e.type}" (${e.slug}) skipped`);
         continue;
@@ -58,9 +62,7 @@ const onCreateNode: GatsbyNode["onCreateNode"] = async ({
     }
   } else if (file.base === "sessions.json") {
     const pathForSlug = routeMap(JSON.parse(fs.readFileSync(entitiesFile, "utf8")) as ExportEntity[]);
-    for (const s of content as ExportSession[]) {
-      emit(`session/${s.slug}`, "Session", sessionNodeData(s, pathForSlug, warnUnresolved));
-    }
+    (content as ExportSession[]).forEach((s, i) => emit(`session/${s.slug}`, "Session", sessionNodeData(s, pathForSlug, warnUnresolved, i)));
   } else {
     const meta = content as ExportMeta;
     emit("campaign", "Campaign", campaignNodeData(meta));

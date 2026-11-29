@@ -3,6 +3,7 @@ import { graphql, Link } from "gatsby";
 import { BookOpen, Link2, Scroll } from "lucide-react";
 import { LinkedProse, LinkedText } from "./linked-text";
 import { entityLabel, entityPath, inboundRelationshipLabel, relationshipLabel } from "../lib/entity-types";
+import { sessionLabel } from "../lib/sessions";
 
 export interface EntityRef {
   name: string;
@@ -19,6 +20,7 @@ interface SessionRef {
   name: string;
   slug: string;
   number: number;
+  campaignPart?: { name: string } | null;
 }
 
 export interface EntitySectionsData {
@@ -139,7 +141,7 @@ export function EntitySections({
                     to={`/sessions/${f.session.slug}`}
                     className="mt-2 inline-block text-xs tracking-wider uppercase text-muted-foreground hover:text-primary"
                   >
-                    Learned in Session {f.session.number}
+                    Learned in {sessionLabel(f.session)}
                   </Link>
                 )}
               </li>
@@ -159,21 +161,42 @@ export function EntitySections({
 
       {data.appearances.length > 0 && (
         <Section title="Sessions" icon={Scroll}>
-          <div className="flex flex-wrap gap-2">
-            {data.appearances.map((s) => (
-              <Link
-                key={s.slug}
-                to={`/sessions/${s.slug}`}
-                className="rounded-sm border border-border/50 bg-card px-2.5 py-1 text-sm text-foreground transition-colors hover:border-primary/30 hover:text-primary"
-              >
-                S{s.number}: {s.name}
-              </Link>
+          <div className="flex flex-col gap-4">
+            {byCampaign(data.appearances).map(({ campaign, sessions }) => (
+              <div key={campaign ?? ""}>
+                {campaign && (
+                  <h3 className="mb-2 text-xs tracking-wider uppercase text-muted-foreground">{campaign}</h3>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  {sessions.map((s) => (
+                    <Link
+                      key={s.slug}
+                      to={`/sessions/${s.slug}`}
+                      className="rounded-sm border border-border/50 bg-card px-2.5 py-1 text-sm text-foreground transition-colors hover:border-primary/30 hover:text-primary"
+                    >
+                      S{s.number}: {s.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </Section>
       )}
     </>
   );
+}
+
+/** Appearances (already in play order) grouped by campaign; numbers restart per campaign, so each group is headed. */
+function byCampaign(sessions: readonly SessionRef[]): { campaign: string | null; sessions: SessionRef[] }[] {
+  const groups: { campaign: string | null; sessions: SessionRef[] }[] = [];
+  for (const s of sessions) {
+    const campaign = s.campaignPart?.name ?? null;
+    const last = groups[groups.length - 1];
+    if (last && last.campaign === campaign) last.sessions.push(s);
+    else groups.push({ campaign, sessions: [s] });
+  }
+  return groups;
 }
 
 export const fragments = graphql`
@@ -195,6 +218,9 @@ export const fragments = graphql`
         name
         slug
         number
+        campaignPart {
+          name
+        }
       }
     }
     relationships {
@@ -213,6 +239,9 @@ export const fragments = graphql`
       name
       slug
       number
+      campaignPart {
+        name
+      }
     }
   }
 `;

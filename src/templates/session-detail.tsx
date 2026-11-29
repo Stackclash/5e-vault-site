@@ -8,11 +8,13 @@ import { PageHeader } from "../components/page-header";
 import { LinkedProse } from "../components/linked-text";
 import { EntityChip, type EntityRef } from "../components/entity-sections";
 import { stripLinks } from "../lib/entity-text";
+import { sessionLabel } from "../lib/sessions";
 
 interface SessionNav {
   slug: string;
   name: string;
   number: number;
+  campaign: string | null;
 }
 
 interface SessionPageContext {
@@ -41,6 +43,12 @@ function formatDate(date: string | null | undefined) {
   });
 }
 
+/** "S7: Title"; prefixed with the campaign when prev/next crosses into another campaign. */
+function navLabel(s: SessionNav, currentCampaign: string | null | undefined) {
+  const label = `S${s.number}: ${s.name}`;
+  return s.campaign && s.campaign !== currentCampaign ? `${s.campaign}, ${label}` : label;
+}
+
 export default function SessionDetail({ data, pageContext }: PageProps<Queries.SessionDetailQuery, SessionPageContext>) {
   const session = data.session;
   if (!session) return null;
@@ -62,7 +70,7 @@ export default function SessionDetail({ data, pageContext }: PageProps<Queries.S
     <Layout title="Sessions">
       <PageHeader
         breadcrumbs={[{ label: "Sessions", href: "/sessions" }]}
-        subtitle={`Session ${session.number}`}
+        subtitle={sessionLabel(session)}
         title={session.name}
         icon={Scroll}
       />
@@ -127,7 +135,7 @@ export default function SessionDetail({ data, pageContext }: PageProps<Queries.S
                 <ArrowLeft className="h-3.5 w-3.5" /> Previous
               </span>
               <span className="font-serif text-foreground">
-                S{prev.number}: {prev.name}
+                {navLabel(prev, session.campaignPart?.name)}
               </span>
             </Link>
           ) : (
@@ -142,7 +150,7 @@ export default function SessionDetail({ data, pageContext }: PageProps<Queries.S
                 Next <ArrowRight className="h-3.5 w-3.5" />
               </span>
               <span className="font-serif text-foreground">
-                S{next.number}: {next.name}
+                {navLabel(next, session.campaignPart?.name)}
               </span>
             </Link>
           )}
@@ -156,7 +164,7 @@ export function Head({ data }: PageProps<Queries.SessionDetailQuery>) {
   const summary = data.session?.summary;
   return (
     <Seo
-      title={data.session ? `S${data.session.number}: ${data.session.name}` : undefined}
+      title={data.session ? `${data.session.name} (${sessionLabel(data.session)})` : undefined}
       description={summary ? stripLinks(summary).slice(0, 300) : undefined}
     />
   );
@@ -167,6 +175,9 @@ export const query = graphql`
     session(id: { eq: $id }) {
       name
       number
+      campaignPart {
+        name
+      }
       date
       fcDate
       fcEnd
