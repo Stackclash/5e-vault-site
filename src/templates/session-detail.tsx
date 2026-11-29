@@ -1,6 +1,6 @@
 import React from "react";
 import { graphql, Link, PageProps } from "gatsby";
-import { Scroll, MapPin, ArrowLeft, ArrowRight, Calendar, Moon, User, Swords, Package, Skull } from "lucide-react";
+import { Scroll, MapPin, ArrowLeft, ArrowRight, Calendar, Moon, User, Users, Swords, Package, Skull } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
@@ -25,6 +25,7 @@ interface SessionPageContext {
 
 // Exporter session roles, in display order.
 const ROLES: { role: string; label: string; icon: LucideIcon }[] = [
+  { role: "present", label: "The Party", icon: Users },
   { role: "visited", label: "Places Visited", icon: MapPin },
   { role: "met", label: "Met", icon: User },
   { role: "encountered", label: "Encountered", icon: Skull },

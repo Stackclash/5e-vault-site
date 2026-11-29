@@ -25,12 +25,18 @@ const LOCATION_FIELDS = `
   childrenLocations: [Location!]!
 `;
 
+const PLAYER_FIELDS = `
+  portraitUrl: String
+  sheetUrl: String
+  active: Boolean
+`;
+
 const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ actions }) => {
   const entityTypes = Object.values(ENTITY_KINDS)
     .map(({ typeName, isLocation }) =>
       isLocation
         ? `type ${typeName} implements Node & Entity & Location @dontInfer {${ENTITY_FIELDS}${LOCATION_FIELDS}}`
-        : `type ${typeName} implements Node & Entity @dontInfer {${ENTITY_FIELDS}}`,
+        : `type ${typeName} implements Node & Entity @dontInfer {${ENTITY_FIELDS}${typeName === "Player" ? PLAYER_FIELDS : ""}}`,
     )
     .join("\n");
 

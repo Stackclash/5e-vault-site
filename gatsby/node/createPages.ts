@@ -9,6 +9,7 @@ interface SiteQueryResult {
 
 function templateFor(entityType: string): string {
   const kind = ENTITY_KINDS[entityType];
+  if (kind.base === "players") return "player-detail.tsx";
   if (kind.base === "npcs") return "npc-detail.tsx";
   if (kind.isLocation) return "location-detail.tsx";
   return "entity-detail.tsx";

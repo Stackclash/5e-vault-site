@@ -79,6 +79,45 @@ function detailLabel(key: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+// A PC's exported sheet fields (vault DM decision 2026-11-29) are nested objects, so they get their own
+// labelled details instead of the generic one-detail-per-field mapping.
+const dropSource = (s: string) => s.replace(/\s*\([A-Z0-9]+\)$/, "").trim();
+const record = (v: unknown): Record<string, unknown> => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
+const text = (v: unknown) => (v == null ? "" : String(v).trim());
+
+function classLine(c: Record<string, unknown>): string {
+  const name = dropSource(text(c.name));
+  const sub = dropSource(text(c.subclass));
+  const subName = sub.startsWith(name + " ") ? sub.slice(name.length + 1) : sub;
+  return [name, text(c.level)].filter(Boolean).join(" ") + (subName && subName !== name ? ` (${subName})` : "");
+}
+
+export function playerData(fields: Record<string, unknown>, link: (s: string) => string) {
+  const details: { label: string; values: string[] }[] = [];
+  const add = (label: string, values: unknown[]) => {
+    const vs = values.map(text).filter(Boolean).map(link);
+    if (vs.length) details.push({ label, values: vs });
+  };
+  const classes = Array.isArray(fields.classes) ? fields.classes.map((c) => classLine(record(c))) : [];
+  add(classes.length > 1 ? "Classes" : "Class", classes);
+  add("Level", [fields.level]);
+  add("Race", [fields.race]);
+  add("Alignment", [fields.alignment]);
+  add("Armor class", [fields.ac]);
+  add("Hit points", [fields.hp]);
+  add("Speed", [fields.speed == null ? "" : `${text(fields.speed)} ft.`]);
+  const passives = Object.entries(record(fields.passives)).map(([k, v]) => `${detailLabel(k)} ${text(v)}`);
+  add("Passive scores", passives);
+  for (const [k, v] of Object.entries(record(fields.description))) add(detailLabel(k), [v]);
+  for (const [k, v] of Object.entries(record(fields.proficiencies))) add(detailLabel(k), Array.isArray(v) ? v : [v]);
+  return {
+    details,
+    portraitUrl: /^https:\/\//.test(text(fields.image)) ? text(fields.image) : null,
+    sheetUrl: /^https:\/\//.test(text(fields.url)) ? text(fields.url) : null,
+    active: typeof fields.active === "boolean" ? fields.active : null,
+  };
+}
+
 /** Session slug → its index in sessions.json (play order). */
 export type SessionOrder = Map<string, number>;
 
@@ -96,9 +135,11 @@ export function entityNodeData(
   const kind = ENTITY_KINDS[e.type];
   if (!kind) return null;
   const link = (s: string) => rewriteEntityLinks(s, pathForSlug, onUnresolved);
+  const player = e.type === "player" ? playerData(e.fields ?? {}, link) : null;
   return {
     typeName: kind.typeName,
     data: {
+      ...(player && { portraitUrl: player.portraitUrl, sheetUrl: player.sheetUrl, active: player.active }),
       slug: e.slug,
       name: e.name,
       entityType: e.type,
@@ -110,9 +151,11 @@ export function entityNodeData(
       sessionSlugs: e.sessions ?? [],
       sessionOrders: (e.sessions ?? []).map((s) => order.get(s)).filter((n): n is number => n != null),
       imagePaths: (e.images ?? []).map((p) => `${imageDir}/${p}`),
-      details: Object.entries(e.fields ?? {})
-        .map(([key, value]) => ({ label: detailLabel(key), values: toValues(value, link) }))
-        .filter((d) => d.values.length > 0),
+      details:
+        player?.details ??
+        Object.entries(e.fields ?? {})
+          .map(([key, value]) => ({ label: detailLabel(key), values: toValues(value, link) }))
+          .filter((d) => d.values.length > 0),
     },
   };
 }
