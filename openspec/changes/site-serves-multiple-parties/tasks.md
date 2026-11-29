@@ -51,4 +51,4 @@ Status (2026-11-29): 0.1–0.5 are implemented, uncommitted, on 5e-vault branch 
 
 - [x] 6.1 `yarn test`, `yarn lint`, `yarn build`.
 - [x] 6.2 `yarn dev` with the fixture: two sections, the same slug resolving per party, the picker, the party home, the roster.
-- [ ] 6.3 Preview deploy: a sample of old URLs (list, NPC, location, session) return 301 to the new paths.
+- [x] 6.3 Preview deploy: a sample of old URLs (list, NPC, location, session) return 301 to the new paths. *(2026-11-29, PR #7 preview: 14 URLs, with and without trailing slash, land on `/midnight-covenant/…`; `/` and section URLs are not redirected. The status code is not readable through Vercel deployment protection; `vercel.json` sets 301 and `redirects.test.ts` pins it.)*
