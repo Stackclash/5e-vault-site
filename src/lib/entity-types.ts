@@ -4,11 +4,12 @@
 export interface EntityKind {
   typeName: string;
   label: string;
-  base: "npcs" | "locations" | "quests" | "lore";
+  base: "npcs" | "locations" | "quests" | "lore" | "players";
   isLocation?: boolean;
 }
 
 export const ENTITY_KINDS: Record<string, EntityKind> = {
+  player: { typeName: "Player", label: "Player Character", base: "players" },
   npc: { typeName: "Npc", label: "NPC", base: "npcs" },
   plane: { typeName: "Plane", label: "Plane", base: "locations", isLocation: true },
   region: { typeName: "Region", label: "Region", base: "locations", isLocation: true },

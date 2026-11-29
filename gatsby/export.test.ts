@@ -199,3 +199,49 @@ describe("session order and labels", () => {
     expect(sessionLabel({ number: 7, campaignPart: null })).toBe("Session 7");
   });
 });
+
+describe("player characters", () => {
+  const faerah = entity({
+    slug: "faerah-duskrane",
+    name: "Faerah Duskrane",
+    type: "player",
+    fields: {
+      active: false,
+      race: "Elf Drow",
+      classes: [{ name: "Rogue", subclass: "Rogue Swashbuckler (XGE)", level: 11 }],
+      level: 11,
+      image: "https://www.dndbeyond.com/avatars/1.jpeg",
+      url: "https://dndbeyond.com/characters/1",
+      description: { gender: "Female", weight: null },
+      ac: 18,
+      speed: 30,
+      passives: { perception: 15 },
+      proficiencies: { languages: ["Common", "Elvish"] },
+    },
+  });
+
+  it("routes PCs under /players", () => {
+    expect(entityPath("player", "a")).toBe("/players/a");
+  });
+
+  it("flattens the sheet fields into labelled details", () => {
+    const mapped = entityNodeData(faerah, routeMap([faerah]), "d")!;
+    expect(mapped.typeName).toBe("Player");
+    expect(mapped.data).toMatchObject({ portraitUrl: "https://www.dndbeyond.com/avatars/1.jpeg", sheetUrl: "https://dndbeyond.com/characters/1", active: false });
+    expect(mapped.data.details).toEqual([
+      { label: "Class", values: ["Rogue 11 (Swashbuckler)"] },
+      { label: "Level", values: ["11"] },
+      { label: "Race", values: ["Elf Drow"] },
+      { label: "Armor class", values: ["18"] },
+      { label: "Speed", values: ["30 ft."] },
+      { label: "Passive scores", values: ["Perception 15"] },
+      { label: "Gender", values: ["Female"] },
+      { label: "Languages", values: ["Common", "Elvish"] },
+    ]);
+  });
+
+  it("drops a non-https portrait or sheet link", () => {
+    const pc = entity({ type: "player", fields: { image: "javascript:alert(1)", url: "http://x" } });
+    expect(entityNodeData(pc, routeMap([pc]), "d")!.data).toMatchObject({ portraitUrl: null, sheetUrl: null, active: null });
+  });
+});

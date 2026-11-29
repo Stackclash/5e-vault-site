@@ -8,6 +8,7 @@ interface CampaignNavProps {
 }
 
 const navLinks = [
+  { label: "The Party", href: "/players" },
   { label: "Locations", href: "/locations" },
   { label: "NPCs", href: "/npcs" },
   { label: "Sessions", href: "/sessions" },

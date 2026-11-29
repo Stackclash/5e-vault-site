@@ -7,7 +7,7 @@ Tracks the site's build-out. Phases 1–4 built it against the raw vault; Phase 
 | Decision | Choice |
 |---|---|
 | NPC visibility | *(Changed by the DM 2026-11-28.)* The vault's `revealed` flag, as applied by the vault exporter, decides it: the site shows exactly the entities and sessions the export contains and applies no visibility rule of its own. Retires the earlier "`partyRelationships` non-empty" rule. |
-| Player pages | None in v1 — no Player entity, no `/party` page. Remove the hardcoded "Active Players: 5" hero stat. |
+| Player pages | *(Retired by the DM 2026-11-29.)* PCs are exported as `player` entities (only the sheet fields the DM approved, and only to their own party) and shown at `/players` and `/players/<slug>`. Formerly: none in v1. |
 | Campaign bible body | Never rendered — structured frontmatter/relations only. The body is spoiler-saturated. |
 | Session recaps | Publish session `summary` frontmatter verbatim — recaps narrate events players lived through. |
 | URL structure | Root-level routes (`/npcs/{slug}`, `/locations/{slug}`, `/sessions/{slug}`, `/quests/{slug}`, `/lore/{slug}` for factions, items and deities); single campaign makes campaign-scoped prefixes pure friction. Slugs are the exporter's (public names). *(2026-11-28: two campaigns, one party, one compendium. Root URLs still hold; campaigns group sessions, they do not prefix routes. See `openspec/changes/site-groups-sessions-by-campaign/`.)* *(2026-11-29: session numbers restart per campaign, so session slugs carry the campaign, `/sessions/<campaign>-s<n>-<title>`; still root-level. See `openspec/changes/site-per-campaign-session-numbers/`.)* |
