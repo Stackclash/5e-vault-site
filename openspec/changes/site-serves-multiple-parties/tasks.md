@@ -49,6 +49,6 @@ Status (2026-11-29): 0.1–0.5 are implemented, uncommitted, on 5e-vault branch 
 
 ## 6. Verify
 
-- [ ] 6.1 `yarn test`, `yarn lint`, `yarn build`.
-- [ ] 6.2 `yarn dev` with the fixture: two sections, the same slug resolving per party, the picker, the party home, the roster.
+- [x] 6.1 `yarn test`, `yarn lint`, `yarn build`.
+- [x] 6.2 `yarn dev` with the fixture: two sections, the same slug resolving per party, the picker, the party home, the roster.
 - [ ] 6.3 Preview deploy: a sample of old URLs (list, NPC, location, session) return 301 to the new paths.
