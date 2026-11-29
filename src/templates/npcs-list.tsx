@@ -1,4 +1,5 @@
 import React from "react";
+import { partyPath } from "../lib/entity-types";
 import { graphql, PageProps } from "gatsby";
 import { Users, User } from "lucide-react";
 import { Layout } from "../components/layout";
@@ -8,12 +9,13 @@ import { EntityCard } from "../components/entity-card";
 import { stripLinks } from "../lib/entity-text";
 
 export default function NpcsPage({ data }: PageProps<Queries.NpcsListQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const npcs = data.npcs.nodes;
 
   return (
-    <Layout title="NPCs">
+    <Layout title="NPCs" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "NPCs", href: "/npcs" }]}
+        breadcrumbs={[{ label: "NPCs", href: partyPath(party, "npcs") }]}
         subtitle="Allies & Contacts"
         title="Non-Player Characters"
         icon={Users}
@@ -46,8 +48,12 @@ export function Head() {
 }
 
 export const query = graphql`
-  query NpcsList {
-    npcs: allNpc(sort: { name: ASC }) {
+  query NpcsList($party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
+    npcs: allNpc(filter: { party: { eq: $party } }, sort: { name: ASC }) {
       nodes {
         ...EntityRefFields
         summary

@@ -50,143 +50,6 @@ type BooleanQueryOperatorInput = {
   readonly nin: InputMaybe<ReadonlyArray<InputMaybe<Scalars['Boolean']>>>;
 };
 
-type Campaign = Node & {
-  readonly children: ReadonlyArray<Node>;
-  readonly exportedAt: Maybe<Scalars['Date']>;
-  readonly id: Scalars['ID'];
-  readonly internal: Internal;
-  readonly latestSession: Maybe<Scalars['String']>;
-  readonly name: Scalars['String'];
-  readonly parent: Maybe<Node>;
-  readonly party: Maybe<Scalars['String']>;
-  readonly slug: Scalars['String'];
-  readonly summary: Maybe<Scalars['String']>;
-};
-
-
-type Campaign_exportedAtArgs = {
-  difference: InputMaybe<Scalars['String']>;
-  formatString: InputMaybe<Scalars['String']>;
-  fromNow: InputMaybe<Scalars['Boolean']>;
-  locale: InputMaybe<Scalars['String']>;
-};
-
-type CampaignConnection = {
-  readonly distinct: ReadonlyArray<Scalars['String']>;
-  readonly edges: ReadonlyArray<CampaignEdge>;
-  readonly group: ReadonlyArray<CampaignGroupConnection>;
-  readonly max: Maybe<Scalars['Float']>;
-  readonly min: Maybe<Scalars['Float']>;
-  readonly nodes: ReadonlyArray<Campaign>;
-  readonly pageInfo: PageInfo;
-  readonly sum: Maybe<Scalars['Float']>;
-  readonly totalCount: Scalars['Int'];
-};
-
-
-type CampaignConnection_distinctArgs = {
-  field: CampaignFieldSelector;
-};
-
-
-type CampaignConnection_groupArgs = {
-  field: CampaignFieldSelector;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-};
-
-
-type CampaignConnection_maxArgs = {
-  field: CampaignFieldSelector;
-};
-
-
-type CampaignConnection_minArgs = {
-  field: CampaignFieldSelector;
-};
-
-
-type CampaignConnection_sumArgs = {
-  field: CampaignFieldSelector;
-};
-
-type CampaignEdge = {
-  readonly next: Maybe<Campaign>;
-  readonly node: Campaign;
-  readonly previous: Maybe<Campaign>;
-};
-
-type CampaignFieldSelector = {
-  readonly children: InputMaybe<NodeFieldSelector>;
-  readonly exportedAt: InputMaybe<FieldSelectorEnum>;
-  readonly id: InputMaybe<FieldSelectorEnum>;
-  readonly internal: InputMaybe<InternalFieldSelector>;
-  readonly latestSession: InputMaybe<FieldSelectorEnum>;
-  readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly parent: InputMaybe<NodeFieldSelector>;
-  readonly party: InputMaybe<FieldSelectorEnum>;
-  readonly slug: InputMaybe<FieldSelectorEnum>;
-  readonly summary: InputMaybe<FieldSelectorEnum>;
-};
-
-type CampaignFilterInput = {
-  readonly children: InputMaybe<NodeFilterListInput>;
-  readonly exportedAt: InputMaybe<DateQueryOperatorInput>;
-  readonly id: InputMaybe<StringQueryOperatorInput>;
-  readonly internal: InputMaybe<InternalFilterInput>;
-  readonly latestSession: InputMaybe<StringQueryOperatorInput>;
-  readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly parent: InputMaybe<NodeFilterInput>;
-  readonly party: InputMaybe<StringQueryOperatorInput>;
-  readonly slug: InputMaybe<StringQueryOperatorInput>;
-  readonly summary: InputMaybe<StringQueryOperatorInput>;
-};
-
-type CampaignFilterListInput = {
-  readonly elemMatch: InputMaybe<CampaignFilterInput>;
-};
-
-type CampaignGroupConnection = {
-  readonly distinct: ReadonlyArray<Scalars['String']>;
-  readonly edges: ReadonlyArray<CampaignEdge>;
-  readonly field: Scalars['String'];
-  readonly fieldValue: Maybe<Scalars['String']>;
-  readonly group: ReadonlyArray<CampaignGroupConnection>;
-  readonly max: Maybe<Scalars['Float']>;
-  readonly min: Maybe<Scalars['Float']>;
-  readonly nodes: ReadonlyArray<Campaign>;
-  readonly pageInfo: PageInfo;
-  readonly sum: Maybe<Scalars['Float']>;
-  readonly totalCount: Scalars['Int'];
-};
-
-
-type CampaignGroupConnection_distinctArgs = {
-  field: CampaignFieldSelector;
-};
-
-
-type CampaignGroupConnection_groupArgs = {
-  field: CampaignFieldSelector;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-};
-
-
-type CampaignGroupConnection_maxArgs = {
-  field: CampaignFieldSelector;
-};
-
-
-type CampaignGroupConnection_minArgs = {
-  field: CampaignFieldSelector;
-};
-
-
-type CampaignGroupConnection_sumArgs = {
-  field: CampaignFieldSelector;
-};
-
 type CampaignPart = Node & {
   readonly children: ReadonlyArray<Node>;
   readonly firstSession: Maybe<Scalars['Int']>;
@@ -197,6 +60,7 @@ type CampaignPart = Node & {
   readonly name: Scalars['String'];
   readonly order: Scalars['Int'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly slug: Scalars['String'];
   readonly status: Maybe<Scalars['String']>;
   readonly summary: Maybe<Scalars['String']>;
@@ -257,6 +121,7 @@ type CampaignPartFieldSelector = {
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly order: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
   readonly status: InputMaybe<FieldSelectorEnum>;
   readonly summary: InputMaybe<FieldSelectorEnum>;
@@ -272,6 +137,7 @@ type CampaignPartFilterInput = {
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly order: InputMaybe<IntQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
   readonly status: InputMaybe<StringQueryOperatorInput>;
   readonly summary: InputMaybe<StringQueryOperatorInput>;
@@ -332,21 +198,9 @@ type CampaignPartSortInput = {
   readonly name: InputMaybe<SortOrderEnum>;
   readonly order: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
-  readonly slug: InputMaybe<SortOrderEnum>;
-  readonly status: InputMaybe<SortOrderEnum>;
-  readonly summary: InputMaybe<SortOrderEnum>;
-};
-
-type CampaignSortInput = {
-  readonly children: InputMaybe<NodeSortInput>;
-  readonly exportedAt: InputMaybe<SortOrderEnum>;
-  readonly id: InputMaybe<SortOrderEnum>;
-  readonly internal: InputMaybe<InternalSortInput>;
-  readonly latestSession: InputMaybe<SortOrderEnum>;
-  readonly name: InputMaybe<SortOrderEnum>;
-  readonly parent: InputMaybe<NodeSortInput>;
   readonly party: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
+  readonly status: InputMaybe<SortOrderEnum>;
   readonly summary: InputMaybe<SortOrderEnum>;
 };
 
@@ -374,6 +228,7 @@ type Deity = Entity & Node & {
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -441,6 +296,7 @@ type DeityFieldSelector = {
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -463,6 +319,7 @@ type DeityFilterInput = {
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -530,6 +387,7 @@ type DeitySortInput = {
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -878,6 +736,7 @@ type Entity = {
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -945,6 +804,7 @@ type EntityFieldSelector = {
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -967,6 +827,7 @@ type EntityFilterInput = {
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -1030,6 +891,7 @@ type EntitySortInput = {
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -1040,18 +902,21 @@ type EntitySortInput = {
 };
 
 type Fact = {
+  readonly party: Scalars['String'];
   readonly session: Maybe<Session>;
   readonly sessionSlug: Maybe<Scalars['String']>;
   readonly text: Scalars['String'];
 };
 
 type FactFieldSelector = {
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly session: InputMaybe<SessionFieldSelector>;
   readonly sessionSlug: InputMaybe<FieldSelectorEnum>;
   readonly text: InputMaybe<FieldSelectorEnum>;
 };
 
 type FactFilterInput = {
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly session: InputMaybe<SessionFilterInput>;
   readonly sessionSlug: InputMaybe<StringQueryOperatorInput>;
   readonly text: InputMaybe<StringQueryOperatorInput>;
@@ -1062,6 +927,7 @@ type FactFilterListInput = {
 };
 
 type FactSortInput = {
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly session: InputMaybe<SessionSortInput>;
   readonly sessionSlug: InputMaybe<SortOrderEnum>;
   readonly text: InputMaybe<SortOrderEnum>;
@@ -1080,6 +946,7 @@ type Faction = Entity & Node & {
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -1147,6 +1014,7 @@ type FactionFieldSelector = {
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -1169,6 +1037,7 @@ type FactionFilterInput = {
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -1236,6 +1105,7 @@ type FactionSortInput = {
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -1262,8 +1132,6 @@ type File = Node & {
   readonly blksize: Maybe<Scalars['Int']>;
   readonly blocks: Maybe<Scalars['Int']>;
   readonly changeTime: Scalars['Date'];
-  /** Returns the first child node of type Campaign or null if there are no children of given type on this node */
-  readonly childCampaign: Maybe<Campaign>;
   /** Returns the first child node of type CampaignPart or null if there are no children of given type on this node */
   readonly childCampaignPart: Maybe<CampaignPart>;
   /** Returns the first child node of type Deity or null if there are no children of given type on this node */
@@ -1276,6 +1144,8 @@ type File = Node & {
   readonly childItem: Maybe<Item>;
   /** Returns the first child node of type Npc or null if there are no children of given type on this node */
   readonly childNpc: Maybe<Npc>;
+  /** Returns the first child node of type Party or null if there are no children of given type on this node */
+  readonly childParty: Maybe<Party>;
   /** Returns the first child node of type Plane or null if there are no children of given type on this node */
   readonly childPlane: Maybe<Plane>;
   /** Returns the first child node of type Player or null if there are no children of given type on this node */
@@ -1293,8 +1163,6 @@ type File = Node & {
   /** Returns the first child node of type Shop or null if there are no children of given type on this node */
   readonly childShop: Maybe<Shop>;
   readonly children: ReadonlyArray<Node>;
-  /** Returns all children nodes filtered by type Campaign */
-  readonly childrenCampaign: Maybe<ReadonlyArray<Maybe<Campaign>>>;
   /** Returns all children nodes filtered by type CampaignPart */
   readonly childrenCampaignPart: Maybe<ReadonlyArray<Maybe<CampaignPart>>>;
   /** Returns all children nodes filtered by type Deity */
@@ -1307,6 +1175,8 @@ type File = Node & {
   readonly childrenItem: Maybe<ReadonlyArray<Maybe<Item>>>;
   /** Returns all children nodes filtered by type Npc */
   readonly childrenNpc: Maybe<ReadonlyArray<Maybe<Npc>>>;
+  /** Returns all children nodes filtered by type Party */
+  readonly childrenParty: Maybe<ReadonlyArray<Maybe<Party>>>;
   /** Returns all children nodes filtered by type Plane */
   readonly childrenPlane: Maybe<ReadonlyArray<Maybe<Plane>>>;
   /** Returns all children nodes filtered by type Player */
@@ -1465,13 +1335,13 @@ type FileFieldSelector = {
   readonly blksize: InputMaybe<FieldSelectorEnum>;
   readonly blocks: InputMaybe<FieldSelectorEnum>;
   readonly changeTime: InputMaybe<FieldSelectorEnum>;
-  readonly childCampaign: InputMaybe<CampaignFieldSelector>;
   readonly childCampaignPart: InputMaybe<CampaignPartFieldSelector>;
   readonly childDeity: InputMaybe<DeityFieldSelector>;
   readonly childFaction: InputMaybe<FactionFieldSelector>;
   readonly childImageSharp: InputMaybe<ImageSharpFieldSelector>;
   readonly childItem: InputMaybe<ItemFieldSelector>;
   readonly childNpc: InputMaybe<NpcFieldSelector>;
+  readonly childParty: InputMaybe<PartyFieldSelector>;
   readonly childPlane: InputMaybe<PlaneFieldSelector>;
   readonly childPlayer: InputMaybe<PlayerFieldSelector>;
   readonly childPointOfInterest: InputMaybe<PointOfInterestFieldSelector>;
@@ -1481,13 +1351,13 @@ type FileFieldSelector = {
   readonly childSettlement: InputMaybe<SettlementFieldSelector>;
   readonly childShop: InputMaybe<ShopFieldSelector>;
   readonly children: InputMaybe<NodeFieldSelector>;
-  readonly childrenCampaign: InputMaybe<CampaignFieldSelector>;
   readonly childrenCampaignPart: InputMaybe<CampaignPartFieldSelector>;
   readonly childrenDeity: InputMaybe<DeityFieldSelector>;
   readonly childrenFaction: InputMaybe<FactionFieldSelector>;
   readonly childrenImageSharp: InputMaybe<ImageSharpFieldSelector>;
   readonly childrenItem: InputMaybe<ItemFieldSelector>;
   readonly childrenNpc: InputMaybe<NpcFieldSelector>;
+  readonly childrenParty: InputMaybe<PartyFieldSelector>;
   readonly childrenPlane: InputMaybe<PlaneFieldSelector>;
   readonly childrenPlayer: InputMaybe<PlayerFieldSelector>;
   readonly childrenPointOfInterest: InputMaybe<PointOfInterestFieldSelector>;
@@ -1536,13 +1406,13 @@ type FileFilterInput = {
   readonly blksize: InputMaybe<IntQueryOperatorInput>;
   readonly blocks: InputMaybe<IntQueryOperatorInput>;
   readonly changeTime: InputMaybe<DateQueryOperatorInput>;
-  readonly childCampaign: InputMaybe<CampaignFilterInput>;
   readonly childCampaignPart: InputMaybe<CampaignPartFilterInput>;
   readonly childDeity: InputMaybe<DeityFilterInput>;
   readonly childFaction: InputMaybe<FactionFilterInput>;
   readonly childImageSharp: InputMaybe<ImageSharpFilterInput>;
   readonly childItem: InputMaybe<ItemFilterInput>;
   readonly childNpc: InputMaybe<NpcFilterInput>;
+  readonly childParty: InputMaybe<PartyFilterInput>;
   readonly childPlane: InputMaybe<PlaneFilterInput>;
   readonly childPlayer: InputMaybe<PlayerFilterInput>;
   readonly childPointOfInterest: InputMaybe<PointOfInterestFilterInput>;
@@ -1552,13 +1422,13 @@ type FileFilterInput = {
   readonly childSettlement: InputMaybe<SettlementFilterInput>;
   readonly childShop: InputMaybe<ShopFilterInput>;
   readonly children: InputMaybe<NodeFilterListInput>;
-  readonly childrenCampaign: InputMaybe<CampaignFilterListInput>;
   readonly childrenCampaignPart: InputMaybe<CampaignPartFilterListInput>;
   readonly childrenDeity: InputMaybe<DeityFilterListInput>;
   readonly childrenFaction: InputMaybe<FactionFilterListInput>;
   readonly childrenImageSharp: InputMaybe<ImageSharpFilterListInput>;
   readonly childrenItem: InputMaybe<ItemFilterListInput>;
   readonly childrenNpc: InputMaybe<NpcFilterListInput>;
+  readonly childrenParty: InputMaybe<PartyFilterListInput>;
   readonly childrenPlane: InputMaybe<PlaneFilterListInput>;
   readonly childrenPlayer: InputMaybe<PlayerFilterListInput>;
   readonly childrenPointOfInterest: InputMaybe<PointOfInterestFilterListInput>;
@@ -1648,13 +1518,13 @@ type FileSortInput = {
   readonly blksize: InputMaybe<SortOrderEnum>;
   readonly blocks: InputMaybe<SortOrderEnum>;
   readonly changeTime: InputMaybe<SortOrderEnum>;
-  readonly childCampaign: InputMaybe<CampaignSortInput>;
   readonly childCampaignPart: InputMaybe<CampaignPartSortInput>;
   readonly childDeity: InputMaybe<DeitySortInput>;
   readonly childFaction: InputMaybe<FactionSortInput>;
   readonly childImageSharp: InputMaybe<ImageSharpSortInput>;
   readonly childItem: InputMaybe<ItemSortInput>;
   readonly childNpc: InputMaybe<NpcSortInput>;
+  readonly childParty: InputMaybe<PartySortInput>;
   readonly childPlane: InputMaybe<PlaneSortInput>;
   readonly childPlayer: InputMaybe<PlayerSortInput>;
   readonly childPointOfInterest: InputMaybe<PointOfInterestSortInput>;
@@ -1664,13 +1534,13 @@ type FileSortInput = {
   readonly childSettlement: InputMaybe<SettlementSortInput>;
   readonly childShop: InputMaybe<ShopSortInput>;
   readonly children: InputMaybe<NodeSortInput>;
-  readonly childrenCampaign: InputMaybe<CampaignSortInput>;
   readonly childrenCampaignPart: InputMaybe<CampaignPartSortInput>;
   readonly childrenDeity: InputMaybe<DeitySortInput>;
   readonly childrenFaction: InputMaybe<FactionSortInput>;
   readonly childrenImageSharp: InputMaybe<ImageSharpSortInput>;
   readonly childrenItem: InputMaybe<ItemSortInput>;
   readonly childrenNpc: InputMaybe<NpcSortInput>;
+  readonly childrenParty: InputMaybe<PartySortInput>;
   readonly childrenPlane: InputMaybe<PlaneSortInput>;
   readonly childrenPlayer: InputMaybe<PlayerSortInput>;
   readonly childrenPointOfInterest: InputMaybe<PointOfInterestSortInput>;
@@ -2258,6 +2128,7 @@ type Item = Entity & Node & {
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -2325,6 +2196,7 @@ type ItemFieldSelector = {
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -2347,6 +2219,7 @@ type ItemFilterInput = {
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -2414,6 +2287,7 @@ type ItemSortInput = {
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -2452,6 +2326,7 @@ type Location = {
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -2521,6 +2396,7 @@ type LocationFieldSelector = {
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -2545,6 +2421,7 @@ type LocationFilterInput = {
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -2614,6 +2491,7 @@ type LocationSortInput = {
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -2669,6 +2547,7 @@ type Npc = Entity & Node & {
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -2736,6 +2615,7 @@ type NpcFieldSelector = {
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -2758,6 +2638,7 @@ type NpcFilterInput = {
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -2825,6 +2706,7 @@ type NpcSortInput = {
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -2849,6 +2731,156 @@ type PageInfo = {
   readonly totalCount: Scalars['Int'];
 };
 
+type Party = Node & {
+  readonly children: ReadonlyArray<Node>;
+  readonly exportedAt: Maybe<Scalars['Date']>;
+  readonly homeCampaign: Scalars['String'];
+  readonly id: Scalars['ID'];
+  readonly internal: Internal;
+  readonly latestSession: Maybe<Scalars['String']>;
+  readonly name: Scalars['String'];
+  readonly parent: Maybe<Node>;
+  readonly slug: Scalars['String'];
+  readonly summary: Maybe<Scalars['String']>;
+};
+
+
+type Party_exportedAtArgs = {
+  difference: InputMaybe<Scalars['String']>;
+  formatString: InputMaybe<Scalars['String']>;
+  fromNow: InputMaybe<Scalars['Boolean']>;
+  locale: InputMaybe<Scalars['String']>;
+};
+
+type PartyConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<PartyEdge>;
+  readonly group: ReadonlyArray<PartyGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Party>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type PartyConnection_distinctArgs = {
+  field: PartyFieldSelector;
+};
+
+
+type PartyConnection_groupArgs = {
+  field: PartyFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type PartyConnection_maxArgs = {
+  field: PartyFieldSelector;
+};
+
+
+type PartyConnection_minArgs = {
+  field: PartyFieldSelector;
+};
+
+
+type PartyConnection_sumArgs = {
+  field: PartyFieldSelector;
+};
+
+type PartyEdge = {
+  readonly next: Maybe<Party>;
+  readonly node: Party;
+  readonly previous: Maybe<Party>;
+};
+
+type PartyFieldSelector = {
+  readonly children: InputMaybe<NodeFieldSelector>;
+  readonly exportedAt: InputMaybe<FieldSelectorEnum>;
+  readonly homeCampaign: InputMaybe<FieldSelectorEnum>;
+  readonly id: InputMaybe<FieldSelectorEnum>;
+  readonly internal: InputMaybe<InternalFieldSelector>;
+  readonly latestSession: InputMaybe<FieldSelectorEnum>;
+  readonly name: InputMaybe<FieldSelectorEnum>;
+  readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly slug: InputMaybe<FieldSelectorEnum>;
+  readonly summary: InputMaybe<FieldSelectorEnum>;
+};
+
+type PartyFilterInput = {
+  readonly children: InputMaybe<NodeFilterListInput>;
+  readonly exportedAt: InputMaybe<DateQueryOperatorInput>;
+  readonly homeCampaign: InputMaybe<StringQueryOperatorInput>;
+  readonly id: InputMaybe<StringQueryOperatorInput>;
+  readonly internal: InputMaybe<InternalFilterInput>;
+  readonly latestSession: InputMaybe<StringQueryOperatorInput>;
+  readonly name: InputMaybe<StringQueryOperatorInput>;
+  readonly parent: InputMaybe<NodeFilterInput>;
+  readonly slug: InputMaybe<StringQueryOperatorInput>;
+  readonly summary: InputMaybe<StringQueryOperatorInput>;
+};
+
+type PartyFilterListInput = {
+  readonly elemMatch: InputMaybe<PartyFilterInput>;
+};
+
+type PartyGroupConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<PartyEdge>;
+  readonly field: Scalars['String'];
+  readonly fieldValue: Maybe<Scalars['String']>;
+  readonly group: ReadonlyArray<PartyGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<Party>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type PartyGroupConnection_distinctArgs = {
+  field: PartyFieldSelector;
+};
+
+
+type PartyGroupConnection_groupArgs = {
+  field: PartyFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type PartyGroupConnection_maxArgs = {
+  field: PartyFieldSelector;
+};
+
+
+type PartyGroupConnection_minArgs = {
+  field: PartyFieldSelector;
+};
+
+
+type PartyGroupConnection_sumArgs = {
+  field: PartyFieldSelector;
+};
+
+type PartySortInput = {
+  readonly children: InputMaybe<NodeSortInput>;
+  readonly exportedAt: InputMaybe<SortOrderEnum>;
+  readonly homeCampaign: InputMaybe<SortOrderEnum>;
+  readonly id: InputMaybe<SortOrderEnum>;
+  readonly internal: InputMaybe<InternalSortInput>;
+  readonly latestSession: InputMaybe<SortOrderEnum>;
+  readonly name: InputMaybe<SortOrderEnum>;
+  readonly parent: InputMaybe<NodeSortInput>;
+  readonly slug: InputMaybe<SortOrderEnum>;
+  readonly summary: InputMaybe<SortOrderEnum>;
+};
+
 type Plane = Entity & Location & Node & {
   readonly appearances: ReadonlyArray<Session>;
   readonly children: ReadonlyArray<Node>;
@@ -2864,6 +2896,7 @@ type Plane = Entity & Location & Node & {
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -2933,6 +2966,7 @@ type PlaneFieldSelector = {
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -2957,6 +2991,7 @@ type PlaneFilterInput = {
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -3026,6 +3061,7 @@ type PlaneSortInput = {
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -3049,6 +3085,7 @@ type Player = Entity & Node & {
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly portraitUrl: Maybe<Scalars['String']>;
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
@@ -3119,6 +3156,7 @@ type PlayerFieldSelector = {
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly portraitUrl: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
@@ -3144,6 +3182,7 @@ type PlayerFilterInput = {
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly portraitUrl: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
@@ -3214,6 +3253,7 @@ type PlayerSortInput = {
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly portraitUrl: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
@@ -3240,6 +3280,7 @@ type PointOfInterest = Entity & Location & Node & {
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -3309,6 +3350,7 @@ type PointOfInterestFieldSelector = {
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -3333,6 +3375,7 @@ type PointOfInterestFilterInput = {
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -3402,6 +3445,7 @@ type PointOfInterestSortInput = {
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -3432,7 +3476,6 @@ type PotraceTurnPolicy =
   | 'white';
 
 type Query = {
-  readonly allCampaign: CampaignConnection;
   readonly allCampaignPart: CampaignPartConnection;
   readonly allDeity: DeityConnection;
   readonly allDirectory: DirectoryConnection;
@@ -3443,6 +3486,7 @@ type Query = {
   readonly allItem: ItemConnection;
   readonly allLocation: LocationConnection;
   readonly allNpc: NpcConnection;
+  readonly allParty: PartyConnection;
   readonly allPlane: PlaneConnection;
   readonly allPlayer: PlayerConnection;
   readonly allPointOfInterest: PointOfInterestConnection;
@@ -3456,7 +3500,6 @@ type Query = {
   readonly allSiteFunction: SiteFunctionConnection;
   readonly allSitePage: SitePageConnection;
   readonly allSitePlugin: SitePluginConnection;
-  readonly campaign: Maybe<Campaign>;
   readonly campaignPart: Maybe<CampaignPart>;
   readonly deity: Maybe<Deity>;
   readonly directory: Maybe<Directory>;
@@ -3467,6 +3510,7 @@ type Query = {
   readonly item: Maybe<Item>;
   readonly location: Maybe<Location>;
   readonly npc: Maybe<Npc>;
+  readonly party: Maybe<Party>;
   readonly plane: Maybe<Plane>;
   readonly player: Maybe<Player>;
   readonly pointOfInterest: Maybe<PointOfInterest>;
@@ -3480,14 +3524,6 @@ type Query = {
   readonly siteFunction: Maybe<SiteFunction>;
   readonly sitePage: Maybe<SitePage>;
   readonly sitePlugin: Maybe<SitePlugin>;
-};
-
-
-type Query_allCampaignArgs = {
-  filter: InputMaybe<CampaignFilterInput>;
-  limit: InputMaybe<Scalars['Int']>;
-  skip: InputMaybe<Scalars['Int']>;
-  sort: InputMaybe<ReadonlyArray<InputMaybe<CampaignSortInput>>>;
 };
 
 
@@ -3568,6 +3604,14 @@ type Query_allNpcArgs = {
   limit: InputMaybe<Scalars['Int']>;
   skip: InputMaybe<Scalars['Int']>;
   sort: InputMaybe<ReadonlyArray<InputMaybe<NpcSortInput>>>;
+};
+
+
+type Query_allPartyArgs = {
+  filter: InputMaybe<PartyFilterInput>;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+  sort: InputMaybe<ReadonlyArray<InputMaybe<PartySortInput>>>;
 };
 
 
@@ -3675,20 +3719,6 @@ type Query_allSitePluginArgs = {
 };
 
 
-type Query_campaignArgs = {
-  children: InputMaybe<NodeFilterListInput>;
-  exportedAt: InputMaybe<DateQueryOperatorInput>;
-  id: InputMaybe<StringQueryOperatorInput>;
-  internal: InputMaybe<InternalFilterInput>;
-  latestSession: InputMaybe<StringQueryOperatorInput>;
-  name: InputMaybe<StringQueryOperatorInput>;
-  parent: InputMaybe<NodeFilterInput>;
-  party: InputMaybe<StringQueryOperatorInput>;
-  slug: InputMaybe<StringQueryOperatorInput>;
-  summary: InputMaybe<StringQueryOperatorInput>;
-};
-
-
 type Query_campaignPartArgs = {
   children: InputMaybe<NodeFilterListInput>;
   firstSession: InputMaybe<IntQueryOperatorInput>;
@@ -3699,6 +3729,7 @@ type Query_campaignPartArgs = {
   name: InputMaybe<StringQueryOperatorInput>;
   order: InputMaybe<IntQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   status: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
@@ -3718,6 +3749,7 @@ type Query_deityArgs = {
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -3780,6 +3812,7 @@ type Query_entityArgs = {
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -3803,6 +3836,7 @@ type Query_factionArgs = {
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -3825,13 +3859,13 @@ type Query_fileArgs = {
   blksize: InputMaybe<IntQueryOperatorInput>;
   blocks: InputMaybe<IntQueryOperatorInput>;
   changeTime: InputMaybe<DateQueryOperatorInput>;
-  childCampaign: InputMaybe<CampaignFilterInput>;
   childCampaignPart: InputMaybe<CampaignPartFilterInput>;
   childDeity: InputMaybe<DeityFilterInput>;
   childFaction: InputMaybe<FactionFilterInput>;
   childImageSharp: InputMaybe<ImageSharpFilterInput>;
   childItem: InputMaybe<ItemFilterInput>;
   childNpc: InputMaybe<NpcFilterInput>;
+  childParty: InputMaybe<PartyFilterInput>;
   childPlane: InputMaybe<PlaneFilterInput>;
   childPlayer: InputMaybe<PlayerFilterInput>;
   childPointOfInterest: InputMaybe<PointOfInterestFilterInput>;
@@ -3841,13 +3875,13 @@ type Query_fileArgs = {
   childSettlement: InputMaybe<SettlementFilterInput>;
   childShop: InputMaybe<ShopFilterInput>;
   children: InputMaybe<NodeFilterListInput>;
-  childrenCampaign: InputMaybe<CampaignFilterListInput>;
   childrenCampaignPart: InputMaybe<CampaignPartFilterListInput>;
   childrenDeity: InputMaybe<DeityFilterListInput>;
   childrenFaction: InputMaybe<FactionFilterListInput>;
   childrenImageSharp: InputMaybe<ImageSharpFilterListInput>;
   childrenItem: InputMaybe<ItemFilterListInput>;
   childrenNpc: InputMaybe<NpcFilterListInput>;
+  childrenParty: InputMaybe<PartyFilterListInput>;
   childrenPlane: InputMaybe<PlaneFilterListInput>;
   childrenPlayer: InputMaybe<PlayerFilterListInput>;
   childrenPointOfInterest: InputMaybe<PointOfInterestFilterListInput>;
@@ -3911,6 +3945,7 @@ type Query_itemArgs = {
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -3936,6 +3971,7 @@ type Query_locationArgs = {
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -3959,11 +3995,26 @@ type Query_npcArgs = {
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
   sessionOrders: InputMaybe<IntQueryOperatorInput>;
   sessionSlugs: InputMaybe<StringQueryOperatorInput>;
+  slug: InputMaybe<StringQueryOperatorInput>;
+  summary: InputMaybe<StringQueryOperatorInput>;
+};
+
+
+type Query_partyArgs = {
+  children: InputMaybe<NodeFilterListInput>;
+  exportedAt: InputMaybe<DateQueryOperatorInput>;
+  homeCampaign: InputMaybe<StringQueryOperatorInput>;
+  id: InputMaybe<StringQueryOperatorInput>;
+  internal: InputMaybe<InternalFilterInput>;
+  latestSession: InputMaybe<StringQueryOperatorInput>;
+  name: InputMaybe<StringQueryOperatorInput>;
+  parent: InputMaybe<NodeFilterInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
 };
@@ -3984,6 +4035,7 @@ type Query_planeArgs = {
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4008,6 +4060,7 @@ type Query_playerArgs = {
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   portraitUrl: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
@@ -4035,6 +4088,7 @@ type Query_pointOfInterestArgs = {
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4058,6 +4112,7 @@ type Query_questArgs = {
   internal: InputMaybe<InternalFilterInput>;
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4083,6 +4138,7 @@ type Query_regionArgs = {
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4107,6 +4163,7 @@ type Query_sessionArgs = {
   number: InputMaybe<IntQueryOperatorInput>;
   order: InputMaybe<IntQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   slug: InputMaybe<StringQueryOperatorInput>;
   summary: InputMaybe<StringQueryOperatorInput>;
@@ -4128,6 +4185,7 @@ type Query_settlementArgs = {
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4153,6 +4211,7 @@ type Query_shopArgs = {
   name: InputMaybe<StringQueryOperatorInput>;
   parent: InputMaybe<NodeFilterInput>;
   parentLocation: InputMaybe<LocationFilterInput>;
+  party: InputMaybe<StringQueryOperatorInput>;
   pronounced: InputMaybe<StringQueryOperatorInput>;
   publicBody: InputMaybe<StringQueryOperatorInput>;
   relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4248,6 +4307,7 @@ type Quest = Entity & Node & {
   readonly internal: Internal;
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -4315,6 +4375,7 @@ type QuestFieldSelector = {
   readonly internal: InputMaybe<InternalFieldSelector>;
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -4337,6 +4398,7 @@ type QuestFilterInput = {
   readonly internal: InputMaybe<InternalFilterInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4404,6 +4466,7 @@ type QuestSortInput = {
   readonly internal: InputMaybe<InternalSortInput>;
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -4428,6 +4491,7 @@ type Region = Entity & Location & Node & {
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -4497,6 +4561,7 @@ type RegionFieldSelector = {
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -4521,6 +4586,7 @@ type RegionFilterInput = {
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4590,6 +4656,7 @@ type RegionSortInput = {
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -4637,6 +4704,7 @@ type Session = Node & {
   readonly number: Scalars['Int'];
   readonly order: Scalars['Int'];
   readonly parent: Maybe<Node>;
+  readonly party: Scalars['String'];
   readonly publicBody: Maybe<Scalars['String']>;
   readonly slug: Scalars['String'];
   readonly summary: Maybe<Scalars['String']>;
@@ -4733,6 +4801,7 @@ type SessionFieldSelector = {
   readonly number: InputMaybe<FieldSelectorEnum>;
   readonly order: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly slug: InputMaybe<FieldSelectorEnum>;
   readonly summary: InputMaybe<FieldSelectorEnum>;
@@ -4752,6 +4821,7 @@ type SessionFilterInput = {
   readonly number: InputMaybe<IntQueryOperatorInput>;
   readonly order: InputMaybe<IntQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly slug: InputMaybe<StringQueryOperatorInput>;
   readonly summary: InputMaybe<StringQueryOperatorInput>;
@@ -4816,6 +4886,7 @@ type SessionSortInput = {
   readonly number: InputMaybe<SortOrderEnum>;
   readonly order: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly slug: InputMaybe<SortOrderEnum>;
   readonly summary: InputMaybe<SortOrderEnum>;
@@ -4836,6 +4907,7 @@ type Settlement = Entity & Location & Node & {
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -4905,6 +4977,7 @@ type SettlementFieldSelector = {
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -4929,6 +5002,7 @@ type SettlementFilterInput = {
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -4998,6 +5072,7 @@ type SettlementSortInput = {
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -5022,6 +5097,7 @@ type Shop = Entity & Location & Node & {
   readonly name: Scalars['String'];
   readonly parent: Maybe<Node>;
   readonly parentLocation: Maybe<Location>;
+  readonly party: Scalars['String'];
   readonly pronounced: Maybe<Scalars['String']>;
   readonly publicBody: Maybe<Scalars['String']>;
   readonly relationships: ReadonlyArray<Relationship>;
@@ -5091,6 +5167,7 @@ type ShopFieldSelector = {
   readonly name: InputMaybe<FieldSelectorEnum>;
   readonly parent: InputMaybe<NodeFieldSelector>;
   readonly parentLocation: InputMaybe<LocationFieldSelector>;
+  readonly party: InputMaybe<FieldSelectorEnum>;
   readonly pronounced: InputMaybe<FieldSelectorEnum>;
   readonly publicBody: InputMaybe<FieldSelectorEnum>;
   readonly relationships: InputMaybe<RelationshipFieldSelector>;
@@ -5115,6 +5192,7 @@ type ShopFilterInput = {
   readonly name: InputMaybe<StringQueryOperatorInput>;
   readonly parent: InputMaybe<NodeFilterInput>;
   readonly parentLocation: InputMaybe<LocationFilterInput>;
+  readonly party: InputMaybe<StringQueryOperatorInput>;
   readonly pronounced: InputMaybe<StringQueryOperatorInput>;
   readonly publicBody: InputMaybe<StringQueryOperatorInput>;
   readonly relationships: InputMaybe<RelationshipFilterListInput>;
@@ -5184,6 +5262,7 @@ type ShopSortInput = {
   readonly name: InputMaybe<SortOrderEnum>;
   readonly parent: InputMaybe<NodeSortInput>;
   readonly parentLocation: InputMaybe<LocationSortInput>;
+  readonly party: InputMaybe<SortOrderEnum>;
   readonly pronounced: InputMaybe<SortOrderEnum>;
   readonly publicBody: InputMaybe<SortOrderEnum>;
   readonly relationships: InputMaybe<RelationshipSortInput>;
@@ -6075,56 +6154,57 @@ type WebPOptions = {
 
 type EntityDetailQueryVariables = Exact<{
   id: Scalars['String'];
+  party: Scalars['String'];
 }>;
 
 
-type EntityDetailQuery = { readonly entity: { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | null };
+type EntityDetailQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly entity: { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | null };
 
-type EntityRefFields_Deity_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Deity_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Faction_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Faction_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Item_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Item_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Npc_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Npc_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Plane_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Plane_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Player_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Player_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_PointOfInterest_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_PointOfInterest_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Quest_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Quest_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Region_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Region_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Settlement_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Settlement_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
-type EntityRefFields_Shop_Fragment = { readonly name: string, readonly slug: string, readonly entityType: string };
+type EntityRefFields_Shop_Fragment = { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string };
 
 type EntityRefFieldsFragment = EntityRefFields_Deity_Fragment | EntityRefFields_Faction_Fragment | EntityRefFields_Item_Fragment | EntityRefFields_Npc_Fragment | EntityRefFields_Plane_Fragment | EntityRefFields_Player_Fragment | EntityRefFields_PointOfInterest_Fragment | EntityRefFields_Quest_Fragment | EntityRefFields_Region_Fragment | EntityRefFields_Settlement_Fragment | EntityRefFields_Shop_Fragment;
 
-type EntitySectionsFields_Deity_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Deity_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Faction_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Faction_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Item_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Item_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Npc_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Npc_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Plane_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Plane_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Player_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Player_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_PointOfInterest_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_PointOfInterest_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Quest_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Quest_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Region_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Region_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Settlement_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Settlement_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
-type EntitySectionsFields_Shop_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
+type EntitySectionsFields_Shop_Fragment = { readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> };
 
 type EntitySectionsFieldsFragment = EntitySectionsFields_Deity_Fragment | EntitySectionsFields_Faction_Fragment | EntitySectionsFields_Item_Fragment | EntitySectionsFields_Npc_Fragment | EntitySectionsFields_Plane_Fragment | EntitySectionsFields_Player_Fragment | EntitySectionsFields_PointOfInterest_Fragment | EntitySectionsFields_Quest_Fragment | EntitySectionsFields_Region_Fragment | EntitySectionsFields_Settlement_Fragment | EntitySectionsFields_Shop_Fragment;
 
@@ -6154,73 +6234,91 @@ type GatsbyImageSharpFluid_withWebp_tracedSVGFragment = { readonly tracedSVG: st
 
 type GatsbyImageSharpFluidLimitPresentationSizeFragment = { readonly maxHeight: number, readonly maxWidth: number };
 
-type HomePageQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-type HomePageQuery = { readonly campaign: { readonly name: string, readonly summary: string | null } | null, readonly campaigns: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly status: string | null, readonly summary: string | null, readonly firstSession: number | null, readonly lastSession: number | null }> }, readonly locations: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string }> }, readonly npcs: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string }> }, readonly sessions: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly summary: string | null, readonly date: string | null, readonly campaignPart: { readonly name: string } | null }> }, readonly quests: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string }> } };
-
 type LocationDetailQueryVariables = Exact<{
   id: Scalars['String'];
+  party: Scalars['String'];
 }>;
 
 
-type LocationDetailQuery = { readonly location: { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | null };
+type LocationDetailQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly location: { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | { readonly name: string, readonly entityType: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly parentLocation: { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | { readonly name: string, readonly slug: string } | null, readonly childrenLocations: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | null };
 
-type LocationsListQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-type LocationsListQuery = { readonly locations: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null }> } };
-
-type LoreListQueryVariables = Exact<{ [key: string]: never; }>;
+type LocationsListQueryVariables = Exact<{
+  party: Scalars['String'];
+}>;
 
 
-type LoreListQuery = { readonly entries: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string }> } };
+type LocationsListQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly locations: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly parentLocation: { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | { readonly name: string } | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null }> } };
 
-type NotFoundQueryVariables = Exact<{ [key: string]: never; }>;
+type LoreListQueryVariables = Exact<{
+  party: Scalars['String'];
+}>;
 
 
-type NotFoundQuery = { readonly campaigns: { readonly nodes: ReadonlyArray<{ readonly name: string }> } };
+type LoreListQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly entries: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string }> } };
 
 type NpcDetailQueryVariables = Exact<{
   id: Scalars['String'];
+  party: Scalars['String'];
 }>;
 
 
-type NpcDetailQuery = { readonly npc: { readonly name: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | null };
+type NpcDetailQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly npc: { readonly name: string, readonly summary: string | null, readonly pronounced: string | null, readonly publicBody: string | null, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | null };
 
-type NpcsListQueryVariables = Exact<{ [key: string]: never; }>;
+type NpcsListQueryVariables = Exact<{
+  party: Scalars['String'];
+}>;
 
 
-type NpcsListQuery = { readonly npcs: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly name: string, readonly slug: string, readonly entityType: string, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null }> } };
+type NpcsListQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly npcs: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly image: { readonly childImageSharp: { readonly gatsbyImageData: import('gatsby-plugin-image').IGatsbyImageData } | null } | null }> } };
+
+type PartyHomeQueryVariables = Exact<{
+  party: Scalars['String'];
+}>;
+
+
+type PartyHomeQuery = { readonly partyNode: { readonly slug: string, readonly name: string, readonly summary: string | null } | null, readonly players: { readonly nodes: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly portraitUrl: string | null, readonly active: boolean | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }> }> }, readonly campaigns: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly status: string | null, readonly summary: string | null, readonly firstSession: number | null, readonly lastSession: number | null }> }, readonly locations: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string }> }, readonly npcs: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string }> }, readonly sessions: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly summary: string | null, readonly date: string | null, readonly campaignPart: { readonly name: string } | null }> }, readonly quests: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string }> } };
+
+type PartyPickerQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+type PartyPickerQuery = { readonly parties: { readonly nodes: ReadonlyArray<{ readonly slug: string, readonly name: string, readonly summary: string | null }> }, readonly campaigns: { readonly nodes: ReadonlyArray<{ readonly party: string, readonly name: string, readonly status: string | null }> }, readonly sessions: { readonly nodes: ReadonlyArray<{ readonly party: string, readonly name: string }> } };
 
 type PlayerDetailQueryVariables = Exact<{
   id: Scalars['String'];
+  party: Scalars['String'];
 }>;
 
 
-type PlayerDetailQuery = { readonly player: { readonly name: string, readonly summary: string | null, readonly portraitUrl: string | null, readonly sheetUrl: string | null, readonly active: boolean | null, readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | null };
+type PlayerDetailQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly player: { readonly name: string, readonly summary: string | null, readonly portraitUrl: string | null, readonly sheetUrl: string | null, readonly active: boolean | null, readonly publicBody: string | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }>, readonly facts: ReadonlyArray<{ readonly text: string, readonly session: { readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null } | null }>, readonly relationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly inboundRelationships: ReadonlyArray<{ readonly type: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }>, readonly appearances: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly campaignPart: { readonly name: string } | null }> } | null };
 
-type PlayersListQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-type PlayersListQuery = { readonly players: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly entityType: string, readonly portraitUrl: string | null, readonly active: boolean | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }> }> } };
-
-type QuestsListQueryVariables = Exact<{ [key: string]: never; }>;
+type PlayersListQueryVariables = Exact<{
+  party: Scalars['String'];
+}>;
 
 
-type QuestsListQuery = { readonly quests: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly name: string, readonly slug: string, readonly entityType: string, readonly appearances: ReadonlyArray<{ readonly number: number, readonly campaignPart: { readonly name: string } | null }> }> } };
+type PlayersListQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly players: { readonly nodes: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly portraitUrl: string | null, readonly active: boolean | null, readonly details: ReadonlyArray<{ readonly label: string, readonly values: ReadonlyArray<string> }> }> } };
+
+type QuestsListQueryVariables = Exact<{
+  party: Scalars['String'];
+}>;
+
+
+type QuestsListQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly quests: { readonly nodes: ReadonlyArray<{ readonly summary: string | null, readonly sessionOrders: ReadonlyArray<number>, readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string, readonly appearances: ReadonlyArray<{ readonly number: number, readonly campaignPart: { readonly name: string } | null }> }> } };
 
 type SessionDetailQueryVariables = Exact<{
   id: Scalars['String'];
+  party: Scalars['String'];
 }>;
 
 
-type SessionDetailQuery = { readonly session: { readonly name: string, readonly number: number, readonly date: string | null, readonly fcDate: string | null, readonly fcEnd: string | null, readonly summary: string | null, readonly publicBody: string | null, readonly campaignPart: { readonly name: string } | null, readonly entities: ReadonlyArray<{ readonly role: string, readonly entity: { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | { readonly name: string, readonly slug: string, readonly entityType: string } | null }> } | null };
+type SessionDetailQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly session: { readonly name: string, readonly number: number, readonly date: string | null, readonly fcDate: string | null, readonly fcEnd: string | null, readonly summary: string | null, readonly publicBody: string | null, readonly campaignPart: { readonly name: string } | null, readonly entities: ReadonlyArray<{ readonly role: string, readonly entity: { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | { readonly party: string, readonly name: string, readonly slug: string, readonly entityType: string } | null }> } | null };
 
-type SessionsListQueryVariables = Exact<{ [key: string]: never; }>;
+type SessionsListQueryVariables = Exact<{
+  party: Scalars['String'];
+}>;
 
 
-type SessionsListQuery = { readonly sessions: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly number: number, readonly summary: string | null, readonly campaignSlug: string | null, readonly date: string | null }> }, readonly campaigns: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly order: number, readonly status: string | null, readonly summary: string | null, readonly firstSession: number | null, readonly lastSession: number | null }> } };
+type SessionsListQuery = { readonly partyNode: { readonly slug: string, readonly name: string } | null, readonly sessions: { readonly nodes: ReadonlyArray<{ readonly party: string, readonly name: string, readonly slug: string, readonly number: number, readonly summary: string | null, readonly campaignSlug: string | null, readonly date: string | null }> }, readonly campaigns: { readonly nodes: ReadonlyArray<{ readonly name: string, readonly slug: string, readonly order: number, readonly status: string | null, readonly summary: string | null, readonly firstSession: number | null, readonly lastSession: number | null }> } };
 
 
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import { partyPath } from "../lib/entity-types";
 import { graphql, Link, PageProps } from "gatsby";
 import { Scroll, MapPin, ArrowLeft, ArrowRight, Calendar, Moon, User, Users, Swords, Package, Skull } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -51,6 +52,7 @@ function navLabel(s: SessionNav, currentCampaign: string | null | undefined) {
 }
 
 export default function SessionDetail({ data, pageContext }: PageProps<Queries.SessionDetailQuery, SessionPageContext>) {
+  const party = data.partyNode?.slug ?? "";
   const session = data.session;
   if (!session) return null;
 
@@ -68,9 +70,9 @@ export default function SessionDetail({ data, pageContext }: PageProps<Queries.S
   const otherRoles = session.entities.filter((e) => e.entity && !ROLES.some((r) => r.role === e.role));
 
   return (
-    <Layout title="Sessions">
+    <Layout title="Sessions" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "Sessions", href: "/sessions" }]}
+        breadcrumbs={[{ label: "Sessions", href: partyPath(party, "sessions") }]}
         subtitle={sessionLabel(session)}
         title={session.name}
         icon={Scroll}
@@ -129,7 +131,7 @@ export default function SessionDetail({ data, pageContext }: PageProps<Queries.S
         <div className="mt-16 grid gap-4 border-t border-border/50 pt-8 sm:grid-cols-2">
           {prev ? (
             <Link
-              to={`/sessions/${prev.slug}`}
+              to={partyPath(party, "sessions", prev.slug)}
               className="group flex flex-col gap-1 rounded-lg border border-border/50 bg-card p-4 transition-colors hover:border-primary/30"
             >
               <span className="flex items-center gap-1.5 text-xs tracking-wider uppercase text-muted-foreground">
@@ -144,7 +146,7 @@ export default function SessionDetail({ data, pageContext }: PageProps<Queries.S
           )}
           {next && (
             <Link
-              to={`/sessions/${next.slug}`}
+              to={partyPath(party, "sessions", next.slug)}
               className="group flex flex-col gap-1 rounded-lg border border-border/50 bg-card p-4 text-right transition-colors hover:border-primary/30 sm:col-start-2"
             >
               <span className="flex items-center justify-end gap-1.5 text-xs tracking-wider uppercase text-muted-foreground">
@@ -172,7 +174,11 @@ export function Head({ data }: PageProps<Queries.SessionDetailQuery>) {
 }
 
 export const query = graphql`
-  query SessionDetail($id: String!) {
+  query SessionDetail($id: String!, $party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
     session(id: { eq: $id }) {
       name
       number

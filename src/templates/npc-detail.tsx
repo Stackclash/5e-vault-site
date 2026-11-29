@@ -1,4 +1,5 @@
 import React from "react";
+import { partyPath } from "../lib/entity-types";
 import { graphql, PageProps } from "gatsby";
 import { User } from "lucide-react";
 import { Layout } from "../components/layout";
@@ -9,15 +10,16 @@ import { Details, EntitySections, type EntitySectionsData } from "../components/
 import { stripLinks } from "../lib/entity-text";
 
 export default function NpcDetail({ data }: PageProps<Queries.NpcDetailQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const npc = data.npc;
   if (!npc) return null;
 
   const occupation = npc.details.find((d) => d.label === "Occupation")?.values.map(stripLinks).join(", ");
 
   return (
-    <Layout title="NPCs">
+    <Layout title="NPCs" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "NPCs", href: "/npcs" }]}
+        breadcrumbs={[{ label: "NPCs", href: partyPath(party, "npcs") }]}
         subtitle={occupation || "Non-Player Character"}
         title={npc.name}
         icon={User}
@@ -53,7 +55,11 @@ export function Head({ data }: PageProps<Queries.NpcDetailQuery>) {
 }
 
 export const query = graphql`
-  query NpcDetail($id: String!) {
+  query NpcDetail($id: String!, $party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
     npc(id: { eq: $id }) {
       name
       summary

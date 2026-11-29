@@ -6,9 +6,9 @@ const config: GatsbyConfig = {
     typesOutputPath: "src/types/gatsby-types.d.ts",
   },
   siteMetadata: {
-    title: "The Hunt for Vecna | Campaign Compendium",
+    title: "Campaign Compendium",
     description:
-      "A player-facing compendium for the Hunt for Vecna — a D&D 5e campaign. NPCs, locations, session recaps, and quests the party has uncovered.",
+      "A player-facing D&D 5e compendium for each adventuring party: NPCs, locations, session recaps, and quests the party has uncovered.",
     theme: {
       backgroundImage: "/images/hero-banner.jpg",
       fonts: {

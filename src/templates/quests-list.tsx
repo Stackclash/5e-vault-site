@@ -1,4 +1,5 @@
 import React from "react";
+import { partyPath } from "../lib/entity-types";
 import { graphql, PageProps } from "gatsby";
 import { Swords } from "lucide-react";
 import { Layout } from "../components/layout";
@@ -8,12 +9,13 @@ import { EntityCard } from "../components/entity-card";
 import { byLatestSession, sessionLabel } from "../lib/sessions";
 
 export default function QuestsPage({ data }: PageProps<Queries.QuestsListQuery>) {
+  const party = data.partyNode?.slug ?? "";
   const quests = byLatestSession(data.quests.nodes);
 
   return (
-    <Layout title="Quests">
+    <Layout title="Quests" party={data.partyNode ?? null}>
       <PageHeader
-        breadcrumbs={[{ label: "Quests", href: "/quests" }]}
+        breadcrumbs={[{ label: "Quests", href: partyPath(party, "quests") }]}
         subtitle="Party Objectives"
         title="Quests"
         icon={Swords}
@@ -48,8 +50,12 @@ export function Head() {
 }
 
 export const query = graphql`
-  query QuestsList {
-    quests: allQuest(sort: { name: ASC }) {
+  query QuestsList($party: String!) {
+    partyNode: party(slug: { eq: $party }) {
+      slug
+      name
+    }
+    quests: allQuest(filter: { party: { eq: $party } }, sort: { name: ASC }) {
       nodes {
         ...EntityRefFields
         summary

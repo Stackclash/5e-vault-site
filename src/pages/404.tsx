@@ -1,14 +1,12 @@
 import React from "react";
-import { graphql, Link, PageProps } from "gatsby";
+import { Link } from "gatsby";
 import { Compass } from "lucide-react";
 import { Layout } from "../components/layout";
 import { Seo } from "../components/seo";
 
-export default function NotFoundPage({ data }: PageProps<Queries.NotFoundQuery>) {
-  const campaign = data.campaigns.nodes[0];
-
+export default function NotFoundPage() {
   return (
-    <Layout title={campaign?.name ?? "Campaign Compendium"}>
+    <Layout title="Campaign Compendium" party={null}>
       <section className="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-6 pt-20 text-center">
         <Compass className="mb-6 h-12 w-12 text-primary/60" />
         <p className="mb-3 font-serif text-sm tracking-[0.3em] uppercase text-primary">Lost the trail</p>
@@ -30,13 +28,3 @@ export default function NotFoundPage({ data }: PageProps<Queries.NotFoundQuery>)
 export function Head() {
   return <Seo title="Page Not Found" />;
 }
-
-export const query = graphql`
-  query NotFound {
-    campaigns: allCampaign {
-      nodes {
-        name
-      }
-    }
-  }
-`;
