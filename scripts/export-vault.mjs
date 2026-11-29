@@ -11,8 +11,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { claimFolder, parseParties } from "./export-vault-lib.mjs";
 
-const PARTIES = (process.env.PARTIES ?? "Midnight Covenant").split(",").map((p) => p.trim()).filter(Boolean);
+let PARTIES;
+try {
+  PARTIES = parseParties(process.env.PARTIES ?? "Midnight Covenant");
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const vaultDir = path.resolve(process.env.VAULT_DIR ?? path.join(siteRoot, "..", "5e-vault"));
 const exporter = path.join(vaultDir, ".claude/skills/vault-lint/scripts/export.js");
@@ -45,7 +52,7 @@ function fingerprint(dir) {
 }
 
 let changed = false;
-const exported = new Set();
+const exported = new Map(); // folder slug → party name
 for (const party of PARTIES) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vault-export-"));
   const run = spawnSync(process.execPath, [exporter, "--party", party, "--out", tmp], { cwd: vaultDir, stdio: "inherit" });
@@ -59,7 +66,12 @@ for (const party of PARTIES) {
   const slug = written[0];
   const fresh = path.join(tmp, slug);
   const dest = path.join(dataDir, slug);
-  exported.add(slug);
+  try {
+    claimFolder(exported, slug, party);
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
   if (fingerprint(fresh) !== fingerprint(dest)) {
     fs.rmSync(dest, { recursive: true, force: true });
     fs.mkdirSync(dataDir, { recursive: true });
