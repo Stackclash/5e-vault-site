@@ -3,6 +3,8 @@ import { Link } from "gatsby";
 import { BookOpen, Scroll, Target } from "lucide-react";
 import { LinkedProse } from "./linked-text";
 import { sessionLabel } from "../lib/sessions";
+import { partyPath } from "../lib/entity-types";
+import { useParty } from "../lib/party";
 
 interface LatestSession {
   name: string;
@@ -24,6 +26,7 @@ interface CampaignOverviewProps {
 }
 
 export function CampaignOverview({ latestSession, quests = [] }: CampaignOverviewProps) {
+  const party = useParty()?.slug ?? "";
   if (!latestSession && quests.length === 0) return null;
 
   return (
@@ -50,7 +53,7 @@ export function CampaignOverview({ latestSession, quests = [] }: CampaignOvervie
         <div className="grid gap-6 md:grid-cols-2">
           {latestSession && (
             <Link
-              to={`/sessions/${latestSession.slug}`}
+              to={partyPath(party, "sessions", latestSession.slug)}
               className="group rounded-lg border border-border/50 bg-card p-8 transition-colors hover:border-primary/30"
             >
               <Scroll className="mb-4 h-6 w-6 text-accent" />
@@ -70,7 +73,7 @@ export function CampaignOverview({ latestSession, quests = [] }: CampaignOvervie
                 {quests.slice(0, 5).map((quest) => (
                   <li key={quest.slug} className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    <Link to={`/quests/${quest.slug}`} className="transition-colors hover:text-primary">
+                    <Link to={partyPath(party, "quests", quest.slug)} className="transition-colors hover:text-primary">
                       {quest.name}
                     </Link>
                   </li>

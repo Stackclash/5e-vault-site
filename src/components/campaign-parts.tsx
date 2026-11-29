@@ -2,6 +2,8 @@ import React from "react";
 import { Link } from "gatsby";
 import { stripLinks } from "../lib/entity-text";
 import { sessionRange } from "../lib/sessions";
+import { partyPath } from "../lib/entity-types";
+import { useParty } from "../lib/party";
 
 interface CampaignPartRef {
   name: string;
@@ -14,6 +16,7 @@ interface CampaignPartRef {
 
 /** The party's campaigns in play order, each linking to its group on /sessions. Hidden for a single campaign. */
 export function CampaignParts({ campaigns }: { campaigns: readonly CampaignPartRef[] }) {
+  const party = useParty();
   if (campaigns.length < 2) return null;
 
   return (
@@ -26,7 +29,7 @@ export function CampaignParts({ campaigns }: { campaigns: readonly CampaignPartR
             return (
               <Link
                 key={c.slug}
-                to={`/sessions#${c.slug}`}
+                to={`${party ? partyPath(party.slug, "sessions") : ""}#${c.slug}`}
                 className="group flex flex-col rounded-lg border border-border/50 bg-card p-8 transition-colors hover:border-primary/30"
               >
                 <div className="mb-2 flex flex-wrap items-center gap-3">

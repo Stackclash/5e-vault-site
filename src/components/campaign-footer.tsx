@@ -1,26 +1,22 @@
 import { Link } from "gatsby";
 import { Shield, Swords } from "lucide-react";
+import { partyPath } from "../lib/entity-types";
+import { sectionLinks, useParty } from "../lib/party";
 
 interface CampaignFooterProps {
   title: string;
 }
 
-const footerLinks = [
-  { label: "Locations", href: "/locations" },
-  { label: "NPCs", href: "/npcs" },
-  { label: "Sessions", href: "/sessions" },
-  { label: "Quests", href: "/quests" },
-  { label: "Lore", href: "/lore" },
-];
-
 export function CampaignFooter({ title }: CampaignFooterProps) {
+  const party = useParty();
+  const footerLinks = party ? [...sectionLinks(party.slug), { label: "All Parties", href: "/" }] : [];
   return (
     <footer className="border-t border-border/50 py-16">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col items-center gap-6 text-center">
           {/* Logo and title */}
           <Link
-            to="/"
+            to={party ? partyPath(party.slug) : "/"}
             className="flex items-center gap-2 text-primary transition-colors hover:text-primary/80"
           >
             <Shield className="h-5 w-5" />

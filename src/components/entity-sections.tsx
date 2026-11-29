@@ -2,10 +2,11 @@ import React from "react";
 import { graphql, Link } from "gatsby";
 import { BookOpen, Link2, Scroll } from "lucide-react";
 import { LinkedProse, LinkedText } from "./linked-text";
-import { entityLabel, entityPath, inboundRelationshipLabel, relationshipLabel } from "../lib/entity-types";
+import { entityLabel, entityPath, inboundRelationshipLabel, partyPath, relationshipLabel } from "../lib/entity-types";
 import { sessionLabel } from "../lib/sessions";
 
 export interface EntityRef {
+  party: string;
   name: string;
   slug: string;
   entityType: string;
@@ -17,6 +18,7 @@ interface Relationship {
 }
 
 interface SessionRef {
+  party: string;
   name: string;
   slug: string;
   number: number;
@@ -45,7 +47,7 @@ export function Section({ title, icon: Icon, children }: { title: string; icon?:
 }
 
 export function EntityChip({ entity, note }: { entity: EntityRef; note?: string }) {
-  const to = entityPath(entity.entityType, entity.slug);
+  const to = entityPath(entity.party, entity.entityType, entity.slug);
   const className =
     "inline-flex items-baseline gap-1.5 rounded-sm border border-border/50 bg-card px-2.5 py-1 text-sm text-foreground transition-colors hover:border-primary/30 hover:text-primary";
   const inner = (
@@ -138,7 +140,7 @@ export function EntitySections({
                 </p>
                 {f.session && (
                   <Link
-                    to={`/sessions/${f.session.slug}`}
+                    to={partyPath(f.session.party, "sessions", f.session.slug)}
                     className="mt-2 inline-block text-xs tracking-wider uppercase text-muted-foreground hover:text-primary"
                   >
                     Learned in {sessionLabel(f.session)}
@@ -171,7 +173,7 @@ export function EntitySections({
                   {sessions.map((s) => (
                     <Link
                       key={s.slug}
-                      to={`/sessions/${s.slug}`}
+                      to={partyPath(s.party, "sessions", s.slug)}
                       className="rounded-sm border border-border/50 bg-card px-2.5 py-1 text-sm text-foreground transition-colors hover:border-primary/30 hover:text-primary"
                     >
                       S{s.number}: {s.name}
@@ -201,6 +203,7 @@ function byCampaign(sessions: readonly SessionRef[]): { campaign: string | null;
 
 export const fragments = graphql`
   fragment EntityRefFields on Entity {
+    party
     name
     slug
     entityType
@@ -215,6 +218,7 @@ export const fragments = graphql`
     facts {
       text
       session {
+        party
         name
         slug
         number
@@ -236,6 +240,7 @@ export const fragments = graphql`
       }
     }
     appearances {
+      party
       name
       slug
       number
