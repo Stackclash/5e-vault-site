@@ -49,6 +49,10 @@ export interface ExportMeta {
   campaign: string;
   slug: string;
   party: string;
+  /** The party's site_slug: names data/<dir>/ and the site section /<partySlug>/. Null in older exports. */
+  partySlug?: string | null;
+  /** The party's player-safe summary; may be empty. */
+  partySummary?: string;
   summary: string;
   /** Slug of the party's most recent published session. */
   latestSession: string | null;

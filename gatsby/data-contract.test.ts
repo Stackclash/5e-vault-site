@@ -3,7 +3,7 @@
 import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
-import { ENTITY_KINDS } from "../src/lib/entity-types";
+import { ENTITY_KINDS, RESERVED_SEGMENTS } from "../src/lib/entity-types";
 import type { ExportEntity, ExportMeta, ExportSession } from "./export";
 
 const dataDir = path.join(__dirname, "..", "data");
@@ -37,8 +37,17 @@ describe("vault export in data/", () => {
 
     describe(slug, () => {
       it("meta matches its folder", () => {
-        expect(meta.slug).toBe(slug);
+        expect(meta.slug).toBe(meta.partySlug);
         expect(meta.campaign).toBeTruthy();
+      });
+
+      it("is a party export named by its party slug", () => {
+        expect(meta.partySlug).toBe(slug);
+        expect(meta.party).toBeTruthy();
+      });
+
+      it("does not take a reserved root segment", () => {
+        expect(RESERVED_SEGMENTS).not.toContain(slug);
       });
 
       // Exports since the vault's campaign split (2026-11-28) list the party's campaigns; older ones do not.

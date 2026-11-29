@@ -2,8 +2,9 @@
 // Refreshes data/ from the vault's site exporter. The site never reads vault files itself:
 // this only runs the vault's own export.js and copies its output in.
 //
-// Usage: VAULT_DIR=../5e-vault node scripts/export-vault.mjs
-// Prints "changed" or "unchanged". meta.exportedAt alone never counts as a change.
+// Usage: VAULT_DIR=../5e-vault [PARTIES="Midnight Covenant,Other Party"] node scripts/export-vault.mjs
+// One export per party, into data/<party site_slug>/. Prints "changed" or "unchanged" as its last line.
+// meta.exportedAt alone never counts as a change.
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -11,28 +12,14 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const CAMPAIGN = process.env.CAMPAIGN ?? "The Hunt for Vecna";
-const SITE_SLUG = process.env.SITE_SLUG ?? "hunt-for-vecna";
+const PARTIES = (process.env.PARTIES ?? "Midnight Covenant").split(",").map((p) => p.trim()).filter(Boolean);
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const vaultDir = path.resolve(process.env.VAULT_DIR ?? path.join(siteRoot, "..", "5e-vault"));
 const exporter = path.join(vaultDir, ".claude/skills/vault-lint/scripts/export.js");
-const dest = path.join(siteRoot, "data", SITE_SLUG);
+const dataDir = path.join(siteRoot, "data");
 
 if (!fs.existsSync(exporter)) {
   console.error(`export-vault: exporter not found at ${exporter} (set VAULT_DIR)`);
-  process.exit(1);
-}
-
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vault-export-"));
-const run = spawnSync(process.execPath, [exporter, "--campaign", CAMPAIGN, "--out", tmp], {
-  cwd: vaultDir,
-  stdio: "inherit",
-});
-if (run.status !== 0) process.exit(run.status ?? 1);
-
-const fresh = path.join(tmp, SITE_SLUG);
-if (!fs.existsSync(fresh)) {
-  console.error(`export-vault: exporter wrote no ${SITE_SLUG}/ folder`);
   process.exit(1);
 }
 
@@ -57,12 +44,36 @@ function fingerprint(dir) {
   return JSON.stringify(Object.keys(out).sort().map((k) => [k, out[k]]));
 }
 
-if (fingerprint(fresh) === fingerprint(dest)) {
-  console.log("unchanged");
-} else {
-  fs.rmSync(dest, { recursive: true, force: true });
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.cpSync(fresh, dest, { recursive: true });
-  console.log("changed");
+let changed = false;
+const exported = new Set();
+for (const party of PARTIES) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vault-export-"));
+  const run = spawnSync(process.execPath, [exporter, "--party", party, "--out", tmp], { cwd: vaultDir, stdio: "inherit" });
+  if (run.status !== 0) process.exit(run.status ?? 1);
+
+  const written = fs.readdirSync(tmp);
+  if (written.length !== 1) {
+    console.error(`export-vault: expected one folder for "${party}", got ${written.length}`);
+    process.exit(1);
+  }
+  const slug = written[0];
+  const fresh = path.join(tmp, slug);
+  const dest = path.join(dataDir, slug);
+  exported.add(slug);
+  if (fingerprint(fresh) !== fingerprint(dest)) {
+    fs.rmSync(dest, { recursive: true, force: true });
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.cpSync(fresh, dest, { recursive: true });
+    changed = true;
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
 }
-fs.rmSync(tmp, { recursive: true, force: true });
+
+// One-time migration (2026-11-29): the export moved from the campaign-named folder to the party's.
+const legacy = path.join(dataDir, "hunt-for-vecna");
+if (!exported.has("hunt-for-vecna") && fs.existsSync(legacy)) {
+  fs.rmSync(legacy, { recursive: true, force: true });
+  changed = true;
+}
+
+console.log(changed ? "changed" : "unchanged");

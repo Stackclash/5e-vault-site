@@ -22,6 +22,11 @@ export const ENTITY_KINDS: Record<string, EntityKind> = {
   "story-deity": { typeName: "Deity", label: "Deity", base: "lore" },
 };
 
+/** Root URL segments a party slug may not take: old section URLs redirect from these, and Gatsby owns the rest. */
+export const RESERVED_SEGMENTS: readonly string[] = [
+  "players", "npcs", "locations", "quests", "lore", "sessions", "404", "dev-404-page", "page-data", "static",
+];
+
 /** Broad → specific, for grouping location lists. */
 export const LOCATION_TYPE_ORDER = ["plane", "region", "settlement", "place-of-interest", "shop"];
 export const LORE_TYPE_ORDER = ["faction", "story-item", "story-deity"];
