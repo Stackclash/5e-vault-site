@@ -1,6 +1,6 @@
 // Pure mapping from the vault exporter's JSON contract to Gatsby node data.
 // Contract: data/<site_slug>/{entities,sessions,meta}.json + images/, written by the vault's export.js.
-import { ENTITY_KINDS, entityPath } from "../src/lib/entity-types";
+import { ENTITY_KINDS, RESERVED_SEGMENTS, entityPath } from "../src/lib/entity-types";
 import { rewriteEntityLinks } from "../src/lib/entity-text";
 
 export interface ExportEntity {
@@ -185,7 +185,9 @@ export function sessionNodeData(s: ExportSession, pathForSlug: PathForSlug, onUn
 
 /** The build refuses an export whose party slug does not name its data/ folder (null when it does). */
 export function partySlugError(meta: Pick<ExportMeta, "partySlug">, folder: string): string | null {
-  return meta.partySlug === folder ? null : `data/${folder}: meta.partySlug "${meta.partySlug ?? null}" must equal the folder name`;
+  if (meta.partySlug !== folder) return `data/${folder}: meta.partySlug "${meta.partySlug ?? null}" must equal the folder name`;
+  // A reserved slug would collide with the old-URL redirects in vercel.json or Gatsby's own root paths.
+  return RESERVED_SEGMENTS.includes(folder) ? `data/${folder}: party slug "${folder}" is a reserved root segment` : null;
 }
 
 /** One Party node per export. The summary falls back to the home campaign's when the party has none. */

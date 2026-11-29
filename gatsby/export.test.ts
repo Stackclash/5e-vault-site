@@ -287,4 +287,7 @@ describe("partySlugError", () => {
     expect(partySlugError({ partySlug: null }, "alpha")).toBe('data/alpha: meta.partySlug "null" must equal the folder name');
     expect(partySlugError({ partySlug: "beta" }, "alpha")).toBe('data/alpha: meta.partySlug "beta" must equal the folder name');
   });
+  it("rejects a party slug that takes a reserved root segment", () => {
+    expect(partySlugError({ partySlug: "sessions" }, "sessions")).toBe('data/sessions: party slug "sessions" is a reserved root segment');
+  });
 });
