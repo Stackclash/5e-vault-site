@@ -5,7 +5,7 @@
   "summary": "Drawn into the mists of Barovia, the Midnight Covenant destroyed Strahd von Zarovich, only to learn that his fall was the last thing Vecna needed to break free of his amber prison. Now, in the lands beyond the mists, they hunt Vecna and the followers working in his shadow before he can bring the ruin he promised upon the world.",
   "partySlug": "midnight-covenant",
   "partySummary": "Six adventurers bound by the mists of Barovia, who destroyed Strahd von Zarovich and now hunt the lich Vecna, whom his fall set free.",
-  "latestSession": "hunt-for-vecna-s15-willed-into-being",
+  "latestSession": "hunt-for-vecna-s16-supplies-for-the-crossing",
   "campaigns": [
     {
       "name": "Curse of Strahd",
@@ -23,14 +23,14 @@
       "status": "active",
       "levelRange": "10–",
       "firstSession": 1,
-      "lastSession": 15
+      "lastSession": 16
     }
   ],
-  "exportedAt": "2026-11-29T16:11:31.709Z",
+  "exportedAt": "2026-12-06T05:52:05.480Z",
   "counts": {
-    "entities": 122,
-    "sessions": 50,
-    "facts": 123,
-    "images": 36
+    "entities": 125,
+    "sessions": 51,
+    "facts": 127,
+    "images": 54
   }
 }

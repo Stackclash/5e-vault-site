@@ -700,10 +700,6 @@
       },
       {
         "role": "found",
-        "target": "tome-of-strahd"
-      },
-      {
-        "role": "found",
         "target": "khazans-wand-of-secrets"
       },
       {
@@ -754,10 +750,6 @@
       {
         "role": "met",
         "target": "ireena-kolyana"
-      },
-      {
-        "role": "found",
-        "target": "khazans-wand-of-secrets"
       }
     ]
   },
@@ -1060,6 +1052,10 @@
       {
         "role": "found",
         "target": "teleportation-gem"
+      },
+      {
+        "role": "found",
+        "target": "sunsword"
       }
     ]
   },
@@ -1101,10 +1097,6 @@
       {
         "role": "met",
         "target": "savid"
-      },
-      {
-        "role": "found",
-        "target": "tome-of-strahd"
       }
     ]
   },
@@ -1146,10 +1138,6 @@
       {
         "role": "met",
         "target": "strahd-von-zarovich"
-      },
-      {
-        "role": "found",
-        "target": "tome-of-strahd"
       }
     ]
   },
@@ -1246,10 +1234,6 @@
         "target": "urwin-martikov"
       },
       {
-        "role": "found",
-        "target": "tome-of-strahd"
-      },
-      {
         "role": "encountered",
         "target": "keepers-of-the-feather"
       }
@@ -1301,10 +1285,6 @@
       {
         "role": "met",
         "target": "clovin-belview"
-      },
-      {
-        "role": "found",
-        "target": "teleportation-gem"
       },
       {
         "role": "encountered",
@@ -2571,12 +2551,69 @@
         "target": "the-second-ledger"
       },
       {
-        "role": "found",
-        "target": "sunsword"
+        "role": "encountered",
+        "target": "umbral-athenaeum-council"
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "slug": "hunt-for-vecna-s16-supplies-for-the-crossing",
+    "campaign": "hunt-for-vecna",
+    "title": "Supplies for the Crossing",
+    "date": "2026-12-05",
+    "fcDate": "973-2-31",
+    "fcEnd": "973-2-32",
+    "summary": "With the pool boiling and two glyph-stones already shattered, the party and Mistress Lyssandra Veil helped Professor Gousse bleed off the overload before a third stone could break. The boil settled, the surviving stones cooled, and Gousse impounded the casks for the Council. Gousse teleported the party back to Bruokdon, where they took a long rest. The next morning, at the Umbral Athenaeum, Gousse explained what he'd learned about the distillate — what it is, how it pulls toward more of itself, and the danger of carrying too much of it at once. Lyssandra handed Roark his dragon amulet, upgraded by Lord Caldris Velmont with fire breath and wings. The party bought potions from Professor Alindra Quicksilver and took scrolls from Seer Ithildra Moonveil to prepare for the journey ahead.",
+    "publicBody": "",
+    "entities": [
+      {
+        "role": "present",
+        "target": "faerah-duskrane"
       },
       {
-        "role": "found",
-        "target": "lyssandras-pendant"
+        "role": "present",
+        "target": "redgrave"
+      },
+      {
+        "role": "present",
+        "target": "roark-battleborn"
+      },
+      {
+        "role": "present",
+        "target": "wisp"
+      },
+      {
+        "role": "present",
+        "target": "yevelda-ovak"
+      },
+      {
+        "role": "visited",
+        "target": "greyfen-hollow"
+      },
+      {
+        "role": "visited",
+        "target": "the-umbral-athenaeum"
+      },
+      {
+        "role": "met",
+        "target": "professor-gousse-windcaller"
+      },
+      {
+        "role": "met",
+        "target": "mistress-lyssandra-veil"
+      },
+      {
+        "role": "met",
+        "target": "professor-alindra-quicksilver"
+      },
+      {
+        "role": "met",
+        "target": "seer-ithildra-moonveil"
+      },
+      {
+        "role": "touched",
+        "target": "the-second-ledger"
       },
       {
         "role": "encountered",

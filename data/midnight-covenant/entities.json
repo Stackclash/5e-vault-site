@@ -266,7 +266,9 @@
     "sessions": [
       "hunt-for-vecna-s7-the-warehouse-raid"
     ],
-    "images": [],
+    "images": [
+      "images/book-of-epic-boredom-1.png"
+    ],
     "fields": {}
   },
   {
@@ -748,7 +750,8 @@
       "hunt-for-vecna-s12-duskferry",
       "hunt-for-vecna-s13-beneath-greyfen-hollow",
       "hunt-for-vecna-s14-an-old-face-in-the-dark",
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {
@@ -899,6 +902,34 @@
     "fields": {}
   },
   {
+    "slug": "greyfen-distillate",
+    "name": "Greyfen Distillate",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A volatile distillate of raw magic, melted out of stolen items. A still vial pulls toward more of its kind.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "The distillate is magic melted out of stolen items, and the Silent Ascendency measures it in 'charge'.",
+        "session": "hunt-for-vecna-s16-supplies-for-the-crossing"
+      },
+      {
+        "text": "A still vial of distillate tilts toward other distillate, and the pull grows stronger as it gets closer.",
+        "session": "hunt-for-vecna-s16-supplies-for-the-crossing"
+      },
+      {
+        "text": "A shock can set off every vial of distillate carried together.",
+        "session": "hunt-for-vecna-s16-supplies-for-the-crossing"
+      }
+    ],
+    "relationships": [],
+    "sessions": [],
+    "images": [
+      "images/greyfen-distillate-1.png"
+    ],
+    "fields": {}
+  },
+  {
     "slug": "greyfen-hollow",
     "name": "Greyfen Hollow",
     "type": "place-of-interest",
@@ -921,7 +952,8 @@
       "hunt-for-vecna-s12-duskferry",
       "hunt-for-vecna-s13-beneath-greyfen-hollow",
       "hunt-for-vecna-s14-an-old-face-in-the-dark",
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {}
@@ -938,7 +970,9 @@
     "sessions": [
       "curse-of-strahd-s29-yester-hill-ritual"
     ],
-    "images": [],
+    "images": [
+      "images/gulthias-staff-1.png"
+    ],
     "fields": {}
   },
   {
@@ -1018,7 +1052,9 @@
     "sessions": [
       "curse-of-strahd-s33-the-fall-of-strahd"
     ],
-    "images": [],
+    "images": [
+      "images/holy-symbol-of-ravenkind-1.png"
+    ],
     "fields": {}
   },
   {
@@ -1142,7 +1178,8 @@
       "hunt-for-vecna-s15-willed-into-being"
     ],
     "images": [
-      "images/izek-strazni-1.webp"
+      "images/izek-strazni-1.png",
+      "images/izek-strazni-2.webp"
     ],
     "fields": {}
   },
@@ -1204,10 +1241,11 @@
     ],
     "relationships": [],
     "sessions": [
-      "curse-of-strahd-s13-the-history-of-strahd",
-      "curse-of-strahd-s14-secrets-of-the-tower"
+      "curse-of-strahd-s13-the-history-of-strahd"
     ],
-    "images": [],
+    "images": [
+      "images/khazans-wand-of-secrets-1.png"
+    ],
     "fields": {}
   },
   {
@@ -1370,10 +1408,10 @@
       }
     ],
     "relationships": [],
-    "sessions": [
-      "hunt-for-vecna-s15-willed-into-being"
+    "sessions": [],
+    "images": [
+      "images/lyssandras-pendant-1.png"
     ],
-    "images": [],
     "fields": {}
   },
   {
@@ -1575,7 +1613,9 @@
     "sessions": [
       "hunt-for-vecna-s10-the-other-roark"
     ],
-    "images": [],
+    "images": [
+      "images/marrows-amber-gem-1.png"
+    ],
     "fields": {}
   },
   {
@@ -1583,7 +1623,7 @@
     "name": "Martin Thricefold",
     "type": "npc",
     "pronounced": "",
-    "summary": "A cloaked old man the party found poring over the Umbral Athenaeum's books behind an illusion. Kidnappers disguised as guards took him; the party freed him from their hideout. Roark had heard he might know where his father is.",
+    "summary": "A cloaked old man the party found poring over the Umbral Athenaeum's books behind an illusion, later freed from the kidnappers who took him. Roark had heard he might know where his father is. He is a rambling, half-mad drunk, though now and then he speaks with startling clarity.",
     "publicBody": "",
     "facts": [
       {
@@ -1602,7 +1642,9 @@
       "hunt-for-vecna-s4-into-the-kidnappers-den",
       "hunt-for-vecna-s5-the-freeing-of-martin-thricefold"
     ],
-    "images": [],
+    "images": [
+      "images/martin-thricefold-1.png"
+    ],
     "fields": {}
   },
   {
@@ -1643,7 +1685,8 @@
     ],
     "sessions": [
       "hunt-for-vecna-s9-the-two-lord-velmonts",
-      "hunt-for-vecna-s10-the-other-roark"
+      "hunt-for-vecna-s10-the-other-roark",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [
       "images/mistress-lyssandra-veil-1.png"
@@ -1775,7 +1818,9 @@
     "sessions": [
       "hunt-for-vecna-s7-the-warehouse-raid"
     ],
-    "images": [],
+    "images": [
+      "images/penguin-token-1.png"
+    ],
     "fields": {}
   },
   {
@@ -1788,7 +1833,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      "hunt-for-vecna-s11-the-cinderworks-job"
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [
       "images/professor-alindra-quicksilver-1.png"
@@ -1821,7 +1867,8 @@
       "hunt-for-vecna-s8-unmasking-lord-velmont",
       "hunt-for-vecna-s9-the-two-lord-velmonts",
       "hunt-for-vecna-s10-the-other-roark",
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [
       "images/professor-gousse-windcaller-1.png"
@@ -1918,7 +1965,8 @@
       "hunt-for-vecna-s12-duskferry",
       "hunt-for-vecna-s13-beneath-greyfen-hollow",
       "hunt-for-vecna-s14-an-old-face-in-the-dark",
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {
@@ -2024,7 +2072,8 @@
       "hunt-for-vecna-s12-duskferry",
       "hunt-for-vecna-s13-beneath-greyfen-hollow",
       "hunt-for-vecna-s14-an-old-face-in-the-dark",
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {
@@ -2075,6 +2124,24 @@
         ]
       }
     }
+  },
+  {
+    "slug": "roarks-dragon-amulet",
+    "name": "Roark's Dragon Amulet",
+    "type": "story-item",
+    "pronounced": "",
+    "summary": "A dragonborn-transformation trinket Roark carries, recently upgraded with fire breath and wings.",
+    "publicBody": "",
+    "facts": [
+      {
+        "text": "Lord Caldris Velmont upgraded the amulet with fire breath and wings.",
+        "session": "hunt-for-vecna-s16-supplies-for-the-crossing"
+      }
+    ],
+    "relationships": [],
+    "sessions": [],
+    "images": [],
+    "fields": {}
   },
   {
     "slug": "rose",
@@ -2158,6 +2225,23 @@
       "curse-of-strahd-s21-crossing-the-bridge"
     ],
     "images": [],
+    "fields": {}
+  },
+  {
+    "slug": "seer-ithildra-moonveil",
+    "name": "Seer Ithildra Moonveil",
+    "type": "npc",
+    "pronounced": "ih-THILL-drah MOON-vayl",
+    "summary": "A councilor of the Umbral Athenaeum, skilled in divination, who supplied the party with scrolls.",
+    "publicBody": "",
+    "facts": [],
+    "relationships": [],
+    "sessions": [
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
+    ],
+    "images": [
+      "images/seer-ithildra-moonveil-1.png"
+    ],
     "fields": {}
   },
   {
@@ -2341,7 +2425,9 @@
     "sessions": [
       "curse-of-strahd-s33-the-fall-of-strahd"
     ],
-    "images": [],
+    "images": [
+      "images/skull-of-argynvost-1.png"
+    ],
     "fields": {}
   },
   {
@@ -2489,9 +2575,11 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      "hunt-for-vecna-s15-willed-into-being"
+      "curse-of-strahd-s20-escape-the-darkness"
     ],
-    "images": [],
+    "images": [
+      "images/sunsword-1.png"
+    ],
     "fields": {}
   },
   {
@@ -2542,10 +2630,11 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      "curse-of-strahd-s20-escape-the-darkness",
-      "curse-of-strahd-s25-the-calm-before-the-storm"
+      "curse-of-strahd-s20-escape-the-darkness"
     ],
-    "images": [],
+    "images": [
+      "images/teleportation-gem-1.png"
+    ],
     "fields": {}
   },
   {
@@ -2691,7 +2780,8 @@
       "hunt-for-vecna-s12-duskferry",
       "hunt-for-vecna-s13-beneath-greyfen-hollow",
       "hunt-for-vecna-s14-an-old-face-in-the-dark",
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {}
@@ -2742,7 +2832,8 @@
       "hunt-for-vecna-s5-the-freeing-of-martin-thricefold",
       "hunt-for-vecna-s6-secrets-of-the-silent-ascendency",
       "hunt-for-vecna-s10-the-other-roark",
-      "hunt-for-vecna-s11-the-cinderworks-job"
+      "hunt-for-vecna-s11-the-cinderworks-job",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {}
@@ -2850,13 +2941,11 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      "curse-of-strahd-s12-sanctuary",
-      "curse-of-strahd-s13-the-history-of-strahd",
-      "curse-of-strahd-s21-crossing-the-bridge",
-      "curse-of-strahd-s22-ghostly-past",
-      "curse-of-strahd-s24-secret-allies"
+      "curse-of-strahd-s12-sanctuary"
     ],
-    "images": [],
+    "images": [
+      "images/tome-of-strahd-1.png"
+    ],
     "fields": {}
   },
   {
@@ -2871,7 +2960,9 @@
     "sessions": [
       "hunt-for-vecna-s7-the-warehouse-raid"
     ],
-    "images": [],
+    "images": [
+      "images/trollwax-1.png"
+    ],
     "fields": {}
   },
   {
@@ -2930,7 +3021,8 @@
     "facts": [],
     "relationships": [],
     "sessions": [
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {}
@@ -3236,7 +3328,8 @@
       "hunt-for-vecna-s12-duskferry",
       "hunt-for-vecna-s13-beneath-greyfen-hollow",
       "hunt-for-vecna-s14-an-old-face-in-the-dark",
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {
@@ -3303,7 +3396,9 @@
       "curse-of-strahd-s23-thieves-in-the-bog",
       "curse-of-strahd-s29-yester-hill-ritual"
     ],
-    "images": [],
+    "images": [
+      "images/wizard-of-wines-gems-1.png"
+    ],
     "fields": {}
   },
   {
@@ -3360,7 +3455,9 @@
     "sessions": [
       "curse-of-strahd-s26-shopping-day"
     ],
-    "images": [],
+    "images": [
+      "images/yester-hill-axe-1.png"
+    ],
     "fields": {}
   },
   {
@@ -3426,7 +3523,8 @@
       "hunt-for-vecna-s12-duskferry",
       "hunt-for-vecna-s13-beneath-greyfen-hollow",
       "hunt-for-vecna-s14-an-old-face-in-the-dark",
-      "hunt-for-vecna-s15-willed-into-being"
+      "hunt-for-vecna-s15-willed-into-being",
+      "hunt-for-vecna-s16-supplies-for-the-crossing"
     ],
     "images": [],
     "fields": {
